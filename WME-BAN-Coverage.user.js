@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.30.36
+// @version      0.30.39
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -4971,6 +4971,29 @@
                 return !!s && (nomSouple(s.nom) === nb || (s.alts || []).some(a => nomSouple(a.nom) === nb));
             });
         }
+        // 0.30.39 — suppression d'un objet ENREGISTRÉ (numéro « seg/num », RPP) faite dans WME : retenue si elle n'arrive pas dans les
+        // DECHARGE_MS d'un déplacement de la carte (WME décharge alors les objets quittés, mêmes événements). Un objet en attente
+        // (identifiant négatif) n'a jamais été dans l'analyse : sans effet sur elle.
+        const DECHARGE_MS = 2000;
+        function suppressionRetenue(id, quand, dernierMouvement) {
+            const s = String(id == null ? '' : id).trim();
+            if (!s || s.startsWith('-')) return false;
+            return quand - (dernierMouvement || 0) >= DECHARGE_MS;
+        }
+        // 0.30.38 — poses du journal (quota) encore présentes dans WME. 4 Route du Pont de Preuil (Val en Vignes, 29/11) : une pose
+        // WBC annulée avant l'enregistrement restait comptée ⇒ « Le 4 est déjà dans WME » alors que ni HN ni RPP « 4 » n'existait.
+        // Un numéro ne compte que si son identifiant en attente (`h`) est encore dans le modèle (`vivants`) ; un RPP, que si
+        // `rppPresent` le retrouve. Sans identifiant retenu : non compté (l'enregistré, lui, vient de fetchHouseNumbers).
+        function posesJournalPresentes(entrees, o) {
+            const out = [];
+            for (const x of entrees || []) {
+                if (!x || typeof x !== 'object' || x.e === 1 || x.n == null || !o.segs.has(x.s)) continue;
+                if (x.p != null && x.p !== o.session) continue;
+                const present = x.r === 1 ? !!(o.rppPresent && o.rppPresent(x)) : x.h != null && o.vivants.has(String(x.h));
+                if (present) out.push(String(x.n));
+            }
+            return out;
+        }
         // Allée : le segment le plus proche est une ALLÉE (17, 20) à moins de ALLEE_MAX_M — une rue sans nom n'en est pas une — et la voie à moins de RUE_RPP_M.
         function rppAuBoutDeLAllee(a, admis, segs) {
             const traceOk = s => s && s.coords && s.coords.length > 1;
@@ -5324,7 +5347,7 @@
             if (rpp.length && !rpp.some(x => x.residential === true)) return 'residential';
             return '';
         }
-        return { formeWme, ordreNum, rppEnAttente, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, planHn, segmentProbableHn, segsDesExistants, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, segsPresDesOrphelines, placementBulle, placementBoutonSel, voieSousAutreNom };
+        return { formeWme, ordreNum, rppEnAttente, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, segsPresDesOrphelines, placementBulle, placementBoutonSel, voieSousAutreNom };
     })();
     // ==/WBC-CORE==
 
@@ -5675,6 +5698,29 @@
             if (a.corr && typeof a.corr.lon === 'number' && typeof a.corr.lat === 'number') cles.add(Math.floor(a.corr.lon / CARREAU) + ':' + Math.floor(a.corr.lat / CARREAU));
         }
         return { segs, cles };
+    }
+    // 0.30.37 — RPP posés à la main dans WME puis enregistrés : sans segment changé, rien ne relançait la voie, qui restait dans
+    // la liste avec son écart (le point passait au vert sur la carte seulement). Chemin de Jonquières, Narbonne, 29/11 : nom
+    // enregistré d'abord, RPP « 81 » enregistré ensuite ⇒ « −1 » gardé ; une analyse neuve le comptait bien (mesuré).
+    // Rend les segments de ces voies et les carreaux des RPP, à relire au recalcul local.
+    function voiesDesRppVus(r, vus) {
+        const segs = new Set(), cles = new Set();
+        let voies = 0;
+        for (const v of r.voies || []) {
+            let vu = false;
+            for (const a of v.adresses || []) {
+                if (a.trouve || a.hnPose || !vus.has(a)) continue;
+                vu = true;
+                const x = vus.get(a);
+                if (x && typeof x.lon === 'number' && typeof x.lat === 'number') cles.add(Math.floor(x.lon / CARREAU) + ':' + Math.floor(x.lat / CARREAU));
+                if (typeof a.lon === 'number' && typeof a.lat === 'number') cles.add(Math.floor(a.lon / CARREAU) + ':' + Math.floor(a.lat / CARREAU));
+                if (a.seg != null) segs.add(a.seg);
+            }
+            if (!vu) continue;
+            voies++;
+            for (const id of v.segs || []) segs.add(id);
+        }
+        return { segs, cles, voies };
     }
     // ==/WBC-CARREAUX==
     // garder(i, j) : carreau à lire ou non (absent : tout le rectangle).
@@ -8641,19 +8687,32 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     }
     async function verifierRenommages() {
         const r = resultat;
-        if (!r || renom.res !== r || jeton) return;
-        const m = await signaturesChargees(r, null);
-        if (resultat !== r || renom.res !== r || jeton) return;
+        // 0.30.38 — chaque sortie sans recalcul est journalisée : l'essai du 29/11 (RPP posé à la main à Uzès) est sorti sans trace.
+        const sortie = raison => { log('après enregistrement : pas de recalcul (' + raison + ')'); };
+        if (!r || jeton) { sortie(!r ? 'aucune analyse affichée' : 'analyse en cours'); return; }
         const changes = new Set();
-        for (const [id, sg] of m) {
-            const avant = renom.sig.get(id);
-            if (avant != null && avant !== sg) changes.add(id);
-            renom.sig.set(id, sg);
+        let neufs = { ids: new Set(), voies: 0 };
+        // Référence des signatures absente (analyse suivie d'une modification sans déplacement de la carte) : pas de renommage
+        // détectable, mais les RPP posés à la main se relisent quand même.
+        if (renom.res === r) {
+            const m = await signaturesChargees(r, null);
+            if (resultat !== r || renom.res !== r || jeton) { sortie('analyse changée pendant la lecture des segments'); return; }
+            for (const [id, sg] of m) {
+                const avant = renom.sig.get(id);
+                if (avant != null && avant !== sg) changes.add(id);
+                renom.sig.set(id, sg);
+            }
+            neufs = await segsNeufsPresDesOrphelines(r);
+            if (resultat !== r || renom.res !== r || jeton) { sortie('analyse changée pendant la lecture des segments neufs'); return; }
+            for (const id of neufs.ids) changes.add(id);
         }
-        const neufs = await segsNeufsPresDesOrphelines(r);
-        if (resultat !== r || renom.res !== r || jeton) return;
-        for (const id of neufs.ids) changes.add(id);
-        if (!changes.size) return;
+        try { await lireRppVus(); } catch (e) { log('RPP posés à la main : ' + e.message); }
+        if (resultat !== r || jeton) { sortie('analyse changée pendant la lecture des RPP'); return; }
+        const rv = voiesDesRppVus(r, rppVus);
+        let sup = { segs: new Set(), cles: new Set(), n: 0 };
+        try { sup = await suppressionsConfirmees(); } catch (e) { log('suppressions : ' + e.message); }
+        if (resultat !== r || jeton) { sortie('analyse changée pendant la lecture des suppressions'); return; }
+        if (!changes.size && !rv.voies && !sup.n) { sortie('aucun segment changé, ' + rppVus.size + ' RPP posé(s) à la main vu(s), référence des segments ' + (renom.res === r ? 'relevée' : 'absente')); return; }
         const n = neufs.voies + (r.voies || []).filter(v => (v.segs || []).some(id => changes.has(id)) ||
             (v.adresses || []).some(a => a.seg != null && changes.has(a.seg))).length;
         // Recalcul LOCAL : BAN gardée, seuls les carreaux des segments changés sont relus ; sans calcul gardé, analyse complète.
@@ -8671,19 +8730,24 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
             const cc = carreauxDesCorrections(r.voies);
             for (const id of cc.segs) segs.add(id);
             for (const k of cc.cles) cles.add(k);
+            for (const id of rv.segs) segs.add(id);
+            for (const k of rv.cles) cles.add(k);
+            for (const id of sup.segs) segs.add(id);
+            for (const k of sup.cles) cles.add(k);
             for (const k of await carreauxDesSegments(segs)) cles.add(k);
             for (const k of carreauxDuCache(g.cache, segs)) cles.add(k);
             for (const k of cles) g.cache.carreaux.delete(k);
             for (const id of segs) g.cache.hn.delete(id);
         }
-        log('renommage : ' + changes.size + ' segment(s) changé(s), ' + n + ' voie(s) — ' + r.commune.nom + (g ? ' recalculée en local' : ' réanalysée'));
+        log('renommage : ' + changes.size + ' segment(s) changé(s), ' + n + ' voie(s)' + (rv.voies ? ', ' + rv.voies + ' voie(s) à RPP posé à la main' : '') + (sup.n ? ', ' + sup.n + ' suppression(s)' : '') + ' — ' + r.commune.nom + (g ? ' recalculée en local' : ' réanalysée'));
         // Enregistré pendant un geste d'écriture : la relance attend sa fin (lancer la refuse pendant un geste, rang 18).
         while (gesteEnCours()) await new Promise(x => setTimeout(x, 300));
         if (resultat !== r || jeton) return;
         const t0 = Date.now();
         await lancer(null, j => lancerCommune(j, r.commune, g ? { adresses: g.adresses, cache: g.cache } : null), !!(r.memo && r.memo.cert));
         log('renommage : ' + (Date.now() - t0) + ' ms');
-        if (resultat && resultat !== r && resultat.commune.code === r.commune.code)
+        // RPP seuls (aucun segment changé) : la liste se met à jour sans message, les phrases existantes parlent de renommage.
+        if (changes.size && resultat && resultat !== r && resultat.commune.code === r.commune.code)
             statut(neufs.ids.size && neufs.ids.size === changes.size ? t('renomNeuf', Math.max(neufs.voies, 1)) : t('renomRelance', Math.max(n, 1)));
     }
 
@@ -10360,8 +10424,13 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         }
         try {
             const dans = new Set(tous);
-            // Seules les poses de CETTE page comptent comme présentes : une réservation d'une autre page peut ne plus exister dans WME.
-            for (const x of lireHorodatages()) if (x && typeof x === 'object' && x.e !== 1 && (x.p == null || x.p === SESSION_HN) && dans.has(x.s) && x.n != null) existants.push(String(x.n));
+            // Seules les poses de CETTE page comptent, et seulement si elles sont ENCORE dans WME (0.30.38) : une pose annulée,
+            // retirée ou refusée à l'enregistrement restait comptée ⇒ « déjà dans WME » à tort (Val en Vignes, 29/11).
+            const journal = lireHorodatages();
+            const rppJ = journal.filter(x => x && typeof x === 'object' && x.r === 1 && x.e !== 1 && dans.has(x.s) && typeof x.lon === 'number' && typeof x.lat === 'number');
+            const liste = rppJ.length ? await lireRppModele(rppJ) : [];
+            const rppPresent = x => typeof x.lon === 'number' && ['ok', 'attente'].includes(etatRppModele(x, true, liste));
+            for (const n of Core.posesJournalPresentes(journal, { segs: dans, session: SESSION_HN, vivants: hnVivants, rppPresent })) existants.push(n);
         } catch (e) { log('numéros en attente : ' + e.message); }
         // RPP en attente compris : un RPP posé depuis le balayage n'est pas dans l'analyse, le reposer ferait un doublon.
         // 0.30.22 (audit, rang 18) : cette lecture en échec laissait poser comme si aucun RPP n'existait (doublon HN + RPP).
@@ -10906,10 +10975,10 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             const quotaFrais = () => Core.quotaHn(lireHorodatages(), Date.now());
             let quotaVide = false;
             // Une pose restée sur la carte est inscrite au quota, même quand l'étape suivante a échoué.
-            const inscrire = (p, rpp) => {
+            const inscrire = (p, rpp, h) => {
                 const horo = quotaFrais().garder.slice();
                 horo.push(Object.assign({ t: Date.now(), s: p.segmentId, n: p.number, e: 0, c: code },
-                    rpp ? { r: 1, lon: p.lon, lat: p.lat, p: SESSION_HN } : { p: SESSION_HN }));
+                    rpp ? { r: 1, lon: p.lon, lat: p.lat, p: SESSION_HN } : h != null ? { p: SESSION_HN, h: String(h) } : { p: SESSION_HN }));
                 ecrireHorodatages(horo);
             };
             let sansAlt = 0, sansAltR = 0, nVille = 0, nHorsCom = 0;
@@ -10977,7 +11046,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
                             if (avant == null || apres == null || apres <= avant) { suggRetiree = true; sugg = null; log('numéro ' + p.number + ' : suggestion retirée par WME'); continue; }
                         }
                         n++;
-                        inscrire(p, false);
+                        inscrire(p, false, idPose);
                         p.adresse.hnId = idPose;
                     }
                     p.adresse.hnPose = true;
@@ -11059,6 +11128,63 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
     const rppRetires = new Set();
     // addHouseNumber ne rend rien : l'identifiant vient de « wme-data-model-objects-added », AVANT la résolution de la promesse.
     const hnAjout = { n: 0, id: null };
+    // 0.30.38 — numéros EN ATTENTE encore dans le modèle (ajoutés, ni annulés ni retirés) : suivis par les événements du modèle.
+    const hnVivants = new Set();
+    // 0.30.39 — numéros et RPP enregistrés supprimés dans WME depuis le dernier enregistrement (Chemin Jean Pomier, Narbonne, 29/11 :
+    // doublons HN + RPP supprimés, la liste les gardait jusqu'à « Mettre à jour »). Vérifiés après l'enregistrement, puis relus.
+    const suppressions = new Map();
+    let dernierMouvement = 0;
+    async function carreauxDeLaVue() {
+        let e = null;
+        try { e = await sdk.Map.getMapExtent(); } catch (x) { }
+        if (!e) return [];
+        const c = [];
+        for (let i = Math.floor(e[0] / CARREAU); i <= Math.floor(e[2] / CARREAU); i++)
+            for (let j = Math.floor(e[1] / CARREAU); j <= Math.floor(e[3] / CARREAU); j++) c.push(i + ':' + j);
+        return c.length > 16 ? [] : c;
+    }
+    async function noterSuppressions(e) {
+        const type = e && e.dataModelName === 'segmentHouseNumbers' ? 'hn' : e && e.dataModelName === 'venues' ? 'rpp' : null;
+        if (!type || !resultat) return;
+        const quand = Date.now(), ids = (e.objectIds || []).filter(id => Core.suppressionRetenue(id, quand, dernierMouvement));
+        // Déchargement en masse (plus de 20 objets d'un coup) : jamais un geste d'édition.
+        if (!ids.length || (e.objectIds || []).length > 20) return;
+        // Une suppression faite à la main laisse une modification en attente ; un déchargement, non.
+        if (!(await enAttente())) return;
+        const cles = type === 'rpp' ? await carreauxDeLaVue() : null;
+        for (const id of ids) {
+            if (suppressions.size >= 200) break;
+            const x = { type, id: String(id) };
+            if (type === 'hn') { const m = /^(\d+)\/(.+)$/.exec(x.id); if (!m) continue; x.seg = Number(m[1]); x.num = m[2]; }
+            else x.cles = cles;
+            suppressions.set(type + ':' + x.id, x);
+        }
+    }
+    // Après un enregistrement réussi : seules comptent les suppressions confirmées (numéro absent du serveur, RPP absent du modèle).
+    async function suppressionsConfirmees() {
+        const l = [...suppressions.values()];
+        suppressions.clear();
+        const segs = new Set(), cles = new Set();
+        let n = 0;
+        const parSeg = new Map();
+        for (const x of l) if (x.type === 'hn') { if (!parSeg.has(x.seg)) parSeg.set(x.seg, []); parSeg.get(x.seg).push(x); }
+        if (parSeg.size) {
+            const ids = [...parSeg.keys()], lus = new Map(ids.map(i => [i, new Set()]));
+            for (let k = 0; k < ids.length; k += 250)
+                for (const h of (await sdk.DataModel.HouseNumbers.fetchHouseNumbers({ segmentIds: ids.slice(k, k + 250) })) || [])
+                    if (lus.has(Number(h.segmentId))) lus.get(Number(h.segmentId)).add(String(h.number));
+            for (const [seg, xs] of parSeg) for (const x of xs) if (!lus.get(seg).has(x.num)) { segs.add(seg); n++; }
+        }
+        for (const x of l) {
+            if (x.type !== 'rpp') continue;
+            let v = null;
+            try { v = await sdk.DataModel.Venues.getById({ venueId: x.id }); } catch (e) { }
+            if (v) continue;
+            for (const k of x.cles || []) cles.add(k);
+            n++;
+        }
+        return { segs, cles, n };
+    }
     // Numéro en attente : identifiant négatif (« -12345 », relevé dans WME le 23/11) ; enregistré : « <segment>/<numéro> ».
     const idHnEnAttente = id => id != null && /^-\d+$/.test(String(id));
     async function trouverRpp(a) {
@@ -11166,7 +11292,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             if (!doublon && qf.reste < 2) { msg = [t('ajHnQuota', heureCourte(Core.quotaHn(qf.garder.concat([Date.now()]), Date.now()).libre)), true]; return; }
             if (!await rappelAccepte()) { statut(''); return; }
             const DM = sdk.DataModel;
-            let seg = cible.id;
+            let seg = cible.id, idHn = null;
             if (doublon) {
                 seg = doublon.seg;
                 await DM.Venues.deleteVenue({ venueId: rpp.id });
@@ -11175,7 +11301,10 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
                 await DM.Venues.deleteVenue({ venueId: rpp.id });
                 const avant = suggSeg ? await enAttente() : null;
                 try {
+                    const nA = hnAjout.n;
                     await DM.HouseNumbers.addHouseNumber({ number, point: { type: 'Point', coordinates: [lon, lat] }, segmentId: cible.id });
+                    // 0.30.38 — identifiant retenu comme pour « + » : sans lui, le journal ne compte pas ce numéro comme présent.
+                    if (hnAjout.n === nA + 1 && idHnEnAttente(hnAjout.id)) idHn = hnAjout.id;
                     if (suggSeg) {
                         await new Promise(r => setTimeout(r, 400));
                         const apres = await enAttente();
@@ -11192,7 +11321,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             // Quota relu au moment d'inscrire (rang 35) : un autre onglet a pu y écrire depuis le début du geste.
             const horo = Core.quotaHn(lireHorodatages(), Date.now()).garder.slice();
             horo.push({ t: Date.now(), s: seg, n: number, e: 0, c: code, p: SESSION_HN });
-            if (!doublon) horo.push({ t: Date.now() + 1, s: seg, n: number, e: 0, c: code, p: SESSION_HN });
+            if (!doublon) horo.push(Object.assign({ t: Date.now() + 1, s: seg, n: number, e: 0, c: code, p: SESSION_HN }, idHn != null ? { h: String(idHn) } : {}));
             ecrireHorodatages(horo);
             Object.assign(a, { rppHn: true, hnPose: true, hnSeg: seg, hnNum: number, hnRang: await rangPile() });
             attenteWbc = (await enAttente()) || 0;
@@ -12508,7 +12637,13 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             await sdk.Events.trackDataModelEvents({ dataModelName: 'segmentHouseNumbers' });
             sdk.Events.on({ eventName: 'wme-data-model-objects-added', eventHandler: e => {
                 if (e && e.dataModelName === 'segmentHouseNumbers' && e.objectIds && e.objectIds.length) { hnAjout.n += e.objectIds.length; hnAjout.id = e.objectIds[e.objectIds.length - 1]; }
+                if (e && e.dataModelName === 'segmentHouseNumbers') for (const id of e.objectIds || []) if (idHnEnAttente(id)) hnVivants.add(String(id));
             } });
+            sdk.Events.on({ eventName: 'wme-data-model-objects-removed', eventHandler: e => {
+                if (e && e.dataModelName === 'segmentHouseNumbers') for (const id of e.objectIds || []) hnVivants.delete(String(id));
+                if (e && (e.dataModelName === 'segmentHouseNumbers' || e.dataModelName === 'venues')) noterSuppressions(e).catch(x => log('suppressions : ' + x.message));
+            } });
+            for (const ev of ['wme-map-move-end', 'wme-map-zoom-changed']) sdk.Events.on({ eventName: ev, eventHandler: () => { dernierMouvement = Date.now(); } });
         } catch (e) { log('numéros ajoutés : ' + e.message); }
         log('v' + VERSION + ' prêt — langue ' + _lang);
     };
