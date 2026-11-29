@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.30.35
+// @version      0.30.36
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -205,6 +205,7 @@
             sbRppNum: "RPP numbers",
             sbRppNumHint: "Writes its house number under the triangle of each residential place (RPP) loaded in WME, from zoom 17: no need to click it to know which one it is. Display only.",
             sbRppLot: "RPP in batch",
+            sbRangBas: "Adding or correcting house numbers requires level 2 (L2) or higher. The analysis remains available to everyone.",
             sbRppLotHint: "“Add the numbers” of a whole street also creates residential places (RPP) where needed (end of a driveway, outside a built-up area, no street of that name nearby). Off: only segment house numbers are added; RPPs are left to the “+”, one at a time. L6 only; your own setting.",
             sbColors: "Colours",
             sbColorsReset: "Default colours",
@@ -678,6 +679,7 @@
             sbRppNum: "Numéro des RPP",
             sbRppNumHint: "Écrit son numéro sous le triangle de chaque lieu résidentiel (RPP) chargé dans WME, à partir du zoom 17\u00a0: plus besoin de cliquer dessus pour savoir lequel c’est. Affichage seulement.",
             sbRppLot: "RPP en lot",
+            sbRangBas: "Ajouter ou corriger des numéros demande le niveau 2 (L2) ou plus. L’analyse reste ouverte à tous.",
             sbRppLotHint: "«\u00a0Ajouter les numéros\u00a0» d’une voie entière crée aussi les lieux résidentiels (RPP) quand il le faut (bout d’allée, hors agglomération, pas de rue de ce nom à côté). Coupé\u00a0: seuls les numéros de segment sont posés\u00a0; les RPP restent au «\u00a0+\u00a0», un par un. Réservé aux L6\u00a0; réglage propre à chaque éditeur.",
             sbColors: "Couleurs",
             sbColorsReset: "Couleurs par défaut",
@@ -1151,6 +1153,7 @@
             sbRppNum: "RPP-Hausnummern",
             sbRppNumHint: "Schreibt die Hausnummer unter das Dreieck jedes in WME geladenen Wohnorts (RPP), ab Zoom 17: kein Klick mehr nötig, um zu wissen, welcher es ist. Nur Anzeige.",
             sbRppLot: "RPP im Stapel",
+            sbRangBas: "Hausnummern hinzufügen oder korrigieren erfordert Stufe 2 (L2) oder höher. Die Analyse bleibt für alle verfügbar.",
             sbRppLotHint: "„Hausnummern hinzufügen“ für eine ganze Straße legt bei Bedarf auch Wohnorte (RPP) an (Ende einer Zufahrt, außerorts, keine Straße dieses Namens in der Nähe). Aus: nur Hausnummern auf Segmenten; RPP bleiben dem „+“ überlassen, einzeln. Nur L6; eigene Einstellung.",
             sbColors: "Farben",
             sbColorsReset: "Standardfarben",
@@ -1624,6 +1627,7 @@
             sbRppNum: "Número de los RPP",
             sbRppNumHint: "Escribe su número bajo el triángulo de cada lugar residencial (RPP) cargado en WME, desde el zoom 17: ya no hace falta hacer clic para saber cuál es. Solo visualización.",
             sbRppLot: "RPP en lote",
+            sbRangBas: "Añadir o corregir números de portal requiere el nivel 2 (L2) o superior. El análisis sigue disponible para todos.",
             sbRppLotHint: "«Añadir los números» de una calle entera también crea los lugares residenciales (RPP) cuando hace falta (final de un acceso, fuera de poblado, ninguna calle con ese nombre cerca). Desactivado: solo números en segmentos; los RPP quedan para el «+», uno a uno. Solo L6; ajuste propio de cada editor.",
             sbColors: "Colores",
             sbColorsReset: "Colores por defecto",
@@ -2097,6 +2101,7 @@
             sbRppNum: "Numero degli RPP",
             sbRppNumHint: "Scrive il numero civico sotto il triangolo di ogni luogo residenziale (RPP) caricato in WME, dallo zoom 17: non serve più cliccarlo per sapere quale sia. Solo visualizzazione.",
             sbRppLot: "RPP in blocco",
+            sbRangBas: "Aggiungere o correggere numeri civici richiede il livello 2 (L2) o superiore. L’analisi resta disponibile a tutti.",
             sbRppLotHint: "«Aggiungi i numeri» di un’intera via crea anche i luoghi residenziali (RPP) quando serve (fine di un vialetto, fuori dal centro abitato, nessuna via con quel nome vicina). Disattivato: solo numeri sui segmenti; gli RPP restano al «+», uno alla volta. Solo L6; impostazione personale.",
             sbColors: "Colori",
             sbColorsReset: "Colori predefiniti",
@@ -2570,6 +2575,7 @@
             sbRppNum: "Número dos RPP",
             sbRppNumHint: "Escreve o número sob o triângulo de cada lugar residencial (RPP) carregado no WME, a partir do zoom 17: não é mais preciso clicar para saber qual é. Só exibição.",
             sbRppLot: "RPP em lote",
+            sbRangBas: "Adicionar ou corrigir números requer o nível 2 (L2) ou superior. A análise continua disponível para todos.",
             sbRppLotHint: "“Adicionar os números” de uma rua inteira também cria os locais residenciais (RPP) quando necessário (fim de um acesso, fora da área urbana, nenhuma rua com esse nome por perto). Desativado: só números em segmentos; os RPP ficam para o “+”, um de cada vez. Só L6; configuração de cada editor.",
             sbColors: "Cores",
             sbColorsReset: "Cores padrão",
@@ -3043,6 +3049,7 @@
             sbRppNum: "Número dos RPP",
             sbRppNumHint: "Escreve o número sob o triângulo de cada lugar residencial (RPP) carregado no WME, a partir do zoom 17: já não é preciso clicar para saber qual é. Só apresentação.",
             sbRppLot: "RPP em lote",
+            sbRangBas: "Adicionar ou corrigir números de porta requer o nível 2 (L2) ou superior. A análise continua disponível para todos.",
             sbRppLotHint: "«Adicionar os números» de uma rua inteira também cria os locais residenciais (RPP) quando necessário (fim de um acesso, fora da zona urbana, nenhuma rua com esse nome perto). Desativado: só números em segmentos; os RPP ficam para o «+», um de cada vez. Só L6; definição de cada editor.",
             sbColors: "Cores",
             sbColorsReset: "Cores predefinidas",
@@ -3516,6 +3523,7 @@
             sbRppNum: "מספרי RPP",
             sbRppNumHint: "כותב את מספר הבית מתחת למשולש של כל מקום מגורים (RPP) שנטען ב-WME, מזום 17: אין צורך ללחוץ כדי לדעת איזה הוא. תצוגה בלבד.",
             sbRppLot: "RPP באצווה",
+            sbRangBas: "הוספה או תיקון של מספרי בתים דורשים דרגה 2 (L2) ומעלה. הניתוח נשאר זמין לכולם.",
             sbRppLotHint: "„הוספת המספרים” לרחוב שלם יוצרת גם מקומות מגורים (RPP) בעת הצורך (סוף דרך גישה, מחוץ לשטח בנוי, אין רחוב בשם זה בקרבת מקום). כבוי: רק מספרי בתים על מקטעים; ה-RPP נשארים ל-„+”, אחד אחד. ל-L6 בלבד; הגדרה אישית.",
             sbColors: "צבעים",
             sbColorsReset: "צבעי ברירת מחדל",
@@ -10002,8 +10010,10 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
     }
 
     // Ajout de numéros : 500 par heure glissante pour tous ; sdk.Editing.save n'est JAMAIS appelé.
-    // Voie entière : habilitation en empreintes recoupées ; un seul numéro (« + ») et conversions ⇄ : tout éditeur connecté
-    // (décision du mainteneur, 18/11/2026 : sans droit sur le segment ou le RPP, WME fait de la modification une suggestion à l'enregistrement).
+    // Voie entière : habilitation en empreintes recoupées ; un seul numéro (« + », « ↻ ») et conversions ⇄ : tout éditeur connecté
+    // de niveau L2 ou plus (décision du mainteneur, 18/11/2026 : sans droit sur le segment ou le RPP, WME fait de la modification une
+    // suggestion à l'enregistrement ; 29/11/2026, à la demande d'un AM : plus aucune écriture en L1, un L1 qui pose des centaines de
+    // numéros passe L2 en deux jours sans avoir appris la carte). La lecture et l'analyse restent ouvertes à tous.
     // Modifier ce bloc change qui peut écrire et le quota : à justifier dans l'historique.
     const _hx = t => { let x = 0x811c9dc5;
         for (let i = 0; i < t.length; i++) { x ^= t.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
@@ -10011,6 +10021,8 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
     const _hz = [0x853f760];
     const _hq = 0x8651814;
     const _hk = [0x1f4, 0x36ee80];
+    // Rangs admis aux gestes d'un seul numéro (L2 à L6), en empreintes comme l'habilitation de voie.
+    const _h1 = [0xc53fdac, 0xf540265, 0xe5400d2, 0x953f8f3, 0x853f760];
     function _hc() {
         const m = Date.now(), [a, f] = _hk, pl = n => Array.from({ length: n }, () => m);
         return Core.quotaHn(pl(a), m).reste === 0 && Core.quotaHn(pl(a - 1), m).reste === 1 &&
@@ -10024,6 +10036,8 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         return { n: v.length ? Math.min(...v) : -1, nom };
     }
     let droitHn = false, droitHn1 = false, hnUser = '', hnEnCours = false, hnStop = false;
+    // Éditeur connecté mais de niveau trop bas pour écrire (L1) : l'interface le lui dit au lieu de cacher les gestes en silence.
+    let rangTropBas = false;
     // Modifications en attente laissées par le dernier geste « ⇄ » de WBC (compte de WME juste après lui) : un ⇄ suivant peut
     // s'enchaîner sans enregistrer si rien d'autre n'a bougé depuis. Remis à 0 à chaque enregistrement.
     let attenteWbc = 0;
@@ -10034,13 +10048,16 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         hnUser = p.nom;
         return p.n >= 0 && !!p.nom && _hz.indexOf(_hx('r' + p.n)) >= 0 && _hc();
     }
-    // Un seul numéro : éditeur connecté (pseudo et rang lus) ; mêmes contrôles et même quota que la voie entière.
+    // Un seul numéro : éditeur connecté (pseudo et rang lus) de niveau L2 ou plus ; mêmes contrôles et même quota que la voie entière.
     async function lireDroitHn1() {
         const p = await _hp();
         hnUser = p.nom;
-        return p.n >= 0 && !!p.nom && _hc();
+        const connu = p.n >= 0 && !!p.nom, admis = connu && _h1.indexOf(_hx('r' + p.n)) >= 0;
+        rangTropBas = connu && !admis;
+        return admis && _hc();
     }
-    // Gestes unitaires 'hn1' (« + » d'un seul numéro) et 'conv' (⇄) : tout éditeur connecté ; voie entière et voie suivante : habilitation.
+    // Gestes unitaires 'hn1' (« + » d'un seul numéro) et 'conv' (⇄) : tout éditeur connecté de niveau L2 ou plus ; voie entière et
+    // voie suivante : habilitation.
     const unitaire = g => g === 'hn1' || g === 'conv';
     const droitGeste = g => unitaire(g) ? droitHn1 : droitHn;
     async function lireDroitGeste(g) {
@@ -12127,6 +12144,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
     <div class="wbc-toggle-row wbc-sb-ligne"><label class="wbc-toggle-lbl" for="wbc-numrpp">${esc(t('sbRppNum'))}</label>
         <label class="wbc-toggle"><input type="checkbox" id="wbc-numrpp"${opts.numRpp ? ' checked' : ''}><span class="wbc-toggle-slider"></span></label></div>
     <p class="wbc-sb-hint">${esc(t('sbRppNumHint'))}</p>
+    <p class="wbc-sb-hint" data-rangbas${rangTropBas ? '' : ' hidden'}>${esc(t('sbRangBas'))}</p>
     <div data-rpplot${droitGeste('voie') ? '' : ' hidden'}><div class="wbc-toggle-row wbc-sb-ligne"><label class="wbc-toggle-lbl" for="wbc-rpplot">${esc(t('sbRppLot'))}</label>
         <label class="wbc-toggle"><input type="checkbox" id="wbc-rpplot"${opts.rppLot !== false ? ' checked' : ''}><span class="wbc-toggle-slider"></span></label></div>
     <p class="wbc-sb-hint">${esc(t('sbRppLotHint'))}</p></div>
@@ -12448,6 +12466,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         const editeurConnu = attendreEditeur();
         editeurConnu.then(lireDroitChamp).then(v => { droitChamp = v; if (v) rendre(); });
         editeurConnu.then(lireDroits).then(() => {
+            document.querySelectorAll('#wbc-sidebar [data-rangbas]').forEach(e => { e.hidden = !rangTropBas; });
             if (!droitGeste('hn1')) return;
             document.querySelectorAll('#wbc-sidebar [data-hn]').forEach(e => { e.hidden = false; });
             // Option « RPP en lot » : seulement pour qui a « Ajouter les numéros » d'une voie entière (L6).
