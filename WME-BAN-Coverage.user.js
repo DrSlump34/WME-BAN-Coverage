@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.30.39
+// @version      0.30.41
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -485,6 +485,8 @@
             ajHnAmenerAttente: 'Save (or undo) the pending edits first: moving the map now could make WME unload their segment.',
             corrCarteFigee: 'Corrections “↻” are waiting to be saved: the map does not leave their street (WME would unload their segments and the save would crash). Save, then go on.',
             corrAutreVoie: 'Corrections “↻” of another street are waiting: save them first.',
+            corrTroncon: n => 'Long street: ' + n + (un1(n) ? ' number is' : ' numbers are') + ' outside this area. Save, then click “↻” again for the rest.',
+            corrTronconAttente: 'Corrections “↻” of this street are waiting: save them, then click “↻” again for the rest.',
             corrSegDecharge: l => 'WME unloaded the segment of a pending WBC edit (' + l + '): go back to that area before saving, or save area by area.',
             tagHnTrouves: n => 'Numbers of this street (' + n + ') — “⇄” to an RPP',
             tagHnGoTip: 'Centre the map on this number.',
@@ -959,6 +961,8 @@
             ajHnAmenerAttente: 'Enregistrez (ou annulez) d’abord les modifications en attente\u00a0: déplacer la carte maintenant pourrait faire décharger leur segment par WME.',
             corrCarteFigee: 'Des corrections «\u00a0↻\u00a0» attendent d’être enregistrées\u00a0: la carte ne quitte pas leur voie (WME déchargerait leurs segments et l’enregistrement planterait). Enregistrez, puis continuez.',
             corrAutreVoie: 'Des corrections «\u00a0↻\u00a0» d’une autre voie attendent\u00a0: enregistrez-les d’abord.',
+            corrTroncon: n => 'Voie longue\u00a0: ' + n + (un(n) ? ' numéro est' : ' numéros sont') + ' hors de cette zone. Enregistrez, puis recliquez sur «\u00a0↻\u00a0» pour la suite.',
+            corrTronconAttente: 'Des corrections «\u00a0↻\u00a0» de cette voie attendent\u00a0: enregistrez-les, puis recliquez sur «\u00a0↻\u00a0» pour la suite.',
             corrSegDecharge: l => 'WME a déchargé le segment d’une modification WBC en attente (' + l + ')\u00a0: revenez sur cette zone avant d’enregistrer, ou enregistrez zone par zone.',
             tagHnTrouves: n => 'Numéros de cette voie (' + n + ') — «\u00a0⇄\u00a0» en RPP',
             tagHnGoTip: 'Centrer la carte sur ce numéro.',
@@ -1433,6 +1437,8 @@
             ajHnAmenerAttente: 'Zuerst die offenen Änderungen speichern (oder verwerfen): die Karte jetzt zu bewegen, könnte WME ihr Segment entladen lassen.',
             corrCarteFigee: 'Korrekturen „↻“ warten auf das Speichern: Die Karte verlässt ihre Straße nicht (WME würde ihre Segmente entladen und das Speichern abstürzen). Speichern, dann weitermachen.',
             corrAutreVoie: 'Korrekturen „↻“ einer anderen Straße warten: zuerst speichern.',
+            corrTroncon: n => 'Lange Straße: ' + n + ' Nummer(n) außerhalb dieses Bereichs. Speichern, dann erneut auf „↻“ klicken für den Rest.',
+            corrTronconAttente: 'Korrekturen „↻“ dieser Straße warten: speichern, dann erneut auf „↻“ klicken für den Rest.',
             corrSegDecharge: l => 'WME hat das Segment einer offenen WBC-Änderung entladen (' + l + '): vor dem Speichern zu diesem Bereich zurückkehren oder bereichsweise speichern.',
             tagHnTrouves: n => 'Nummern dieser Straße (' + n + ') — „⇄“ zu RPP',
             tagHnGoTip: 'Karte auf diese Nummer zentrieren.',
@@ -1907,6 +1913,8 @@
             ajHnAmenerAttente: 'Guarde (o deshaga) primero las ediciones pendientes: mover el mapa ahora podría hacer que WME descargue su segmento.',
             corrCarteFigee: 'Hay correcciones «↻» pendientes de guardar: el mapa no sale de su calle (WME descargaría sus segmentos y el guardado fallaría). Guarde y luego continúe.',
             corrAutreVoie: 'Hay correcciones «↻» de otra calle pendientes: guárdelas primero.',
+            corrTroncon: n => 'Calle larga: ' + n + ' número(s) fuera de esta zona. Guarde y vuelva a pulsar «↻» para el resto.',
+            corrTronconAttente: 'Hay correcciones «↻» de esta calle pendientes: guárdelas y vuelva a pulsar «↻» para el resto.',
             corrSegDecharge: l => 'WME descargó el segmento de una edición de WBC pendiente (' + l + '): vuelva a esa zona antes de guardar, o guarde zona por zona.',
             tagHnTrouves: n => 'Números de esta calle (' + n + ') — «⇄» a RPP',
             tagHnGoTip: 'Centrar el mapa en este número.',
@@ -2381,6 +2389,8 @@
             ajHnAmenerAttente: 'Salva (o annulla) prima le modifiche in attesa: spostare la mappa ora potrebbe far scaricare a WME il loro segmento.',
             corrCarteFigee: 'Correzioni «↻» in attesa di salvataggio: la mappa non lascia la loro via (WME scaricherebbe i loro segmenti e il salvataggio fallirebbe). Salva, poi continua.',
             corrAutreVoie: 'Correzioni «↻» di un’altra strada in attesa: salvale prima.',
+            corrTroncon: n => 'Strada lunga: ' + n + ' numero/i fuori da questa zona. Salva, poi clicca di nuovo «↻» per il resto.',
+            corrTronconAttente: 'Correzioni «↻» di questa strada in attesa: salvale, poi clicca di nuovo «↻» per il resto.',
             corrSegDecharge: l => 'WME ha scaricato il segmento di una modifica WBC in attesa (' + l + '): torna su quella zona prima di salvare, o salva zona per zona.',
             tagHnTrouves: n => 'Numeri di questa via (' + n + ') — «⇄» in RPP',
             tagHnGoTip: 'Centra la mappa su questo numero.',
@@ -2855,6 +2865,8 @@
             ajHnAmenerAttente: 'Salve (ou desfaça) primeiro as edições pendentes: mover o mapa agora pode fazer o WME descarregar o segmento delas.',
             corrCarteFigee: 'Há correções “↻” aguardando salvamento: o mapa não sai da rua delas (o WME descarregaria seus segmentos e o salvamento falharia). Salve e depois continue.',
             corrAutreVoie: 'Há correções “↻” de outra rua pendentes: salve-as primeiro.',
+            corrTroncon: n => 'Rua longa: ' + n + ' número(s) fora desta área. Salve e clique de novo em “↻” para o resto.',
+            corrTronconAttente: 'Há correções “↻” desta rua pendentes: salve-as e clique de novo em “↻” para o resto.',
             corrSegDecharge: l => 'O WME descarregou o segmento de uma edição do WBC pendente (' + l + '): volte a essa área antes de salvar, ou salve área por área.',
             tagHnTrouves: n => 'Números desta rua (' + n + ') — “⇄” para RPP',
             tagHnGoTip: 'Centralizar o mapa neste número.',
@@ -3329,6 +3341,8 @@
             ajHnAmenerAttente: 'Guarde (ou anule) primeiro as edições pendentes: mover o mapa agora pode fazer o WME descarregar o segmento delas.',
             corrCarteFigee: 'Há correções «↻» à espera de gravação: o mapa não sai da rua delas (o WME descarregaria os seus segmentos e a gravação falharia). Grave e depois continue.',
             corrAutreVoie: 'Há correções «↻» de outra rua pendentes: grave-as primeiro.',
+            corrTroncon: n => 'Rua longa: ' + n + ' número(s) fora desta zona. Grave e clique de novo em «↻» para o resto.',
+            corrTronconAttente: 'Há correções «↻» desta rua pendentes: grave-as e clique de novo em «↻» para o resto.',
             corrSegDecharge: l => 'O WME descarregou o segmento de uma edição do WBC pendente (' + l + '): volte a essa zona antes de guardar, ou guarde zona a zona.',
             tagHnTrouves: n => 'Números desta rua (' + n + ') — «⇄» para RPP',
             tagHnGoTip: 'Centrar o mapa neste número.',
@@ -3803,6 +3817,8 @@
             ajHnAmenerAttente: 'שמרו (או בטלו) קודם את העריכות הממתינות: הזזת המפה עכשיו עלולה לגרום ל-WME לפרוק את המקטע שלהן.',
             corrCarteFigee: 'תיקוני ↻ ממתינים לשמירה: המפה לא עוזבת את הרחוב שלהם (WME היה פורק את המקטעים שלהם והשמירה הייתה קורסת). שמרו ואז המשיכו.',
             corrAutreVoie: 'תיקוני ↻ של רחוב אחר ממתינים: שמרו אותם קודם.',
+            corrTroncon: n => 'רחוב ארוך: ' + (un1(n) ? 'מספר אחד נמצא' : n + ' מספרים נמצאים') + ' מחוץ לאזור הזה. שמרו, ואז לחצו שוב על ↻ להמשך.',
+            corrTronconAttente: 'תיקוני ↻ של רחוב זה ממתינים: שמרו אותם, ואז לחצו שוב על ↻ להמשך.',
             corrSegDecharge: l => 'WME פרק את המקטע של עריכת WBC ממתינה (' + l + '): חזרו לאזור הזה לפני השמירה, או שמרו אזור אחר אזור.',
             tagHnTrouves: n => 'מספרי הרחוב (' + n + ') — „⇄” ל-RPP',
             tagHnGoTip: 'מרכזו את המפה על מספר זה.',
@@ -10740,6 +10756,9 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         if (!liste.length) return;
         if (!(await lireDroitGeste(seule ? 'hn1' : 'voie'))) { rendre(); statut(t(seule ? 'ajHn1Rights' : 'ajHnRights'), true); return; }
         if (corrAilleurs(v)) { vue.hnMsg = { i, txt: t('corrAutreVoie'), err: true }; statut(t('corrAutreVoie'), true); rendre(); return; }
+        // 0.30.40 — voie longue corrigée par tronçons (voir plus bas) : tant que le tronçon précédent n'est pas enregistré, la voie
+        // entière ne repart pas (elle emmènerait la carte ailleurs et ferait décharger les segments en attente).
+        if (!seule && v.adresses.some(a => a.corrPose)) { vue.hnMsg = { i, txt: t('corrTronconAttente'), err: true }; statut(t('corrTronconAttente'), true); rendre(); return; }
         // Un numéro qui prend la valeur d'un autre en cours de correction attend que celui-ci ait changé ; un échange
         // circulaire (12 ⇄ 14) est laissé à la main.
         const reste = liste.map(a => ({ a, c: corrDe(a) })), ordre = [], refus = [];
@@ -10753,6 +10772,35 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         hnEnCours = true;
         hnStop = false;
         majArrierePlan(true);
+        // 0.30.40 — Ju2P0mme (29/11, rue longue de Tours, segment 256745486) : sur une voie longue, le parcours numéro par numéro
+        // déplaçait la carte, WME déchargeait les segments des premières corrections, le retour « voie entière » dézoomait (erreur
+        // rouge) et l'enregistrement de modifications sur des segments absents faisait planter WME. Désormais la voie entière se
+        // corrige par TRONÇONS : la carte se cale (zoom 17 au moins) sur le premier numéro, et seuls les numéros visibles à l'écran
+        // (marge de 8 %) sont corrigés, sans plus bouger la carte ; les autres attendent l'enregistrement et un nouveau clic.
+        // Un numéro qui dépend d'un numéro laissé pour plus tard (il prend sa valeur) attend avec lui.
+        let restants = 0;
+        if (!seule && ordre.length > 1) {
+            const c0 = ordre[0].c;
+            let ext = null;
+            try {
+                const av0 = await assurerVue(c0.lon, c0.lat);
+                if (av0 !== 'zoom' && av0 !== 'fige') ext = await sdk.Map.getMapExtent();
+            } catch (e) { log('tronçon : ' + e.message); }
+            if (ext) {
+                const mx = (ext[2] - ext[0]) * 0.08, my = (ext[3] - ext[1]) * 0.08;
+                const dans = c => Number.isFinite(c.lon) && Number.isFinite(c.lat) && c.lon >= ext[0] + mx && c.lon <= ext[2] - mx && c.lat >= ext[1] + my && c.lat <= ext[3] - my;
+                const garde = [], plusTard = [];
+                ordre.forEach((x, n) => {
+                    const attend = n > 0 && (!dans(x.c) || plusTard.some(y => Core.normNum(y.c.avant) === Core.normNum(x.c.apres)));
+                    (attend ? plusTard : garde).push(x);
+                });
+                restants = plusTard.length;
+                if (restants) {
+                    ordre.splice(0, ordre.length, ...garde);
+                    log('voie longue : ' + garde.length + ' numéro(s) corrigé(s) dans ce tronçon, ' + restants + ' après enregistrement');
+                }
+            }
+        }
         // 0.30.01 — l'auteur (25/11) : « on ne sait pas qu'il réfléchit ». Même retour que la pose : bouton grisé, « Arrêter »
         // (lot), état « Correction n/N » dans la voie (roue) et dans la ligne d'état, à chaque numéro et pendant le chargement
         // de sa zone ; le numéro courant est la pastille courante, la carte se centre sur lui, puis le cercle « posé » apparaît.
@@ -10837,10 +10885,16 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             let dechTxt = '';
             if (faits) {
                 const dech = (await correctionsDechargees()).filter(x => v.adresses.includes(x.a));
-                if (dech.length && v.bbox) {
-                    await cadrer(v.bbox);
-                    if ((await sdk.Map.getZoomLevel()) < 16) await sdk.Map.setMapCenter({ lonLat: { lon: (v.bbox[0] + v.bbox[2]) / 2, lat: (v.bbox[1] + v.bbox[3]) / 2 }, zoomLevel: 16 });
-                    await new Promise(r => setTimeout(r, 2500));
+                if (dech.length) {
+                    // 0.30.40 — plus de cadrage sur la voie ENTIÈRE (il dézoomait une voie longue sous le zoom de chargement et laissait
+                    // ses extrémités déchargées : l'« erreur rouge » de Ju2P0mme, 29/11). Retour au zoom 17 sur chaque correction
+                    // déchargée, 5 au plus (avec les tronçons, il ne devrait plus y en avoir).
+                    for (const x of dech.slice(0, 5)) {
+                        const p = x.a.corr && Number.isFinite(x.a.corr.lon) ? x.a.corr : x.a;
+                        if (!Number.isFinite(p.lon) || !Number.isFinite(p.lat)) continue;
+                        try { await sdk.Map.setMapCenter({ lonLat: { lon: p.lon, lat: p.lat }, zoomLevel: Math.max(17, await sdk.Map.getZoomLevel()) }); } catch (e) { }
+                        await new Promise(r => setTimeout(r, 2500));
+                    }
                     const reste = (await correctionsDechargees()).filter(x => v.adresses.includes(x.a));
                     log('corrections : ' + dech.length + ' segment(s) déchargé(s) pendant le parcours, ' + reste.length + ' après retour sur la voie');
                     if (reste.length) dechTxt = ' ' + t('corrSegDecharge', [...new Set(reste.map(x => x.seg))].join(', '));
@@ -10848,7 +10902,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             }
             const verrous = (nVerrou ? ' ' + t('corrLockSkip', nb(nVerrou)) : '') + (refusRpp.length ? ' ' + t('corrRppSkip', refusRpp.join(', ')) : '') + (refusHn.length ? ' ' + t('corrHnSkip', refusHn.join(', ')) : '') + dechTxt;
             if (!msg && suggRetiree && !faits) msg = [t('suggAttente'), true];
-            const stop = arrete ? ' ' + t('ajHnStopped') : '';
+            const stop = (arrete ? ' ' + t('ajHnStopped') : '') + (restants && !arrete ? ' ' + t('corrTroncon', nb(restants)) : '');
             if (!msg) msg = faits ? [t('corrDone', nb(faits)) + (sugg ? ' ' + t('ajHn1Lock', sugg.num, sugg.niveau) : '') + (refus.length ? ' ' + t('corrRefus', refus.join(', ')) : '') + verrous + stop, false]
                 : [t('corrNone', refus.join(', ')) + verrous + stop, true];
         } catch (e) { log('correction : ' + e.message); msg = [t('rhnErr', e.message), true]; }
@@ -10904,6 +10958,8 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             T.manquants--;
             if (v.presents === v.ban) T.voiesCompletes++;
         }
+        // 0.30.41 — « enregistrez d'abord ce tronçon » ne vaut plus une fois enregistré (vu à l'essai du 29/11, avenue de la Tranchée).
+        if (vue.hnMsg && vue.hnMsg.txt === t('corrTronconAttente')) vue.hnMsg = null;
         rendre();
         appliquerVisibilite();
     }
