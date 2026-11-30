@@ -3,7 +3,8 @@
 Userscript pour le Waze Map Editor (WME). Pour une **commune** ou un **département entier**, WBC compare la
 **Base Adresse Nationale (BAN)** aux numéros de WME, posés sur les segments (HN) ou en lieux résidentiels (RPP),
 et rend les chiffres, les statistiques et un **état des lieux voie par voie** : ce qui manque, ce qui est en trop,
-ce qui est mal écrit et les voies dont le nom ne correspond pas.
+ce qui est mal écrit, les voies dont le nom ne correspond pas et, depuis la 0.30.42, les rues de WME qu’aucune voie de la
+BAN ne porte.
 
 - **Installer** : [GreasyFork](https://greasyfork.org/scripts/600088) (Tampermonkey le met ensuite à jour seul).
 - **Questions et retours** : [Discuss](https://www.waze.com/discuss/t/415956) ou la

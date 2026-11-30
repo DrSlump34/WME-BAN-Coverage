@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.30.41
+// @version      0.30.42
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -104,7 +104,7 @@
             hMatchT: 'When is a number found',
             hMatchB: '<p>A BAN address is found when WME has the same number (suffixes included: <i>bis</i>, <i>ter</i>, letters) less than 150 m away, and:</p><table class="wbc-help-table"><tr><td>1</td><td>on a street with the same name (main or alternate name), or one that differs only by an article (“Avenue Sembrancher” = “Avenue de Sembrancher”; the name gap is still reported);</td></tr><tr><td>2</td><td>or on a segment that carries this street\'s addresses, <b>named or not</b>;</td></tr><tr><td>3</td><td>or less than 30 m from the address.</td></tr></table><p>Rule 1 is tried first everywhere, then 2, then 3. A WME number is used only once.</p>',
             hNamesT: 'The «\u00a0WME street\u00a0» column',
-            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>the segments near the addresses carry the BAN name.</td></tr><tr><td><i>name</i></td><td>they carry another name: the name to check.</td></tr><tr><td><i>no name</i></td><td>they carry no name.</td></tr><tr><td><i>no segment</i></td><td>no segment less than 80 m from the addresses.</td></tr><tr><td>&#x2713; alt</td><td>the BAN name is carried as an <b>alternate</b> name; the main name is shown next to it.</td></tr><tr><td>road no.</td><td>the main name is a road number and the BAN name is missing from the alternate names: add it.</td></tr><tr><td>type</td><td>only the street type differs (Rue / Chemin…).</td></tr><tr><td>article · spelling · partial</td><td>close names: an article, a letter or two, or a shortened form. <i>missing from WME</i>: the street is not in WME, the name shown is the neighbouring one.</td></tr><tr><td>&#x2713; parking</td><td>no named segment, but a parking lot place nearby carries the BAN name: nothing to rename.</td></tr><tr><td>&#x2713; BAN spelling</td><td>same name but for a hyphen or a dot (“Rue Paul-Louis Courier” / “Rue Paul Louis Courier”): nothing to rename.</td></tr></table><p>A missing number shown in orange with <b>≠</b> exists in WME with another suffix (12 b / 12bis): to check. If WME only has the bare number (32 / 32 B), it is placed anyway and the warning stays.</p><p>&#x26A0; marks a BAN name that no segment of the commune carries.</p>',
+            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>the segments near the addresses carry the BAN name.</td></tr><tr><td><i>name</i></td><td>they carry another name: the name to check.</td></tr><tr><td><i>no name</i></td><td>they carry no name.</td></tr><tr><td><i>no segment</i></td><td>no segment less than 80 m from the addresses.</td></tr><tr><td>&#x2713; alt</td><td>the BAN name is carried as an <b>alternate</b> name; the main name is shown next to it.</td></tr><tr><td>road no.</td><td>the main name is a road number and the BAN name is missing from the alternate names: add it.</td></tr><tr><td>type</td><td>only the street type differs (Rue / Chemin…).</td></tr><tr><td>article · spelling · partial</td><td>close names: an article, a letter or two, or a shortened form. <i>missing from WME</i>: the street is not in WME, the name shown is the neighbouring one.</td></tr><tr><td>&#x2713; parking</td><td>no named segment, but a parking lot place nearby carries the BAN name: nothing to rename.</td></tr><tr><td>&#x2713; BAN spelling</td><td>same name but for a hyphen or a dot (“Rue Paul-Louis Courier” / “Rue Paul Louis Courier”): nothing to rename.</td></tr></table><p>A missing number shown in orange with <b>≠</b> exists in WME with another suffix (12 b / 12bis): to check. If WME only has the bare number (32 / 32 B), it is placed anyway and the warning stays.</p><p>&#x26A0; marks a BAN name that no segment of the commune carries.</p><p><i>WME streets with no BAN address</i>: main names of segments of the commune that no BAN street carries, even approximately. Read only: select the segments, then check on site.</p>',
             hLimitsT: 'Good to know',
             hLimitsB: "<p>A whole département takes a few minutes: the BAN is read commune by commune, WME in squares of about 5 km. The button Stop interrupts it; what is done stays displayed, and failed communes can be retried alone.</p><p>Paris, Marseille and Lyon are read district by district. Scans are kept in this browser only (IndexedDB), never elsewhere, with your preferences (area, switches, window position, point colours); they are flagged when the BAN or WME changed since.</p><p><b>Detached window</b> (⧉ in the header, Chrome and Edge only): the WBC window moves into a window of its own, on a second screen for instance; ⧉ or closing that window puts it back into WME. The map, its bubbles and notices stay in the WME window, and WME shortcuts (Ctrl+Z…) do not work in the detached window.</p>",
             hSafeB: "The script changes the map only at an editor’s request. All ranks: the “+” of one address (a number or an RPP), “⇄” (an RPP replaced by a number, or a number turned into an RPP) and “↻” (one number rewritten). For an L6: “Add the house numbers” and “Correct the numbers” of a whole street. At most 500 edits per sliding hour, for each editor (“↻” outside the quota); it never saves. Its results stay in this browser.",
@@ -356,6 +356,10 @@
             sigMotif: m => 'reason: ' + m,
             sigDeja: (d, st) => 'Already reported on ' + d + ' (' + st + ').',
             snbT: (v, a) => 'Unnamed streets in the BAN (' + v + ' streets, ' + a + ' addresses)',
+            retT: (v, s) => 'WME streets with no BAN address (' + v + (un1(v) ? ' name, ' : ' names, ') + s + (un1(s) ? ' segment)' : ' segments)'),
+            retTip: 'Main names of WME segments in the commune (city of the commune, or no city) that no BAN street carries, even approximately: often a street that the BAN merged into another one. Streets, primary streets, highways and narrow streets only; route numbers left out. Only streets with addresses are in the BAN file: check on site before renaming.',
+            retLine: (n, m) => n + (un1(n) ? ' segment · ' : ' segments · ') + m + ' m',
+            tipSufChif: b => 'Numbered BAN suffix (' + b + ', not ' + String(b).replace('-', '') + '): never added, check on site; report it to the town hall if it is a mistake',
             snbTip: 'The municipality published these addresses under a placeholder street name (“Non renseigné”…): nothing can be added in WME until it names the street. One line per BAN street, outside the coverage rate. Report it, or contact the town hall.',
             snbPres: n => 'near “' + n + '” in WME',
             snbNone: 'no named WME street nearby',
@@ -580,7 +584,7 @@
             hMatchT: 'Quand un numéro est trouvé',
             hMatchB: '<p>Une adresse BAN est trouvée quand WME porte le même numéro (suffixes compris\u00a0: <i>bis</i>, <i>ter</i>, lettres) à moins de 150\u00a0m, et\u00a0:</p><table class="wbc-help-table"><tr><td>1</td><td>sur une voie du même nom (nom principal ou alternatif), ou qui n’en diffère que par un article («\u00a0Avenue Sembrancher\u00a0» = «\u00a0Avenue de Sembrancher\u00a0»\u00a0; l’écart de nom reste signalé)\u00a0;</td></tr><tr><td>2</td><td>ou sur un segment qui porte les adresses de cette voie, <b>nommé ou non</b>\u00a0;</td></tr><tr><td>3</td><td>ou à moins de 30\u00a0m de l’adresse.</td></tr></table><p>La règle 1 est essayée partout d’abord, puis la 2, puis la 3. Un numéro WME ne sert qu’une fois.</p>',
             hNamesT: 'La colonne «\u00a0Voie WME\u00a0»',
-            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>les segments proches des adresses portent le nom de la BAN.</td></tr><tr><td><i>nom</i></td><td>ils portent un autre nom\u00a0: le nom à vérifier.</td></tr><tr><td><i>sans nom</i></td><td>ils ne portent aucun nom.</td></tr><tr><td><i>aucun segment</i></td><td>aucun segment à moins de 80\u00a0m des adresses.</td></tr><tr><td>&#x2713; alt</td><td>le nom de la BAN est porté en nom <b>alternatif</b>\u00a0; le nom principal est affiché à côté.</td></tr><tr><td>n° de route</td><td>le nom principal est un numéro de route et le nom de la BAN manque aux noms alternatifs\u00a0: à ajouter.</td></tr><tr><td>type</td><td>seul le type de voie diffère (Rue / Chemin…).</td></tr><tr><td>article · orthographe · partiel</td><td>noms proches\u00a0: un article, une ou deux lettres, ou une forme abrégée. <i>absente de WME</i>\u00a0: la voie n’existe pas dans WME, le nom montré est celui de la voisine.</td></tr><tr><td>&#x2713; parking</td><td>aucun segment nommé, mais un lieu Parking voisin porte le nom de la BAN\u00a0: rien à renommer.</td></tr><tr><td>&#x2713; graphie BAN</td><td>même nom à un tiret ou un point près («\u00a0Rue Paul-Louis Courier\u00a0» / «\u00a0Rue Paul Louis Courier\u00a0»)\u00a0: rien à renommer.</td></tr></table><p>Un numéro manquant en orange avec <b>≠</b> existe dans WME avec un autre suffixe (12 b / 12bis)\u00a0: à vérifier. Si WME n’a que le numéro seul (32 / 32 B), il se pose quand même et l’avertissement reste.</p><p>&#x26A0; signale un nom de la BAN qu’aucun segment de la commune ne porte.</p>',
+            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>les segments proches des adresses portent le nom de la BAN.</td></tr><tr><td><i>nom</i></td><td>ils portent un autre nom\u00a0: le nom à vérifier.</td></tr><tr><td><i>sans nom</i></td><td>ils ne portent aucun nom.</td></tr><tr><td><i>aucun segment</i></td><td>aucun segment à moins de 80\u00a0m des adresses.</td></tr><tr><td>&#x2713; alt</td><td>le nom de la BAN est porté en nom <b>alternatif</b>\u00a0; le nom principal est affiché à côté.</td></tr><tr><td>n° de route</td><td>le nom principal est un numéro de route et le nom de la BAN manque aux noms alternatifs\u00a0: à ajouter.</td></tr><tr><td>type</td><td>seul le type de voie diffère (Rue / Chemin…).</td></tr><tr><td>article · orthographe · partiel</td><td>noms proches\u00a0: un article, une ou deux lettres, ou une forme abrégée. <i>absente de WME</i>\u00a0: la voie n’existe pas dans WME, le nom montré est celui de la voisine.</td></tr><tr><td>&#x2713; parking</td><td>aucun segment nommé, mais un lieu Parking voisin porte le nom de la BAN\u00a0: rien à renommer.</td></tr><tr><td>&#x2713; graphie BAN</td><td>même nom à un tiret ou un point près («\u00a0Rue Paul-Louis Courier\u00a0» / «\u00a0Rue Paul Louis Courier\u00a0»)\u00a0: rien à renommer.</td></tr></table><p>Un numéro manquant en orange avec <b>≠</b> existe dans WME avec un autre suffixe (12 b / 12bis)\u00a0: à vérifier. Si WME n’a que le numéro seul (32 / 32 B), il se pose quand même et l’avertissement reste.</p><p>&#x26A0; signale un nom de la BAN qu’aucun segment de la commune ne porte.</p><p><i>Rues de WME sans adresse BAN</i>\u00a0: noms principaux de segments de la commune qu’aucune voie de la BAN ne porte, même approximativement. Lecture seule\u00a0: sélectionnez les segments, puis vérifiez sur place.</p>',
             hLimitsT: 'Bon à savoir',
             hLimitsB: "<p>Un département entier prend quelques minutes\u00a0: la BAN se lit commune par commune, WME par carreaux d’environ 5\u00a0km. Le bouton Arrêter l’interrompt\u00a0; ce qui est fait reste affiché, et les communes en échec se reprennent seules.</p><p>Paris, Marseille et Lyon se lisent arrondissement par arrondissement. Les balayages sont gardés dans ce navigateur seulement (IndexedDB), jamais ailleurs, avec vos préférences (périmètre, interrupteurs, place de la fenêtre, couleurs des points)\u00a0; ils sont signalés quand la BAN ou WME a changé depuis.</p><p><b>Fenêtre détachée</b> (⧉ de l’en-tête, Chrome et Edge seulement)\u00a0: la fenêtre de WBC passe dans une fenêtre à part, sur un second écran par exemple\u00a0; ⧉ ou la fermeture de cette fenêtre la remet dans WME. La carte, ses bulles et les avis restent dans la fenêtre de WME, et les raccourcis de WME (Ctrl+Z…) ne répondent pas dans la fenêtre détachée.</p>",
             hSafeB: "Le script ne modifie la carte qu’à la demande d’un éditeur. Tous rangs\u00a0: le «\u00a0+\u00a0» d’une adresse (un numéro ou un RPP), «\u00a0⇄\u00a0» (un RPP remplacé par un numéro, ou un numéro transformé en RPP) et «\u00a0↻\u00a0» (un numéro réécrit). Pour un L6\u00a0: «\u00a0Ajouter les numéros\u00a0» et «\u00a0Corriger les numéros\u00a0» d’une voie entière. Au plus 500 éditions par heure glissante, pour chacun («\u00a0↻\u00a0» hors quota)\u00a0; il n’enregistre jamais. Ses résultats restent dans ce navigateur.",
@@ -832,6 +836,10 @@
             sigMotif: m => 'motif\u00a0: ' + m,
             sigDeja: (d, st) => 'Déjà signalé le ' + d + ' (' + st + ').',
             snbT: (v, a) => 'Voies sans nom dans la BAN (' + v + ' voies, ' + a + ' adresses)',
+            retT: (v, s) => 'Rues de WME sans adresse BAN (' + v + (un(v) ? ' nom, ' : ' noms, ') + s + (un(s) ? ' segment)' : ' segments)'),
+            retTip: 'Noms principaux de segments WME de la commune (ville de la commune, ou sans ville) qu’aucune voie de la BAN ne porte, même approximativement\u00a0: souvent une rue que la BAN a fondue dans une autre. Rues, rues principales, routes et ruelles seulement\u00a0; numéros de route écartés. Le fichier BAN ne contient que les voies à adresses\u00a0: à vérifier sur place avant de renommer.',
+            retLine: (n, m) => n + (un(n) ? ' segment · ' : ' segments · ') + m + '\u00a0m',
+            tipSufChif: b => 'Suffixe chiffré de la BAN (' + b + ', pas ' + String(b).replace('-', '') + ')\u00a0: jamais posé, à vérifier sur place\u00a0; signalez-le à la mairie si c’est une erreur',
             snbTip: 'La commune a publié ces adresses sous un nom de remplacement («\u00a0Non renseigné\u00a0»…)\u00a0: rien à poser dans WME tant qu’elle n’a pas nommé la voie. Une ligne par voie BAN, hors du taux de couverture. À signaler, ou à voir avec la mairie.',
             snbPres: n => 'près de «\u00a0' + n + '\u00a0» dans WME',
             snbNone: 'aucune voie nommée de WME à proximité',
@@ -1056,7 +1064,7 @@
             hMatchT: 'Wann eine Nummer gefunden ist',
             hMatchB: '<p>Eine BAN-Adresse gilt als gefunden, wenn das WME dieselbe Nummer (mit Zusätzen: <i>bis</i>, <i>ter</i>, Buchstaben) in weniger als 150 m trägt, und zwar:</p><table class="wbc-help-table"><tr><td>1</td><td>an einer Straße mit demselben Namen (Haupt- oder Alternativname) oder einem, der sich nur durch einen Artikel unterscheidet („Avenue Sembrancher“ = „Avenue de Sembrancher“; die Namensabweichung wird weiter gemeldet);</td></tr><tr><td>2</td><td>oder an einem Segment, das die Adressen dieser Straße trägt, <b>mit oder ohne Namen</b>;</td></tr><tr><td>3</td><td>oder weniger als 30 m von der Adresse entfernt.</td></tr></table><p>Regel 1 wird überall zuerst versucht, dann 2, dann 3. Eine WME-Nummer zählt nur einmal.</p>',
             hNamesT: 'Die Spalte „WME-Straße“',
-            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>die Segmente bei den Adressen tragen den BAN-Namen.</td></tr><tr><td><i>Name</i></td><td>sie tragen einen anderen Namen: zu prüfen.</td></tr><tr><td><i>ohne Namen</i></td><td>sie tragen keinen Namen.</td></tr><tr><td><i>kein Segment</i></td><td>kein Segment näher als 80 m an den Adressen.</td></tr><tr><td>&#x2713; alt</td><td>der BAN-Name steht als <b>Alternativname</b>; der Hauptname steht daneben.</td></tr><tr><td>Straßennr.</td><td>der Hauptname ist eine Straßennummer und der BAN-Name fehlt bei den Alternativnamen: ergänzen.</td></tr><tr><td>Typ</td><td>nur der Straßentyp unterscheidet sich (Rue / Chemin…).</td></tr><tr><td>Artikel · Schreibung · gekürzt</td><td>ähnliche Namen: ein Artikel, ein, zwei Buchstaben oder eine Kurzform. <i>fehlt im WME</i>: die Straße fehlt, der gezeigte Name ist der der Nachbarstraße.</td></tr><tr><td>&#x2713; Parkplatz</td><td>kein benanntes Segment, aber ein naher Parkplatz-Ort trägt den BAN-Namen: nichts umzubenennen.</td></tr><tr><td>&#x2713; BAN-Schreibung</td><td>gleicher Name bis auf einen Bindestrich oder Punkt („Rue Paul-Louis Courier“ / „Rue Paul Louis Courier“): nichts umzubenennen.</td></tr></table><p>Eine fehlende Nummer in Orange mit <b>≠</b> steht im WME mit anderem Zusatz (12 b / 12bis): prüfen. Hat WME nur die bloße Nummer (32 / 32 B), wird sie trotzdem gesetzt, die Warnung bleibt.</p><p>&#x26A0; markiert einen BAN-Namen, den kein Segment der Gemeinde trägt.</p>',
+            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>die Segmente bei den Adressen tragen den BAN-Namen.</td></tr><tr><td><i>Name</i></td><td>sie tragen einen anderen Namen: zu prüfen.</td></tr><tr><td><i>ohne Namen</i></td><td>sie tragen keinen Namen.</td></tr><tr><td><i>kein Segment</i></td><td>kein Segment näher als 80 m an den Adressen.</td></tr><tr><td>&#x2713; alt</td><td>der BAN-Name steht als <b>Alternativname</b>; der Hauptname steht daneben.</td></tr><tr><td>Straßennr.</td><td>der Hauptname ist eine Straßennummer und der BAN-Name fehlt bei den Alternativnamen: ergänzen.</td></tr><tr><td>Typ</td><td>nur der Straßentyp unterscheidet sich (Rue / Chemin…).</td></tr><tr><td>Artikel · Schreibung · gekürzt</td><td>ähnliche Namen: ein Artikel, ein, zwei Buchstaben oder eine Kurzform. <i>fehlt im WME</i>: die Straße fehlt, der gezeigte Name ist der der Nachbarstraße.</td></tr><tr><td>&#x2713; Parkplatz</td><td>kein benanntes Segment, aber ein naher Parkplatz-Ort trägt den BAN-Namen: nichts umzubenennen.</td></tr><tr><td>&#x2713; BAN-Schreibung</td><td>gleicher Name bis auf einen Bindestrich oder Punkt („Rue Paul-Louis Courier“ / „Rue Paul Louis Courier“): nichts umzubenennen.</td></tr></table><p>Eine fehlende Nummer in Orange mit <b>≠</b> steht im WME mit anderem Zusatz (12 b / 12bis): prüfen. Hat WME nur die bloße Nummer (32 / 32 B), wird sie trotzdem gesetzt, die Warnung bleibt.</p><p>&#x26A0; markiert einen BAN-Namen, den kein Segment der Gemeinde trägt.</p><p><i>WME-Straßen ohne BAN-Adresse</i>: Hauptnamen von Segmenten der Gemeinde, die keine BAN-Straße trägt, auch nicht annähernd. Nur Lesen: Segmente auswählen, dann vor Ort prüfen.</p>',
             hLimitsT: 'Gut zu wissen',
             hLimitsB: "<p>Ein ganzes Département dauert einige Minuten: die BAN wird Gemeinde für Gemeinde gelesen, das WME in Kacheln von etwa 5 km. Die Schaltfläche Anhalten unterbricht; das Erledigte bleibt sichtbar, und fehlgeschlagene Gemeinden lassen sich einzeln wiederholen.</p><p>Paris, Marseille und Lyon werden Bezirk für Bezirk gelesen. Die Scans bleiben nur in diesem Browser (IndexedDB), nie anderswo, zusammen mit Ihren Einstellungen (Bereich, Schalter, Fensterposition, Punktfarben); sie werden markiert, wenn sich BAN oder WME seitdem geändert haben.</p><p><b>Gelöstes Fenster</b> (⧉ im Fensterkopf, nur Chrome und Edge): das WBC-Fenster wandert in ein eigenes Fenster, z. B. auf einen zweiten Bildschirm; ⧉ oder das Schließen dieses Fensters holt es zurück in WME. Die Karte, ihre Blasen und die Hinweise bleiben im WME-Fenster, und WME-Tastenkürzel (Strg+Z …) wirken im gelösten Fenster nicht.</p>",
             hSafeB: "Das Skript ändert die Karte nur auf Anforderung eines Editors. Alle Ränge: das „+“ einer Adresse (eine Nummer oder ein RPP), „⇄“ (ein RPP durch eine Nummer ersetzt oder eine Nummer in einen RPP umgewandelt) und „↻“ (eine Nummer neu geschrieben). Für einen L6: „Hausnummern hinzufügen“ und „Nummern korrigieren“ für eine ganze Straße. Höchstens 500 Bearbeitungen pro gleitender Stunde und Editor („↻“ außerhalb des Kontingents); es speichert nie. Seine Ergebnisse bleiben in diesem Browser.",
@@ -1308,6 +1316,10 @@
             sigMotif: m => 'Begründung: ' + m,
             sigDeja: (d, st) => 'Bereits gemeldet am ' + d + ' (' + st + ').',
             snbT: (v, a) => 'Straßen ohne Namen in der BAN (' + v + ' Straßen, ' + a + ' Adressen)',
+            retT: (v, s) => 'WME-Straßen ohne BAN-Adresse (' + v + (un1(v) ? ' Name, ' : ' Namen, ') + s + (un1(s) ? ' Segment)' : ' Segmente)'),
+            retTip: 'Hauptnamen von WME-Segmenten der Gemeinde (Ort der Gemeinde oder ohne Ort), die keine BAN-Straße trägt, auch nicht annähernd: oft eine Straße, die die BAN mit einer anderen zusammengelegt hat. Nur Straßen, Hauptstraßen, Landstraßen und schmale Straßen; Straßennummern ausgenommen. Die BAN-Datei enthält nur Straßen mit Adressen: vor dem Umbenennen vor Ort prüfen.',
+            retLine: (n, m) => n + (un1(n) ? ' Segment · ' : ' Segmente · ') + m + ' m',
+            tipSufChif: b => 'Nummerierter BAN-Zusatz (' + b + ', nicht ' + String(b).replace('-', '') + '): nie gesetzt, vor Ort prüfen; bei einem Fehler der Gemeinde melden',
             snbTip: 'Die Gemeinde hat diese Adressen unter einem Platzhalternamen veröffentlicht („Non renseigné“…): im WME ist nichts zu setzen, solange sie die Straße nicht benennt. Eine Zeile pro BAN-Straße, außerhalb der Abdeckungsquote. Melden oder mit dem Rathaus klären.',
             snbPres: n => 'nahe „' + n + '“ im WME',
             snbNone: 'keine benannte WME-Straße in der Nähe',
@@ -1532,7 +1544,7 @@
             hMatchT: 'Cuándo se encuentra un número',
             hMatchB: '<p>Una dirección BAN se encuentra cuando WME tiene el mismo número (sufijos incluidos: <i>bis</i>, <i>ter</i>, letras) a menos de 150 m, y:</p><table class="wbc-help-table"><tr><td>1</td><td>en una calle con el mismo nombre (principal o alternativo), o que solo difiere en un artículo («Avenue Sembrancher» = «Avenue de Sembrancher»; la diferencia de nombre se sigue señalando);</td></tr><tr><td>2</td><td>o en un segmento que lleva las direcciones de esa calle, <b>con nombre o sin él</b>;</td></tr><tr><td>3</td><td>o a menos de 30 m de la dirección.</td></tr></table><p>La regla 1 se prueba primero en todas partes, luego la 2, luego la 3. Un número de WME solo sirve una vez.</p>',
             hNamesT: 'La columna «Calle WME»',
-            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>los segmentos cercanos a las direcciones llevan el nombre de la BAN.</td></tr><tr><td><i>nombre</i></td><td>llevan otro nombre: el nombre a revisar.</td></tr><tr><td><i>sin nombre</i></td><td>no llevan ningún nombre.</td></tr><tr><td><i>ningún segmento</i></td><td>ningún segmento a menos de 80 m de las direcciones.</td></tr><tr><td>&#x2713; alt</td><td>el nombre de la BAN figura como nombre <b>alternativo</b>; el nombre principal aparece al lado.</td></tr><tr><td>n.º de carretera</td><td>el nombre principal es un número de carretera y el nombre de la BAN falta en los alternativos: añadirlo.</td></tr><tr><td>tipo</td><td>solo difiere el tipo de vía (Rue / Chemin…).</td></tr><tr><td>artículo · ortografía · parcial</td><td>nombres parecidos: un artículo, una o dos letras, o una forma abreviada. <i>ausente de WME</i>: la calle no existe en WME, el nombre mostrado es el de la vecina.</td></tr><tr><td>&#x2713; aparcamiento</td><td>ningún segmento con nombre, pero un lugar Aparcamiento cercano lleva el nombre de la BAN: nada que renombrar.</td></tr><tr><td>&#x2713; grafía BAN</td><td>mismo nombre salvo un guion o un punto («Rue Paul-Louis Courier» / «Rue Paul Louis Courier»): nada que renombrar.</td></tr></table><p>Un número que falta en naranja con <b>≠</b> existe en WME con otro sufijo (12 b / 12bis): revisar. Si WME solo tiene el número sin sufijo (32 / 32 B), se coloca igualmente y el aviso se mantiene.</p><p>&#x26A0; señala un nombre de la BAN que ningún segmento del municipio lleva.</p>',
+            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>los segmentos cercanos a las direcciones llevan el nombre de la BAN.</td></tr><tr><td><i>nombre</i></td><td>llevan otro nombre: el nombre a revisar.</td></tr><tr><td><i>sin nombre</i></td><td>no llevan ningún nombre.</td></tr><tr><td><i>ningún segmento</i></td><td>ningún segmento a menos de 80 m de las direcciones.</td></tr><tr><td>&#x2713; alt</td><td>el nombre de la BAN figura como nombre <b>alternativo</b>; el nombre principal aparece al lado.</td></tr><tr><td>n.º de carretera</td><td>el nombre principal es un número de carretera y el nombre de la BAN falta en los alternativos: añadirlo.</td></tr><tr><td>tipo</td><td>solo difiere el tipo de vía (Rue / Chemin…).</td></tr><tr><td>artículo · ortografía · parcial</td><td>nombres parecidos: un artículo, una o dos letras, o una forma abreviada. <i>ausente de WME</i>: la calle no existe en WME, el nombre mostrado es el de la vecina.</td></tr><tr><td>&#x2713; aparcamiento</td><td>ningún segmento con nombre, pero un lugar Aparcamiento cercano lleva el nombre de la BAN: nada que renombrar.</td></tr><tr><td>&#x2713; grafía BAN</td><td>mismo nombre salvo un guion o un punto («Rue Paul-Louis Courier» / «Rue Paul Louis Courier»): nada que renombrar.</td></tr></table><p>Un número que falta en naranja con <b>≠</b> existe en WME con otro sufijo (12 b / 12bis): revisar. Si WME solo tiene el número sin sufijo (32 / 32 B), se coloca igualmente y el aviso se mantiene.</p><p>&#x26A0; señala un nombre de la BAN que ningún segmento del municipio lleva.</p><p><i>Calles de WME sin dirección BAN</i>: nombres principales de segmentos del municipio que ninguna calle de la BAN lleva, ni siquiera aproximadamente. Solo lectura: seleccione los segmentos y compruébelo sobre el terreno.</p>',
             hLimitsT: 'Conviene saber',
             hLimitsB: "<p>Un departamento entero tarda unos minutos: la BAN se lee municipio por municipio, WME en cuadros de unos 5 km. El botón Detener lo interrumpe; lo hecho sigue visible y los municipios con error se pueden reintentar solos.</p><p>París, Marsella y Lyon se leen distrito por distrito. Los barridos se guardan solo en este navegador (IndexedDB), nunca en otro sitio, con sus preferencias (ámbito, interruptores, posición de la ventana, colores de los puntos); se señalan cuando la BAN o WME han cambiado desde entonces.</p><p><b>Ventana separada</b> (⧉ de la cabecera, solo Chrome y Edge): la ventana de WBC pasa a una ventana propia, por ejemplo en una segunda pantalla; ⧉ o cerrar esa ventana la devuelve a WME. El mapa, sus burbujas y los avisos se quedan en la ventana de WME, y los atajos de WME (Ctrl+Z…) no funcionan en la ventana separada.</p>",
             hSafeB: "El script solo modifica el mapa a petición de un editor. Todos los rangos: el «+» de una dirección (un número o un RPP), «⇄» (un RPP sustituido por un número, o un número convertido en RPP) y «↻» (un número reescrito). Para un L6: «Añadir los números» y «Corregir los números» de una calle entera. Como máximo 500 ediciones por hora móvil, por editor («↻» fuera de la cuota); nunca guarda. Sus resultados se quedan en este navegador.",
@@ -1784,6 +1796,10 @@
             sigMotif: m => 'motivo: ' + m,
             sigDeja: (d, st) => 'Ya señalado el ' + d + ' (' + st + ').',
             snbT: (v, a) => 'Calles sin nombre en la BAN (' + v + ' calles, ' + a + ' direcciones)',
+            retT: (v, s) => 'Calles de WME sin dirección BAN (' + v + (un1(v) ? ' nombre, ' : ' nombres, ') + s + (un1(s) ? ' segmento)' : ' segmentos)'),
+            retTip: 'Nombres principales de segmentos de WME del municipio (ciudad del municipio, o sin ciudad) que ninguna calle de la BAN lleva, ni siquiera aproximadamente: a menudo una calle que la BAN fusionó con otra. Solo calles, calles principales, carreteras y callejones; se excluyen los números de carretera. El archivo BAN solo contiene calles con direcciones: compruébelo sobre el terreno antes de renombrar.',
+            retLine: (n, m) => n + (un1(n) ? ' segmento · ' : ' segmentos · ') + m + ' m',
+            tipSufChif: b => 'Sufijo numérico de la BAN (' + b + ', no ' + String(b).replace('-', '') + '): nunca se añade, compruébelo sobre el terreno; comuníquelo al ayuntamiento si es un error',
             snbTip: 'El municipio publicó estas direcciones con un nombre provisional («Non renseigné»…): no hay nada que poner en WME hasta que nombre la calle. Una línea por calle de la BAN, fuera de la tasa de cobertura. Señalarlo o consultarlo con el ayuntamiento.',
             snbPres: n => 'cerca de «' + n + '» en WME',
             snbNone: 'ninguna calle de WME con nombre cerca',
@@ -2008,7 +2024,7 @@
             hMatchT: 'Quando un numero è trovato',
             hMatchB: '<p>Un indirizzo BAN è trovato quando WME ha lo stesso numero (suffissi compresi: <i>bis</i>, <i>ter</i>, lettere) a meno di 150 m, e:</p><table class="wbc-help-table"><tr><td>1</td><td>su una via con lo stesso nome (principale o alternativo), o che ne differisce solo per un articolo («Avenue Sembrancher» = «Avenue de Sembrancher»; la differenza di nome resta segnalata);</td></tr><tr><td>2</td><td>oppure su un segmento che porta gli indirizzi di questa via, <b>con o senza nome</b>;</td></tr><tr><td>3</td><td>oppure a meno di 30 m dall\'indirizzo.</td></tr></table><p>La regola 1 è provata ovunque per prima, poi la 2, poi la 3. Un numero WME serve una sola volta.</p>',
             hNamesT: 'La colonna «Via WME»',
-            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>i segmenti vicini agli indirizzi portano il nome della BAN.</td></tr><tr><td><i>nome</i></td><td>portano un altro nome: il nome da verificare.</td></tr><tr><td><i>senza nome</i></td><td>non portano alcun nome.</td></tr><tr><td><i>nessun segmento</i></td><td>nessun segmento a meno di 80 m dagli indirizzi.</td></tr><tr><td>&#x2713; alt</td><td>il nome della BAN è un nome <b>alternativo</b>; il nome principale è mostrato accanto.</td></tr><tr><td>n. strada</td><td>il nome principale è un numero di strada e il nome della BAN manca tra gli alternativi: aggiungerlo.</td></tr><tr><td>tipo</td><td>differisce solo il tipo di via (Rue / Chemin…).</td></tr><tr><td>articolo · ortografia · parziale</td><td>nomi simili: un articolo, una o due lettere, o una forma abbreviata. <i>assente in WME</i>: la via non esiste in WME, il nome mostrato è quello della vicina.</td></tr><tr><td>&#x2713; parcheggio</td><td>nessun segmento con nome, ma un luogo Parcheggio vicino porta il nome della BAN: niente da rinominare.</td></tr><tr><td>&#x2713; grafia BAN</td><td>stesso nome a meno di un trattino o un punto («Rue Paul-Louis Courier» / «Rue Paul Louis Courier»): niente da rinominare.</td></tr></table><p>Un numero mancante in arancione con <b>≠</b> esiste in WME con un altro suffisso (12 b / 12bis): da verificare. Se WME ha solo il numero senza suffisso (32 / 32 B), viene inserito comunque e l’avviso resta.</p><p>&#x26A0; segnala un nome della BAN che nessun segmento del comune porta.</p>',
+            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>i segmenti vicini agli indirizzi portano il nome della BAN.</td></tr><tr><td><i>nome</i></td><td>portano un altro nome: il nome da verificare.</td></tr><tr><td><i>senza nome</i></td><td>non portano alcun nome.</td></tr><tr><td><i>nessun segmento</i></td><td>nessun segmento a meno di 80 m dagli indirizzi.</td></tr><tr><td>&#x2713; alt</td><td>il nome della BAN è un nome <b>alternativo</b>; il nome principale è mostrato accanto.</td></tr><tr><td>n. strada</td><td>il nome principale è un numero di strada e il nome della BAN manca tra gli alternativi: aggiungerlo.</td></tr><tr><td>tipo</td><td>differisce solo il tipo di via (Rue / Chemin…).</td></tr><tr><td>articolo · ortografia · parziale</td><td>nomi simili: un articolo, una o due lettere, o una forma abbreviata. <i>assente in WME</i>: la via non esiste in WME, il nome mostrato è quello della vicina.</td></tr><tr><td>&#x2713; parcheggio</td><td>nessun segmento con nome, ma un luogo Parcheggio vicino porta il nome della BAN: niente da rinominare.</td></tr><tr><td>&#x2713; grafia BAN</td><td>stesso nome a meno di un trattino o un punto («Rue Paul-Louis Courier» / «Rue Paul Louis Courier»): niente da rinominare.</td></tr></table><p>Un numero mancante in arancione con <b>≠</b> esiste in WME con un altro suffisso (12 b / 12bis): da verificare. Se WME ha solo il numero senza suffisso (32 / 32 B), viene inserito comunque e l’avviso resta.</p><p>&#x26A0; segnala un nome della BAN che nessun segmento del comune porta.</p><p><i>Vie di WME senza indirizzo BAN</i>: nomi principali di segmenti del comune che nessuna via della BAN porta, nemmeno approssimativamente. Sola lettura: selezionare i segmenti, poi verificare sul posto.</p>',
             hLimitsT: 'Buono a sapersi',
             hLimitsB: "<p>Un intero dipartimento richiede qualche minuto: la BAN si legge comune per comune, WME a riquadri di circa 5 km. Il pulsante Ferma lo interrompe; quanto fatto resta visibile e i comuni in errore si possono riprovare da soli.</p><p>Parigi, Marsiglia e Lione si leggono arrondissement per arrondissement. Le scansioni restano solo in questo browser (IndexedDB), mai altrove, con le tue preferenze (ambito, interruttori, posizione della finestra, colori dei punti); sono segnalate quando la BAN o WME sono cambiati da allora.</p><p><b>Finestra staccata</b> (⧉ nell’intestazione, solo Chrome ed Edge): la finestra di WBC passa in una finestra separata, per esempio su un secondo schermo; ⧉ o la chiusura di quella finestra la riporta in WME. La mappa, i suoi fumetti e gli avvisi restano nella finestra di WME, e le scorciatoie di WME (Ctrl+Z…) non funzionano nella finestra staccata.</p>",
             hSafeB: "Lo script modifica la mappa solo su richiesta di un editor. Tutti i livelli: il «+» di un indirizzo (un numero o un RPP), «⇄» (un RPP sostituito da un numero, o un numero trasformato in RPP) e «↻» (un numero riscritto). Per un L6: «Aggiungi i numeri» e «Correggi i numeri» di un’intera via. Al massimo 500 modifiche per ora mobile, per editor («↻» fuori quota); non salva mai. I risultati restano in questo browser.",
@@ -2260,6 +2276,10 @@
             sigMotif: m => 'motivo: ' + m,
             sigDeja: (d, st) => 'Già segnalato il ' + d + ' (' + st + ').',
             snbT: (v, a) => 'Vie senza nome nella BAN (' + v + ' vie, ' + a + ' indirizzi)',
+            retT: (v, s) => 'Vie di WME senza indirizzo BAN (' + v + (un1(v) ? ' nome, ' : ' nomi, ') + s + (un1(s) ? ' segmento)' : ' segmenti)'),
+            retTip: 'Nomi principali di segmenti WME del comune (città del comune, o senza città) che nessuna via della BAN porta, nemmeno approssimativamente: spesso una via che la BAN ha fuso con un’altra. Solo strade, strade principali, statali e vicoli; numeri di strada esclusi. Il file BAN contiene solo le vie con indirizzi: verificare sul posto prima di rinominare.',
+            retLine: (n, m) => n + (un1(n) ? ' segmento · ' : ' segmenti · ') + m + ' m',
+            tipSufChif: b => 'Suffisso numerico della BAN (' + b + ', non ' + String(b).replace('-', '') + '): mai aggiunto, verificare sul posto; segnalarlo al comune se è un errore',
             snbTip: 'Il comune ha pubblicato questi indirizzi con un nome provvisorio («Non renseigné»…): nulla da inserire in WME finché non dà un nome alla via. Una riga per via della BAN, fuori dal tasso di copertura. Da segnalare, o da vedere con il municipio.',
             snbPres: n => 'vicino a «' + n + '» in WME',
             snbNone: 'nessuna via di WME con nome nelle vicinanze',
@@ -2484,7 +2504,7 @@
             hMatchT: 'Quando um número é encontrado',
             hMatchB: '<p>Um endereço da BAN é encontrado quando o WME tem o mesmo número (sufixos incluídos: <i>bis</i>, <i>ter</i>, letras) a menos de 150 m, e:</p><table class="wbc-help-table"><tr><td>1</td><td>em uma rua com o mesmo nome (principal ou alternativo), ou que só difere por um artigo (“Avenue Sembrancher” = “Avenue de Sembrancher”; a diferença de nome continua sinalizada);</td></tr><tr><td>2</td><td>ou em um segmento que leva os endereços dessa rua, <b>com ou sem nome</b>;</td></tr><tr><td>3</td><td>ou a menos de 30 m do endereço.</td></tr></table><p>A regra 1 é tentada primeiro em todo lugar, depois a 2, depois a 3. Um número do WME só serve uma vez.</p>',
             hNamesT: 'A coluna «Rua WME»',
-            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>os segmentos próximos dos endereços têm o nome da BAN.</td></tr><tr><td><i>nome</i></td><td>têm outro nome: o nome a verificar.</td></tr><tr><td><i>sem nome</i></td><td>não têm nome.</td></tr><tr><td><i>nenhum segmento</i></td><td>nenhum segmento a menos de 80 m dos endereços.</td></tr><tr><td>&#x2713; alt</td><td>o nome da BAN está como nome <b>alternativo</b>; o nome principal aparece ao lado.</td></tr><tr><td>nº de rodovia</td><td>o nome principal é um número de rodovia e o nome da BAN falta nos alternativos: adicionar.</td></tr><tr><td>tipo</td><td>só o tipo de via difere (Rue / Chemin…).</td></tr><tr><td>artigo · grafia · parcial</td><td>nomes parecidos: um artigo, uma ou duas letras, ou uma forma abreviada. <i>ausente do WME</i>: a rua não existe no WME, o nome mostrado é o da vizinha.</td></tr><tr><td>&#x2713; estacionamento</td><td>nenhum segmento com nome, mas um local Estacionamento próximo tem o nome da BAN: nada a renomear.</td></tr><tr><td>&#x2713; grafia BAN</td><td>mesmo nome a menos de um hífen ou ponto (“Rue Paul-Louis Courier” / “Rue Paul Louis Courier”): nada a renomear.</td></tr></table><p>Um número faltando em laranja com <b>≠</b> existe no WME com outro sufixo (12 b / 12bis): verificar. Se o WME só tem o número sem sufixo (32 / 32 B), ele é colocado mesmo assim e o aviso continua.</p><p>&#x26A0; indica um nome da BAN que nenhum segmento do município tem.</p>',
+            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>os segmentos próximos dos endereços têm o nome da BAN.</td></tr><tr><td><i>nome</i></td><td>têm outro nome: o nome a verificar.</td></tr><tr><td><i>sem nome</i></td><td>não têm nome.</td></tr><tr><td><i>nenhum segmento</i></td><td>nenhum segmento a menos de 80 m dos endereços.</td></tr><tr><td>&#x2713; alt</td><td>o nome da BAN está como nome <b>alternativo</b>; o nome principal aparece ao lado.</td></tr><tr><td>nº de rodovia</td><td>o nome principal é um número de rodovia e o nome da BAN falta nos alternativos: adicionar.</td></tr><tr><td>tipo</td><td>só o tipo de via difere (Rue / Chemin…).</td></tr><tr><td>artigo · grafia · parcial</td><td>nomes parecidos: um artigo, uma ou duas letras, ou uma forma abreviada. <i>ausente do WME</i>: a rua não existe no WME, o nome mostrado é o da vizinha.</td></tr><tr><td>&#x2713; estacionamento</td><td>nenhum segmento com nome, mas um local Estacionamento próximo tem o nome da BAN: nada a renomear.</td></tr><tr><td>&#x2713; grafia BAN</td><td>mesmo nome a menos de um hífen ou ponto (“Rue Paul-Louis Courier” / “Rue Paul Louis Courier”): nada a renomear.</td></tr></table><p>Um número faltando em laranja com <b>≠</b> existe no WME com outro sufixo (12 b / 12bis): verificar. Se o WME só tem o número sem sufixo (32 / 32 B), ele é colocado mesmo assim e o aviso continua.</p><p>&#x26A0; indica um nome da BAN que nenhum segmento do município tem.</p><p><i>Ruas do WME sem endereço BAN</i>: nomes principais de segmentos do município que nenhuma rua da BAN tem, nem aproximadamente. Somente leitura: selecione os segmentos e verifique no local.</p>',
             hLimitsT: 'Bom saber',
             hLimitsB: "<p>Um departamento inteiro leva alguns minutos: a BAN é lida município por município, o WME em quadrados de cerca de 5 km. O botão Parar interrompe; o que foi feito continua visível e os municípios com erro podem ser refeitos sozinhos.</p><p>Paris, Marselha e Lyon são lidas distrito por distrito. As varreduras ficam somente neste navegador (IndexedDB), nunca em outro lugar, com as suas preferências (área, interruptores, posição da janela, cores dos pontos); são sinalizadas quando a BAN ou o WME mudaram desde então.</p><p><b>Janela destacada</b> (⧉ no cabeçalho, só Chrome e Edge): a janela do WBC passa para uma janela própria, numa segunda tela por exemplo; ⧉ ou fechar essa janela a devolve ao WME. O mapa, seus balões e os avisos ficam na janela do WME, e os atalhos do WME (Ctrl+Z…) não funcionam na janela destacada.</p>",
             hSafeB: "O script só altera o mapa a pedido de um editor. Todos os níveis: o “+” de um endereço (um número ou um RPP), “⇄” (um RPP substituído por um número, ou um número transformado em RPP) e “↻” (um número reescrito). Para um L6: “Adicionar os números” e “Corrigir os números” de uma rua inteira. No máximo 500 edições por hora móvel, por editor (“↻” fora da cota); nunca salva. Os resultados ficam neste navegador.",
@@ -2736,6 +2756,10 @@
             sigMotif: m => 'motivo: ' + m,
             sigDeja: (d, st) => 'Já reportado em ' + d + ' (' + st + ').',
             snbT: (v, a) => 'Ruas sem nome na BAN (' + v + ' ruas, ' + a + ' endereços)',
+            retT: (v, s) => 'Ruas do WME sem endereço BAN (' + v + (un1(v) ? ' nome, ' : ' nomes, ') + s + (un1(s) ? ' segmento)' : ' segmentos)'),
+            retTip: 'Nomes principais de segmentos do WME no município (cidade do município, ou sem cidade) que nenhuma rua da BAN tem, nem aproximadamente: muitas vezes uma rua que a BAN juntou a outra. Somente ruas, ruas principais, rodovias e vielas; números de rodovia excluídos. O arquivo BAN só contém ruas com endereços: verifique no local antes de renomear.',
+            retLine: (n, m) => n + (un1(n) ? ' segmento · ' : ' segmentos · ') + m + ' m',
+            tipSufChif: b => 'Sufixo numérico da BAN (' + b + ', não ' + String(b).replace('-', '') + '): nunca adicionado, verifique no local; informe a prefeitura se for um erro',
             snbTip: 'O município publicou esses endereços com um nome provisório (“Non renseigné”…): nada a colocar no WME enquanto ele não nomear a rua. Uma linha por rua da BAN, fora da taxa de cobertura. Reporte ou fale com a prefeitura.',
             snbPres: n => 'perto de “' + n + '” no WME',
             snbNone: 'nenhuma rua com nome no WME por perto',
@@ -2960,7 +2984,7 @@
             hMatchT: 'Quando um número é encontrado',
             hMatchB: '<p>Uma morada da BAN é encontrada quando o WME tem o mesmo número (sufixos incluídos: <i>bis</i>, <i>ter</i>, letras) a menos de 150 m, e:</p><table class="wbc-help-table"><tr><td>1</td><td>numa rua com o mesmo nome (principal ou alternativo), ou que só difere por um artigo («Avenue Sembrancher» = «Avenue de Sembrancher»; a diferença de nome continua assinalada);</td></tr><tr><td>2</td><td>ou num segmento que tem as moradas dessa rua, <b>com ou sem nome</b>;</td></tr><tr><td>3</td><td>ou a menos de 30 m da morada.</td></tr></table><p>A regra 1 é tentada primeiro em todo o lado, depois a 2, depois a 3. Um número do WME só serve uma vez.</p>',
             hNamesT: 'A coluna «Rua WME»',
-            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>os segmentos perto das moradas têm o nome da BAN.</td></tr><tr><td><i>nome</i></td><td>têm outro nome: o nome a verificar.</td></tr><tr><td><i>sem nome</i></td><td>não têm nome.</td></tr><tr><td><i>nenhum segmento</i></td><td>nenhum segmento a menos de 80 m das moradas.</td></tr><tr><td>&#x2713; alt</td><td>o nome da BAN está como nome <b>alternativo</b>; o nome principal aparece ao lado.</td></tr><tr><td>n.º de estrada</td><td>o nome principal é um número de estrada e o nome da BAN falta nos alternativos: acrescentar.</td></tr><tr><td>tipo</td><td>só o tipo de via difere (Rue / Chemin…).</td></tr><tr><td>artigo · grafia · parcial</td><td>nomes parecidos: um artigo, uma ou duas letras, ou uma forma abreviada. <i>ausente do WME</i>: a rua não existe no WME, o nome mostrado é o da vizinha.</td></tr><tr><td>&#x2713; parque</td><td>nenhum segmento com nome, mas um local Parque de estacionamento próximo tem o nome da BAN: nada a renomear.</td></tr><tr><td>&#x2713; grafia BAN</td><td>mesmo nome a menos de um hífen ou ponto («Rue Paul-Louis Courier» / «Rue Paul Louis Courier»): nada a mudar de nome.</td></tr></table><p>Um número em falta a laranja com <b>≠</b> existe no WME com outro sufixo (12 b / 12bis): verificar. Se o WME só tem o número sem sufixo (32 / 32 B), é colocado na mesma e o aviso mantém-se.</p><p>&#x26A0; assinala um nome da BAN que nenhum segmento do município tem.</p>',
+            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>os segmentos perto das moradas têm o nome da BAN.</td></tr><tr><td><i>nome</i></td><td>têm outro nome: o nome a verificar.</td></tr><tr><td><i>sem nome</i></td><td>não têm nome.</td></tr><tr><td><i>nenhum segmento</i></td><td>nenhum segmento a menos de 80 m das moradas.</td></tr><tr><td>&#x2713; alt</td><td>o nome da BAN está como nome <b>alternativo</b>; o nome principal aparece ao lado.</td></tr><tr><td>n.º de estrada</td><td>o nome principal é um número de estrada e o nome da BAN falta nos alternativos: acrescentar.</td></tr><tr><td>tipo</td><td>só o tipo de via difere (Rue / Chemin…).</td></tr><tr><td>artigo · grafia · parcial</td><td>nomes parecidos: um artigo, uma ou duas letras, ou uma forma abreviada. <i>ausente do WME</i>: a rua não existe no WME, o nome mostrado é o da vizinha.</td></tr><tr><td>&#x2713; parque</td><td>nenhum segmento com nome, mas um local Parque de estacionamento próximo tem o nome da BAN: nada a renomear.</td></tr><tr><td>&#x2713; grafia BAN</td><td>mesmo nome a menos de um hífen ou ponto («Rue Paul-Louis Courier» / «Rue Paul Louis Courier»): nada a mudar de nome.</td></tr></table><p>Um número em falta a laranja com <b>≠</b> existe no WME com outro sufixo (12 b / 12bis): verificar. Se o WME só tem o número sem sufixo (32 / 32 B), é colocado na mesma e o aviso mantém-se.</p><p>&#x26A0; assinala um nome da BAN que nenhum segmento do município tem.</p><p><i>Ruas do WME sem morada BAN</i>: nomes principais de segmentos do município que nenhuma rua da BAN tem, nem aproximadamente. Só leitura: selecione os segmentos e verifique no local.</p>',
             hLimitsT: 'Bom saber',
             hLimitsB: "<p>Um departamento inteiro demora alguns minutos: a BAN é lida município a município, o WME em quadrados de cerca de 5 km. O botão Parar interrompe; o que está feito continua visível e os municípios com erro podem ser repetidos sozinhos.</p><p>Paris, Marselha e Lyon são lidas distrito a distrito. Os varrimentos ficam apenas neste navegador (IndexedDB), nunca noutro lado, com as suas preferências (zona, interruptores, posição da janela, cores dos pontos); são assinalados quando a BAN ou o WME mudaram desde então.</p><p><b>Janela destacada</b> (⧉ no cabeçalho, só Chrome e Edge): a janela do WBC passa para uma janela própria, num segundo ecrã por exemplo; ⧉ ou fechar essa janela repõe-na no WME. O mapa, os seus balões e os avisos ficam na janela do WME, e os atalhos do WME (Ctrl+Z…) não funcionam na janela destacada.</p>",
             hSafeB: "O script só altera o mapa a pedido de um editor. Todos os níveis: o «+» de uma morada (um número ou um RPP), «⇄» (um RPP substituído por um número, ou um número transformado em RPP) e «↻» (um número reescrito). Para um L6: «Adicionar os números» e «Corrigir os números» de uma rua inteira. No máximo 500 edições por hora móvel, por editor («↻» fora da quota); nunca guarda. Os resultados ficam neste navegador.",
@@ -3212,6 +3236,10 @@
             sigMotif: m => 'motivo: ' + m,
             sigDeja: (d, st) => 'Já comunicado em ' + d + ' (' + st + ').',
             snbT: (v, a) => 'Ruas sem nome na BAN (' + v + ' ruas, ' + a + ' moradas)',
+            retT: (v, s) => 'Ruas do WME sem morada BAN (' + v + (un1(v) ? ' nome, ' : ' nomes, ') + s + (un1(s) ? ' segmento)' : ' segmentos)'),
+            retTip: 'Nomes principais de segmentos do WME no município (cidade do município, ou sem cidade) que nenhuma rua da BAN tem, nem aproximadamente: muitas vezes uma rua que a BAN juntou a outra. Apenas ruas, ruas principais, estradas e vielas; números de estrada excluídos. O ficheiro BAN só contém ruas com moradas: verifique no local antes de mudar o nome.',
+            retLine: (n, m) => n + (un1(n) ? ' segmento · ' : ' segmentos · ') + m + ' m',
+            tipSufChif: b => 'Sufixo numérico da BAN (' + b + ', não ' + String(b).replace('-', '') + '): nunca adicionado, verifique no local; comunique à câmara municipal se for um erro',
             snbTip: 'O município publicou estas moradas com um nome provisório («Non renseigné»…): nada a colocar no WME enquanto não der nome à rua. Uma linha por rua da BAN, fora da taxa de cobertura. Comunique, ou trate com a câmara municipal.',
             snbPres: n => 'perto de «' + n + '» no WME',
             snbNone: 'nenhuma rua com nome no WME por perto',
@@ -3436,7 +3464,7 @@
             hMatchT: 'מתי מספר נמצא',
             hMatchB: '<p>כתובת BAN נמצאת כאשר ב-WME יש אותו מספר (כולל סיומות: <i>bis</i>, <i>ter</i>, אותיות) במרחק של פחות מ-150 מ\', ו:</p><table class="wbc-help-table"><tr><td>1</td><td>על רחוב באותו שם (שם ראשי או חלופי), או ששונה ממנו רק במילית יידוע (\u2066«Avenue Sembrancher» = «Avenue de Sembrancher»\u2069; הפער בשם עדיין מדווח);</td></tr><tr><td>2</td><td>או על מקטע שנושא את הכתובות של הרחוב הזה, <b>עם שם או בלי</b>;</td></tr><tr><td>3</td><td>או במרחק של פחות מ-30 מ\' מהכתובת.</td></tr></table><p>כלל 1 נבדק ראשון בכל מקום, אחריו 2, אחריו 3. מספר ב-WME משמש פעם אחת בלבד.</p>',
             hNamesT: 'העמודה «רחוב WME»',
-            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>המקטעים הקרובים לכתובות נושאים את השם של ה-BAN.</td></tr><tr><td><i>שם</i></td><td>הם נושאים שם אחר: השם שיש לבדוק.</td></tr><tr><td><i>ללא שם</i></td><td>הם אינם נושאים שם.</td></tr><tr><td><i>אין מקטע</i></td><td>אין מקטע במרחק של פחות מ-80 מ\' מהכתובות.</td></tr><tr><td>&#x2713; חלופי</td><td>השם מה-BAN מופיע כשם <b>חלופי</b>; השם הראשי מוצג לצידו.</td></tr><tr><td>מס׳ כביש</td><td>השם הראשי הוא מספר כביש ושם ה-BAN חסר בשמות החלופיים: יש להוסיף.</td></tr><tr><td>סוג</td><td>רק סוג הרחוב שונה (Rue / Chemin…).</td></tr><tr><td>מילית · כתיב · חלקי</td><td>שמות דומים: מילית, אות או שתיים, או צורה מקוצרת. <i>חסר ב-WME</i>: הרחוב אינו קיים ב-WME, והשם המוצג הוא של הרחוב השכן.</td></tr><tr><td>&#x2713; חניון</td><td>אין מקטע עם שם, אבל מקום חניון סמוך נושא את שם ה-BAN: אין מה לשנות.</td></tr><tr><td>&#x2713; כתיב BAN</td><td>אותו שם פרט למקף או לנקודה («Rue Paul-Louis Courier» / «Rue Paul Louis Courier»): אין מה לשנות.</td></tr></table><p>מספר חסר בכתום עם <b>≠</b> קיים ב-WME עם סיומת אחרת (12 b / 12bis): יש לבדוק. אם ב-WME יש רק המספר בלי סיומת (32 / 32 B), הוא מוצב בכל זאת והאזהרה נשארת.</p><p>&#x26A0; מסמן שם ב-BAN שאף מקטע ברשות אינו נושא.</p>',
+            hNamesB: '<table class="wbc-help-table"><tr><td>&#x2713;</td><td>המקטעים הקרובים לכתובות נושאים את השם של ה-BAN.</td></tr><tr><td><i>שם</i></td><td>הם נושאים שם אחר: השם שיש לבדוק.</td></tr><tr><td><i>ללא שם</i></td><td>הם אינם נושאים שם.</td></tr><tr><td><i>אין מקטע</i></td><td>אין מקטע במרחק של פחות מ-80 מ\' מהכתובות.</td></tr><tr><td>&#x2713; חלופי</td><td>השם מה-BAN מופיע כשם <b>חלופי</b>; השם הראשי מוצג לצידו.</td></tr><tr><td>מס׳ כביש</td><td>השם הראשי הוא מספר כביש ושם ה-BAN חסר בשמות החלופיים: יש להוסיף.</td></tr><tr><td>סוג</td><td>רק סוג הרחוב שונה (Rue / Chemin…).</td></tr><tr><td>מילית · כתיב · חלקי</td><td>שמות דומים: מילית, אות או שתיים, או צורה מקוצרת. <i>חסר ב-WME</i>: הרחוב אינו קיים ב-WME, והשם המוצג הוא של הרחוב השכן.</td></tr><tr><td>&#x2713; חניון</td><td>אין מקטע עם שם, אבל מקום חניון סמוך נושא את שם ה-BAN: אין מה לשנות.</td></tr><tr><td>&#x2713; כתיב BAN</td><td>אותו שם פרט למקף או לנקודה («Rue Paul-Louis Courier» / «Rue Paul Louis Courier»): אין מה לשנות.</td></tr></table><p>מספר חסר בכתום עם <b>≠</b> קיים ב-WME עם סיומת אחרת (12 b / 12bis): יש לבדוק. אם ב-WME יש רק המספר בלי סיומת (32 / 32 B), הוא מוצב בכל זאת והאזהרה נשארת.</p><p>&#x26A0; מסמן שם ב-BAN שאף מקטע ברשות אינו נושא.</p><p><i>רחובות ב-WME ללא כתובת BAN</i>: שמות ראשיים של מקטעים ברשות שאף רחוב ב-BAN אינו נושא, אפילו לא בקירוב. קריאה בלבד: יש לבחור את המקטעים ולבדוק בשטח.</p>',
             hLimitsT: 'כדאי לדעת',
             hLimitsB: "<p>מחוז שלם לוקח כמה דקות: ה-BAN נקרא רשות אחר רשות, ו-WME בריבועים של כ-5 ק\"מ. הכפתור עצירה מפסיק את הפעולה; מה שכבר נעשה נשאר מוצג, ואפשר לנסות שוב רק את הרשויות שנכשלו.</p><p>פריז, מרסיי וליון נקראות רובע אחר רובע. הסריקות נשמרות בדפדפן זה בלבד (IndexedDB), אף פעם לא במקום אחר, יחד עם ההעדפות (תחום, מתגים, מיקום החלון, צבעי הנקודות); הן מסומנות כאשר ה-BAN או WME השתנו מאז.</p><p><b>חלון מנותק</b> (⧉ בכותרת, Chrome ו-Edge בלבד): חלון WBC עובר לחלון נפרד, למשל במסך שני; ⧉ או סגירת החלון הזה מחזירים אותו ל-WME. המפה, הבועות שלה וההודעות נשארים בחלון WME, וקיצורי המקשים של WME (Ctrl+Z…) אינם פועלים בחלון המנותק.</p>",
             hSafeB: "הסקריפט משנה את המפה רק לבקשת עורך. כל הדרגות: «+» של כתובת אחת (מספר או RPP), «⇄» (RPP שמוחלף במספר, או מספר שהופך ל־RPP) ו-«↻» (מספר אחד שנכתב מחדש). לעורך L6: «הוספת המספרים» ו-«תיקון המספרים» של רחוב שלם. לכל היותר 500 עריכות בשעה נעה, לכל עורך («↻» מחוץ למכסה); הוא לעולם אינו שומר. התוצאות נשארות בדפדפן זה.",
@@ -3688,6 +3716,10 @@
             sigMotif: m => 'סיבה: ' + m,
             sigDeja: (d, st) => 'כבר דווח ב-' + d + ' (' + st + ').',
             snbT: (v, a) => 'רחובות ללא שם ב-BAN (' + v + ' רחובות, ' + a + ' כתובות)',
+            retT: (v, s) => 'רחובות ב-WME ללא כתובת BAN (' + v + ' שמות, ' + s + ' מקטעים)',
+            retTip: 'שמות ראשיים של מקטעי WME ברשות (עיר הרשות, או ללא עיר) שאף רחוב ב-BAN אינו נושא, אפילו לא בקירוב: לעיתים קרובות רחוב שה-BAN מיזגה ברחוב אחר. רחובות, רחובות ראשיים, כבישים וסמטאות בלבד; מספרי כבישים לא נכללים. קובץ ה-BAN כולל רק רחובות עם כתובות: יש לבדוק בשטח לפני שינוי שם.',
+            retLine: (n, m) => n + ' מקטעים · ' + m + ' מ׳',
+            tipSufChif: b => 'סיומת מספרית ב-BAN (' + b + ', לא ' + String(b).replace('-', '') + '): לעולם לא נוספת, יש לבדוק בשטח; אם זו טעות, יש לדווח לרשות',
             snbTip: 'הרשות פרסמה כתובות אלה תחת שם זמני ("Non renseigné"…): אין מה להציב ב-WME עד שתיתן שם לרחוב. שורה לכל רחוב BAN, מחוץ לשיעור הכיסוי. יש לדווח או לפנות לעירייה.',
             snbPres: n => 'ליד "' + n + '" ב-WME',
             snbNone: 'אין רחוב בעל שם ב-WME בקרבת מקום',
@@ -4026,6 +4058,13 @@
             const max = Math.max(1, Math.floor(Math.min(cb.length, cw.length) / 8));
             if (cb.length >= 4 && cw.length >= 4 && distanceEdition(cb, cw, max) <= max) return 'orthographe';
             const mb = cb.split(' ').filter(m => !ARTICLES.has(m)), mw = cw.split(' ').filter(m => !ARTICLES.has(m));
+            // 0.30.42 — singulier / pluriel (Châteaubourg, 30/11 : WME « Le Champ au Moine », BAN « Le Champ aux Moines ») : deux
+            // lettres d'écart dépassaient la tolérance d'orthographe (1 pour 8), la voie passait « différente », puis « rue en
+            // trop ». Mots pleins ramenés au singulier (s ou x final ôté au-delà de 3 lettres, « au/aux » déjà retirés comme
+            // articles) : mêmes mots ⇒ nom proche, rangé en orthographe (même blocage des poses qu'une faute d'une lettre).
+            // Pas de tolérance générale plus large : « Annie Cotin » / « Annie Cannon » doivent rester différents.
+            const sing = l => l.map(m => m.length > 3 ? m.replace(/[sx]$/, '') : m).join(' ');
+            if (mb.length && sing(mb) === sing(mw)) return typeDe(ban) === typeDe(wme) ? 'orthographe' : 'autreType';
             const dans = (x, y) => x.length && x.every(m => y.includes(m));
             if (dans(mb, mw) || dans(mw, mb)) return 'nomPartiel';
             const court = cb.length < cw.length ? cb : cw, long = court === cb ? cw : cb;
@@ -4101,7 +4140,10 @@
                 const a = {
                     voie: (r[c.voie] || '').trim(),
                     deleguee: c.del >= 0 ? (r[c.del] || '').trim() : '',
-                    brut: num + (suffixe ? ' ' + suffixe : ''),
+                    // 0.30.42 — suffixe CHIFFRÉ (Châteaubourg, rue Louis Pasteur : numéro 9, suffixes 1, 2, 3) : affiché « 9-1 ».
+                    // « 9 1 » se lisait 91 (milkyway35, 30/11) et la BAN l'affiche même « 91 ». Affichage seul : num (« 9/1 »),
+                    // la clé et l'appariement ne changent pas, et numeroHn le refuse toujours (jamais posé).
+                    brut: num + (suffixe ? (/^\d/.test(suffixe) ? '-' : ' ') + suffixe : ''),
                     num: normNum(num, suffixe),
                     lon, lat,
                     cert: c.cert >= 0 && (r[c.cert] || '').trim() === '1',
@@ -4289,7 +4331,10 @@
             };
 
             const rues = new Map();
-            for (const s of d.streets || []) rues.set(s.id, { nom: s.name || '', norm: normNom(s.name) });
+            // 0.30.42 — ville de la rue (cityID → nom), pour « rues de WME sans adresse BAN » ; absente des anciennes données : null.
+            const villes = new Map();
+            for (const c of d.cities || []) villes.set(c.id, c.name || '');
+            for (const s of d.streets || []) rues.set(s.id, { nom: s.name || '', norm: normNom(s.name), ville: s.cityID != null && villes.has(s.cityID) ? villes.get(s.cityID) : null });
             const parkingsParNom = new Map();
             for (const p of d.parkings || []) {
                 const g = p.geometry, n = normNom(p.name);
@@ -4318,7 +4363,7 @@
                 const ids = [s.primaryStreetID].concat(s.streetIDs || []).filter(x => x != null);
                 const noms = new Set(ids.map(i => (rues.get(i) || {}).norm).filter(Boolean));
                 const prim = rues.get(s.primaryStreetID) || {};
-                const o = { id: s.id, coords: c, noms, nom: prim.nom || '', principal: prim.norm || '' };
+                const o = { id: s.id, coords: c, noms, nom: prim.nom || '', principal: prim.norm || '', type: s.roadType, ville: prim.ville };
                 segs.push(o);
                 parId.set(s.id, o);
                 noms.forEach(n => { if (!parNom.has(n)) parNom.set(n, []); parNom.get(n).push(o); });
@@ -4392,6 +4437,7 @@
                 if (!parCoeur.has(k)) parCoeur.set(k, []);
                 parCoeur.get(k).push(nom);
             }
+            const nomsRetenus = new Set();
             const voies = new Map();
             for (const a of d.adresses) {
                 const remp = rempV(a.voie);
@@ -4440,6 +4486,8 @@
                     if (s.coords.some(([x, y]) => x >= w - MARGE_NOM && x <= e + MARGE_NOM && y >= so - MARGE_NOM && y <= n + MARGE_NOM)) v.segs.add(s);
                 }
                 const gagnant = [...votes.entries()].sort((x, y) => y[1].n - x[1].n)[0];
+                // Nom WME retenu pour une voie BAN (même « à renommer ») : jamais compté parmi les rues sans adresse BAN.
+                if (gagnant && gagnant[0]) nomsRetenus.add(gagnant[0]);
                 v.nomWme = gagnant ? gagnant[1].nom : null;
                 v.nomProche = ([...votes.values()].filter(x => x.nom).sort((x, y) => y.n - x.n)[0] || {}).nom || '';
                 v.nomPrincipal = '';
@@ -4705,6 +4753,69 @@
             const nIdV = new Map();
             for (const v of liste) if (v.idVoie) nIdV.set(v.idVoie, (nIdV.get(v.idVoie) || 0) + 1);
             for (const v of liste) v.idVoieDouble = !!v.idVoie && nIdV.get(v.idVoie) > 1;
+            // 0.30.42 — « Rues de WME sans adresse BAN » (InstantT, 30/11 : des rues perpendiculaires retirées de la BAN au profit de
+            // l'axe principal restent nommées dans WME). Lecture seule. Retenu : nom PRINCIPAL d'un segment DANS le contour de la commune,
+            // qu'aucune voie de la BAN ne porte, même approximativement. Écartés, par prudence (le nom peut être juste) :
+            //  · types autres que rue, rue principale, routes et ruelle (1, 2, 6, 7, 22) : chemins de terre, chemins privés et voies de
+            //    parking sont souvent nommés sans adresse ; autoroutes, bretelles, voies piétonnes et ferrées hors sujet ;
+            //  · numéros de route (ROUTE_RE) ; ville d'une AUTRE commune (sans ville = hors agglomération, gardé) ;
+            //  · nom porté par la BAN (même normalisation, variante d'article), ou à un écart de nom près (type, orthographe, nom partiel :
+            //    une voie à renommer, pas une voie en trop), ou retenu comme nom WME d'une voie BAN, ou un nom alternatif du segment
+            //    porté par la BAN. Seules les voies À ADRESSES sont connues : une voie BAN sans numéro n'est pas dans le fichier.
+            // Sans contour de commune : rien (on ne saurait pas où s'arrête la commune).
+            const TYPES_RUE_TROP = new Set([1, 2, 6, 7, 22]);
+            const ruesEnTrop = [];
+            if (d.contour) {
+                const banCles = new Set([...nomsBan].map(cleArticle).filter(Boolean));
+                // Candidats d'écart : voies BAN qui partagent un mot du cœur ou ses trois premières lettres (évite N × M comparaisons).
+                const parMot = new Map();
+                const ranger2 = (k, nom) => { if (!parMot.has(k)) parMot.set(k, []); parMot.get(k).push(nom); };
+                for (const nom of nomsBan) {
+                    const c = coeurNom(nom);
+                    if (!c) continue;
+                    for (const mot of c.split(' ')) if (mot.length >= 3 && !ARTICLES.has(mot)) ranger2('m:' + mot, nom);
+                    ranger2('p:' + c.slice(0, 3), nom);
+                }
+                const verdict = new Map();
+                const sansAdresse = norm => {
+                    if (verdict.has(norm)) return verdict.get(norm);
+                    let r = !nomsBan.has(norm) && !nomsRetenus.has(norm) && !banCles.has(cleArticle(norm));
+                    if (r) {
+                        const c = coeurNom(norm) || '';
+                        const cand = new Set();
+                        for (const mot of c.split(' ')) if (mot.length >= 3 && !ARTICLES.has(mot)) (parMot.get('m:' + mot) || []).forEach(x => cand.add(x));
+                        (parMot.get('p:' + c.slice(0, 3)) || []).forEach(x => cand.add(x));
+                        for (const b of cand) if (ecartNoms(b, norm) !== 'different') { r = false; break; }
+                    }
+                    verdict.set(norm, r);
+                    return r;
+                };
+                const parNomTrop = new Map();
+                for (const s of segs) {
+                    if (!s.principal || !TYPES_RUE_TROP.has(s.type) || ROUTE_RE.test(s.nom)) continue;
+                    if (s.ville && !villeHnOk(s.ville, d.commune || '')) continue;
+                    const mil = s.coords[Math.floor(s.coords.length / 2)];
+                    if (!dansContour(mil[0], mil[1], d.contour)) continue;
+                    if ([...s.noms].some(n => n !== s.principal && (nomsBan.has(n) || nomsRetenus.has(n)))) continue;
+                    if (!sansAdresse(s.principal)) continue;
+                    let lg = 0;
+                    for (let k = 1; k < s.coords.length; k++) {
+                        const [ax, ay] = m(s.coords[k - 1][0], s.coords[k - 1][1]), [bx, by] = m(s.coords[k][0], s.coords[k][1]);
+                        lg += Math.hypot(bx - ax, by - ay);
+                    }
+                    if (!parNomTrop.has(s.principal)) parNomTrop.set(s.principal, { noms: new Map(), segs: [], m: 0, bbox: [Infinity, Infinity, -Infinity, -Infinity] });
+                    const x = parNomTrop.get(s.principal);
+                    x.noms.set(s.nom, (x.noms.get(s.nom) || 0) + 1);
+                    x.segs.push(s.id);
+                    x.m += lg;
+                    for (const [lon, lat] of s.coords) { x.bbox[0] = Math.min(x.bbox[0], lon); x.bbox[1] = Math.min(x.bbox[1], lat); x.bbox[2] = Math.max(x.bbox[2], lon); x.bbox[3] = Math.max(x.bbox[3], lat); }
+                }
+                for (const x of parNomTrop.values()) {
+                    const nom = [...x.noms.entries()].sort((p, q) => q[1] - p[1])[0][0];
+                    ruesEnTrop.push({ nom, n: x.segs.length, m: Math.round(x.m), segs: x.segs, bbox: x.bbox, lon: (x.bbox[0] + x.bbox[2]) / 2, lat: (x.bbox[1] + x.bbox[3]) / 2 });
+                }
+                ruesEnTrop.sort((p, q) => q.m - p.m || String(p.nom).localeCompare(String(q.nom)));
+            }
             const sortie = x => ({ type: x.type, brut: x.brut, rue: x.rue, lon: x.lon, lat: x.lat });
             // Numéro en trop proposé à « ↻ » pour une adresse BAN : dit dans la liste (il peut aussi être une adresse récente, d'où
             // l'alerte BAN gardée). Non certifiée écartée du compte : rien à dire.
@@ -4715,10 +4826,11 @@
                 voies: liste,
                 sansNomBan: sansNomBan.sort((x, y) => y.ban - x.ban),
                 enTrop: enTrop.map(sortieTrop),
+                ruesEnTrop,
                 doublons: doublons.map(sortie),
                 totaux: {
                     ban: tot.ban, cert: d.adresses.filter(a => a.cert).length, hn: tot.hn, rpp: tot.rpp, presents: tot.hn + tot.rpp,
-                    manquants: tot.ban - tot.hn - tot.rpp, enTrop: enTrop.length, doublons: doublons.length, suffixes: tot.suf, eloignes: tot.elo,
+                    manquants: tot.ban - tot.hn - tot.rpp, enTrop: enTrop.length, doublons: doublons.length, ruesEnTrop: ruesEnTrop.length, suffixes: tot.suf, eloignes: tot.elo,
                     arretsHist: sommeHisto(liste.map(v => v.arretsHist)),
                     certSeules: !!d.certSeules, ecartees: d.adresses.length - tot.ban - sansNomBan.reduce((x, v) => x + v.ban, 0), adressesBan: d.adresses.length,
                     sansNomBan: sansNomBan.reduce((x, v) => x + v.ban, 0), voiesSansNomBan: sansNomBan.length,
@@ -4806,6 +4918,8 @@
         // BAN suffixée / WME nu : deux numéros, on pose. BAN nue / WME suffixé, ou deux suffixes différents : bloqué (peut-être la même adresse).
         const nu = s => /^\s*0*\d+\s*$/.test(String(s || ''));
         const suffixeBloque = a => !!(a && a.suffixe) && !(nu(a.suffixe) && !nu(a.brut));
+        // 0.30.42 — adresse BAN à suffixe chiffré, affichée « 9-1 » (lireBan) : refusée par numeroHn, signalée à l'éditeur.
+        const suffixeChiffre = brut => /^\d+-\d/.test(String(brut == null ? '' : brut));
         // 0.28.11 — indice de répétition (bis, ter, quater, quinquies) SÉPARÉ par une espace, comme le wiki FR « Les numéros
         // de rue » (v15). Mesuré dans l'appli le 20/11 (sylvain19300, Montpellier) : posé « 12 bis », il est trouvé qu'on tape
         // « 12 bis » ou « 12bis » ; posé « 8bis », il n'est trouvé que tapé « 8bis ». Une lettre seule ou « log1 » restent collés.
@@ -5142,6 +5256,23 @@
             }
             return { ids, voies: touchees.size };
         }
+        // 0.30.42 — segments renommés hors du suivi (`segs` : { id, noms } lus dans WME) qui portent maintenant, en principal ou en
+        // alternatif, le nom normé d'une voie BAN analysée : ils relancent le recalcul comme un segment suivi (D161 de Val en
+        // Vignes, « Le Pin Berlot » ajouté en alternatif). Comparaison exacte des noms normés : un nom seulement proche ne compte pas.
+        function segsAuxNomsBan(voies, segs) {
+            const parNom = new Map();
+            (voies || []).forEach((v, i) => { const k = normNom(v && v.nom); if (k) { if (!parNom.has(k)) parNom.set(k, new Set()); parNom.get(k).add(i); } });
+            const ids = new Set(), touchees = new Set();
+            for (const s of segs || []) {
+                for (const nom of (s && s.noms) || []) {
+                    const l = parNom.get(normNom(nom));
+                    if (!l) continue;
+                    ids.add(s.id);
+                    for (const i of l) touchees.add(i);
+                }
+            }
+            return { ids, voies: touchees.size };
+        }
 
         // RPP en agglo → numéro (doctrine de WNA, verdictRppAgglo) : un RPP y est souvent légitime ; on ne convertit que l'ÉCART FRANC
         // (doublon, ou accès / à défaut position sur la voie même sans autre voie à RPP_MARGE_VOIE_M). Accès sur une autre voie ⇒ « conforme ».
@@ -5295,7 +5426,8 @@
         function rppEnAttente(voies, rpps) {
             // Forme RENDUE par analyser (celle de la fenêtre) : numéro en texte (« 5 bis », « 5 3 »), nom de voie BAN, nom WME retenu ;
             // un RPP déjà retenu n'y a plus d'identifiant, seulement sa position (wlon, wlat).
-            const numDe = a => { if (a.num) return a.num; const m = /^(\S+)(?:\s+(.+))?$/.exec(String(a.brut || '').trim()); return m ? normNum(m[1], m[2]) : null; };
+            // 0.30.42 : le suffixe chiffré est rendu « 9-1 » (lireBan) ; relu comme avant (« 9 » + « 1 » ⇒ « 9/1 »), l'appariement ne change pas.
+            const numDe = a => { if (a.num) return a.num; const b = String(a.brut || '').trim(), c = /^(\d+)-(\d.*)$/.exec(b); if (c) return normNum(c[1], c[2]); const m = /^(\S+)(?:\s+(.+))?$/.exec(b); return m ? normNum(m[1], m[2]) : null; };
             const retenus = [];
             for (const v of voies || []) for (const a of v.adresses || []) if (a.trouve === 'RPP' && a.wlon != null) retenus.push({ num: numDe(a), lon: a.wlon, lat: a.wlat });
             const dejaRetenu = x => retenus.some(y => y.num === x.num && Math.abs(y.lon - x.lon) < 1e-6 && Math.abs(y.lat - x.lat) < 1e-6);
@@ -5363,7 +5495,7 @@
             if (rpp.length && !rpp.some(x => x.residential === true)) return 'residential';
             return '';
         }
-        return { formeWme, ordreNum, rppEnAttente, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, segsPresDesOrphelines, placementBulle, placementBoutonSel, voieSousAutreNom };
+        return { formeWme, ordreNum, rppEnAttente, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
     })();
     // ==/WBC-CORE==
 
@@ -5756,8 +5888,10 @@
             const forme = Core.formeWme(r);
             if (forme) { log('WME /Features : forme inattendue (' + forme + ')'); throw errFormat('wme'); }
             const v = {
-                segments: ((r.segments && r.segments.objects) || []).map(x => ({ id: x.id, geometry: x.geometry, primaryStreetID: x.primaryStreetID, streetIDs: x.streetIDs, hasHNs: x.hasHNs, date: x.updatedOn || x.createdOn || 0 })),
-                streets: ((r.streets && r.streets.objects) || []).map(x => ({ id: x.id, name: x.name })),
+                segments: ((r.segments && r.segments.objects) || []).map(x => ({ id: x.id, geometry: x.geometry, primaryStreetID: x.primaryStreetID, streetIDs: x.streetIDs, hasHNs: x.hasHNs, roadType: x.roadType, date: x.updatedOn || x.createdOn || 0 })),
+                // 0.30.42 — type de route, ville de la rue et noms des villes : pour « rues de WME sans adresse BAN » (Core.analyser).
+                streets: ((r.streets && r.streets.objects) || []).map(x => ({ id: x.id, name: x.name, cityID: x.cityID })),
+                cities: ((r.cities && r.cities.objects) || []).map(x => ({ id: x.id, name: x.name })),
                 parkings: ((r.venues && r.venues.objects) || []).filter(x => x.name && (x.categories || []).includes('PARKING_LOT') && x.geometry)
                     .map(x => ({ id: x.id, name: x.name, geometry: x.geometry })),
                 rpps: ((r.venues && r.venues.objects) || []).filter(x => x.residential).map(x => ({ id: x.id, geometry: x.geometry, streetID: x.streetID, houseNumber: x.houseNumber, entryExitPoints: (x.entryExitPoints || []).filter(e => e && e.point).map(e => ({ point: e.point, primary: !!e.primary })), date: x.updatedOn || x.createdOn || 0 })),
@@ -5767,14 +5901,15 @@
         });
         prog(t('stWme', 0, taches.length), 0);
         const parts = await parPaquets(taches, PARALLELE, jeton, (f, tot) => prog(t('stWme', f, tot), 0.8 * f / tot));
-        const segments = new Map(), streets = new Map(), rpps = new Map(), parkings = new Map();
+        const segments = new Map(), streets = new Map(), rpps = new Map(), parkings = new Map(), cities = new Map();
         for (const p of parts) {
+            (p.cities || []).forEach(x => cities.set(x.id, x));
             (p.parkings || []).forEach(x => parkings.set(x.id, x));
             p.segments.forEach(x => segments.set(x.id, x));
             p.streets.forEach(x => streets.set(x.id, x));
             p.rpps.forEach(x => rpps.set(x.id, x));
         }
-        if (sansNumeros) return { segments: [...segments.values()], streets: [...streets.values()], rpps: [...rpps.values()], parkings: [...parkings.values()], hns: [] };
+        if (sansNumeros) return { segments: [...segments.values()], streets: [...streets.values()], rpps: [...rpps.values()], parkings: [...parkings.values()], cities: [...cities.values()], hns: [] };
         prog(t('stHn'), 0.8);
         const urlHn = cheminWme('houseNumbers', '/row-Descartes/app/HouseNumbers');
         const aLire = [...segments.values()].filter(x => x.hasHNs && !cache.hn.has(x.id)).map(x => x.id);
@@ -5793,7 +5928,7 @@
         }), PARALLELE, jeton, finLot);
         const hns = [];
         for (const x of segments.values()) if (x.hasHNs) hns.push(...(cache.hn.get(x.id) || []));
-        return { segments: [...segments.values()], streets: [...streets.values()], rpps: [...rpps.values()], parkings: [...parkings.values()], hns };
+        return { segments: [...segments.values()], streets: [...streets.values()], rpps: [...rpps.values()], parkings: [...parkings.values()], cities: [...cities.values()], hns };
     }
 
     // 0.30.26 — audit du 26/11 (rang 31) : sonde légère, une fois par chargement, sur 300 m autour du centre de la carte : la forme
@@ -5857,7 +5992,7 @@
         await ceder();
         const tWme = Date.now() - t0 - tBan;
         // Filtre des certifiées figé au LANCEMENT : le changer pendant un département ne mêle pas deux règles.
-        const r = Core.analyser({ adresses, contour: com.contour, emprise: com.bbox, certSeules: !!jeton.certSeules, ...wme });
+        const r = Core.analyser({ adresses, contour: com.contour, emprise: com.bbox, certSeules: !!jeton.certSeules, commune: com.nom, ...wme });
         if (!jeton.departement || r.chrono.total > 300)
             log(com.nom + ' — ' + adresses.length + ' adresses' + (adresses.reserve ? ' (+ ' + adresses.reserve + ' numéros de réserve écartés)' : '') + ', ' + wme.segments.length + ' segments, ' + wme.hns.length + ' HN, ' + wme.rpps.length + ' RPP — BAN ' + tBan + ' ms, WME ' + tWme + ' ms, calcul ' + JSON.stringify(r.chrono));
         r.commune = com;
@@ -6419,7 +6554,9 @@
                 // 99999 : voie ou lieu-dit sans numéro, pas une adresse.
                 if (String(p.numero) === '99999') continue;
                 // Une même adresse peut revenir deux fois : dédoublonnée par id.
-                parId.set(p.id, { lon: c[0], lat: c[1], num: String(p.numero || '') + (p.rep ? ' ' + p.rep : ''), n: String(p.numero || ''), rep: String(p.rep || ''), voie: String(p.nom_voie || ''),
+                // 0.30.42 — suffixe CHIFFRÉ (Châteaubourg, 9 + « 1 ») écrit « 9-1 » comme dans l'analyse : « 9 1 » se lisait 91
+                // (milkyway35, 30/11). Seul l'affichage change : l'appariement passe par n et rep (normNum ⇒ « 9/1 »).
+                parId.set(p.id, { lon: c[0], lat: c[1], num: String(p.numero || '') + (p.rep ? (/^\d/.test(String(p.rep)) ? '-' : ' ') + p.rep : ''), n: String(p.numero || ''), rep: String(p.rep || ''), voie: String(p.nom_voie || ''),
                     commune: String(p.nom_commune || ''), ancienne: String(p.nom_ancienne_commune || ''), cert: String(p.certification_commune) === '1' });
             }
             if (!j.numberReturned || vus >= total) break;
@@ -6685,6 +6822,8 @@
             else if (a.suffixe) lignes.push(etiq('suffixe', t('tipSuf', a.suffixe)));
             else if (!a.trouve && vuRpp(a)) lignes.push(etiq('present', t('hovFound', 'RPP')) + ' · ' + esc(t('hovDist', nb(rppVus.get(a).dm))));
             else if (!a.trouve) lignes.push(etiq('manquant', t('hovMissing')));
+            // 0.30.42 — suffixe chiffré de la BAN (« 9-1 ») : jamais posé par WBC, dit dans la bulle.
+            if (!a.trouve && Core.suffixeChiffre(a.brut)) lignes.push(etiq('suffixe', t('tipSufChif', a.brut)));
             if (!a.trouve && !vuRpp(a) && a.seg != null) lignes.push(esc(t('hovProbSeg', a.seg, nb(a.pd))));
             lignes.push(esc(t(a.cert ? 'hovCert' : 'hovNotCert')));
             if (v.statutNom !== 'identique' && v.nomWme) lignes.push(esc(t('hovWmeStreet', v.nomWme)));
@@ -6699,6 +6838,8 @@
             lignes.push('<bdi>' + esc(d.commune) + (d.ancienne && d.ancienne !== d.commune ? ' (' + esc(d.ancienne) + ')' : '') + '</bdi>');
             if (d.dansWme === true) lignes.push(pastille('present') + '<span class="wbc-f-etat present">' + esc(t('dirFicheWme')) + '</span>');
             else if (d.dansWme === false) lignes.push(esc(t('dirFicheAbs')));
+            // Même avertissement que la bulle de l'analyse : « 9-1 » n'est pas 91, et WBC ne le pose jamais.
+            if (d.dansWme !== true && Core.suffixeChiffre(d.num)) lignes.push(esc(t('tipSufChif', d.num)));
             lignes.push(esc(t(d.cert ? 'hovCert' : 'hovNotCert')));
             lignes.push('<small>' + esc(t('dirFiche')) + (ed ? ' · ' + esc(t('dirEdition', ed)) : '') + '</small>');
         }
@@ -6862,6 +7003,9 @@
         if (!d) { d = document.createElement('div'); d.className = 'wbc-bulle-raison'; b.parentNode.appendChild(d); }
         d.textContent = motif;
     }
+    // 0.30.42 — sylvain19300 (30/11) : un L2 qui pose un numéro sur un segment L5 depuis la carte ne pouvait plus le glisser au
+    // centre du toit. L'avis s'affiche AU POINT cliqué (12 s, au-dessus de la carte) avec « deviendra une suggestion… » et captait
+    // la souris. Il laisse désormais passer les clics (pointer-events: none) et se ferme à l'appui sur la carte.
     let avis = null, avisMinuteur = null;
     // neutre : bilan d'un geste réussi (pas d'alerte, rien qui presse).
     function montrerAvis(txt, ou, neutre) {
@@ -6869,14 +7013,12 @@
             avis = document.createElement('div');
             avis.id = 'wbc-avis';
             avis.setAttribute('role', 'alert');
-            avis.addEventListener('click', () => { avis.hidden = true; });
             document.body.appendChild(avis);
         }
         poserSens(avis);
         avis.classList.toggle('neutre', !!neutre);
         avis.setAttribute('role', neutre ? 'status' : 'alert');
         avis.textContent = (neutre ? '' : '⚠️ ') + txt;
-        avis.title = t('close');
         avis.hidden = false;
         const w = avis.offsetWidth, h = avis.offsetHeight;
         avis.style.left = Math.max(4, Math.min(ou.x, window.innerWidth - w - 4)) + 'px';
@@ -7032,6 +7174,8 @@
         let bas = null, basT = 0;
         vueEl.addEventListener('mousedown', ev => { bas = ev.button === 0 ? [ev.clientX, ev.clientY] : null; basT = Date.now(); }, true);
         vueEl.addEventListener('mousedown', fermerBulle);
+        // 0.30.42 — l'avis (bilan d'un geste lancé depuis la carte) ne capte plus la souris : il se ferme dès qu'on appuie sur la carte.
+        vueEl.addEventListener('mousedown', () => { if (avis) avis.hidden = true; }, true);
         vueEl.addEventListener('mouseup', async ev => {
             if (!bas || ev.button !== 0 || Math.hypot(ev.clientX - bas[0], ev.clientY - bas[1]) > 4) return;
             if (pointsDirect.length) surSurvol({ clientX: ev.clientX, clientY: ev.clientY }, true).catch(e => log('fiche : ' + e.message));
@@ -7629,7 +7773,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 #wbc-selbtn .wbc-bulle-btn { box-shadow: 0 2px 8px rgba(0,0,0,.3); white-space: nowrap; }
 #wbc-selbtn .wbc-bulle-raison { padding: 3px 7px; border: 1px solid var(--wbc-border); border-radius: 6px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
 #wbc-avis { position: fixed; z-index: 10052; max-width: 320px; padding: 8px 10px; border: 1px solid #b23c00; border-radius: 8px; background: #fff3e0;
-    color: #8a2e00; font: 500 12px/1.4 'Rubik','Open Sans',sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.25); cursor: pointer; }
+    color: #8a2e00; font: 500 12px/1.4 'Rubik','Open Sans',sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.25); pointer-events: none; }
 #wbc-avis[hidden] { display: none; }
 #wbc-avis.neutre { border-color: #006064; background: #e0f7fa; color: #004d57; }
 .wbc-f-etat { display: inline-block; margin-top: 2px; padding: 0 7px; border-radius: 50px; font-weight: 600; }
@@ -8254,7 +8398,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
             if (a.trouve || enCorrection(a)) return '';
             const p = plus && hnPosable(a);
             const c = aCorriger(a) ? corrDe(a) : null, cp = !!a.corrPose;
-            const tip = cp ? t('corrPoseTip') : c ? tipCorr(c) + (c.loin ? ' ' + t('corrLoin', c.loin) : '') : a.hnVersRpp ? t('rhnVersRppTipPose') : a.hnPose ? t('ajHnPoseTip') : a.hnEnregistre ? t('ajHnSavedTip') : a.suffixe ? t('tipSuf', a.suffixe) + (p ? ' — ' + t('tipGoAdd') : '') : p ? t('tipGoAdd') : t('tipGo');
+            const tip = cp ? t('corrPoseTip') : c ? tipCorr(c) + (c.loin ? ' ' + t('corrLoin', c.loin) : '') : a.hnVersRpp ? t('rhnVersRppTipPose') : a.hnPose ? t('ajHnPoseTip') : a.hnEnregistre ? t('ajHnSavedTip') : a.suffixe ? t('tipSuf', a.suffixe) + (p ? ' — ' + t('tipGoAdd') : '') : !a.trouve && Core.suffixeChiffre(a.brut) ? t('tipSufChif', a.brut) + ' — ' + t('tipGo') : p ? t('tipGoAdd') : t('tipGo');
             const num = '<button type="button" class="wbc-num' + (a.hnPose || cp ? ' pose' : a.hnEnregistre ? ' enregistre' : c ? ' corriger' : a.suffixe ? ' suffixe' : '') + (vue.curseur === k ? ' courant' : '') + '" data-adr="' + i + ':' + k + '" title="' + esc(tip) + '"' + (a.hnPose || a.hnEnregistre || cp || c ? ' aria-label="' + esc(a.brut + ' — ' + tip) + '"' : '') + '>' + esc(a.brut) + (c ? ' ≠ ' + esc(c.avant) : a.suffixe ? ' ≠ ' + esc(a.suffixe) : '') +
                 (a.hnPose ? '<span class="wbc-num-etat" aria-hidden="true">&#x271A;</span>' : cp ? '<span class="wbc-num-etat" aria-hidden="true">&#x21BB;</span>' : a.hnEnregistre ? '<span class="wbc-num-etat" aria-hidden="true">&#x2713;</span>' : '') + '</button>';
             // Segment probable non modifiable : « + » grisé, motif en infobulle ; il reste focalisable pour que l'infobulle se lise.
@@ -8326,6 +8470,15 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
                 '<span class="wbc-sig-c">' + esc(v.nomProche ? t('snbPres', v.nomProche) : t('snbNone')) + '</span>' +
                 '<button type="button" class="wbc-btn wbc-btn-neutral wbc-suivant" data-snbsig="' + k + '" title="' + esc(tip) + '">' + esc(lib) + '</button></li>';
         }).join('') + '</ul></details>';
+    }
+    // 0.30.42 — « Rues de WME sans adresse BAN » (Core.analyser, ruesEnTrop) : nom, segments et longueur ; un clic cadre et
+    // sélectionne les segments chargés. Rien n'est modifié : le nom peut être juste (voie sans numéro, ignorée par le fichier BAN).
+    function htmlRuesEnTrop(r) {
+        const l = r.ruesEnTrop || [];
+        if (!l.length) return '';
+        const nSeg = l.reduce((x, v) => x + v.n, 0);
+        return '<details class="wbc-extra wbc-ret"><summary title="' + esc(t('retTip')) + '">' + esc(t('retT', nb(l.length), nb(nSeg))) + '</summary><ul>' + l.map((v, k) =>
+            '<li><span><bdi>' + esc(v.nom) + '</bdi></span><button type="button" class="wbc-num sig" data-ret="' + k + '" title="' + esc(t('selSegsTip')) + '">' + esc(t('retLine', nb(v.n), nb(v.m))) + '</button></li>').join('') + '</ul></details>';
     }
     function htmlSigCommune(r) {
         const l = sigListe(r);
@@ -8404,7 +8557,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
             }
             h += '</tbody></table>';
         }
-        const extras = htmlExtras(r.enTrop, 'trop', t('extraT', nb(r.enTrop.length))) + htmlExtras(r.doublons, 'doublon', t('dupT', nb(r.doublons.length))) + htmlSansNomBan(r) + htmlSigCommune(r);
+        const extras = htmlExtras(r.enTrop, 'trop', t('extraT', nb(r.enTrop.length))) + htmlExtras(r.doublons, 'doublon', t('dupT', nb(r.doublons.length))) + htmlSansNomBan(r) + htmlRuesEnTrop(r) + htmlSigCommune(r);
         if (extras) h += '<div class="wbc-extras">' + extras + '</div>';
         return h;
     }
@@ -8655,8 +8808,24 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         } else {
             try { l = (await sdk.DataModel.Segments.getAll()) || []; } catch (e) { log('renommage : ' + e.message); }
         }
-        for (const s of l) if (s && suivis.has(s.id)) m.set(s.id, sigSeg(s));
+        // 0.30.42 — lecture complète (getAll, un seul appel) : TOUS les segments chargés, pas seulement les suivis. Auteur, 30/11
+        // (Val en Vignes) : « Le Pin Berlot » ajouté en alternatif sur la D161, segment qu'aucune voie ne suivait ⇒ « aucun
+        // segment changé », pas de recalcul, RPP impossibles à poser sans « Mettre à jour ». Le tri suivi / non suivi se fait
+        // dans verifierRenommages. La lecture par ids (segments arrivés du serveur, un appel chacun) reste limitée aux suivis.
+        for (const s of l) if (s && (!ids || suivis.has(s.id))) m.set(s.id, sigSeg(s));
         return m;
+    }
+    // Noms (principal et alternatifs) d'un segment, lus dans WME : pour reconnaître un nom de voie BAN posé sur un segment non suivi.
+    async function nomsDuSegment(id) {
+        let s = null;
+        try { s = await sdk.DataModel.Segments.getById({ segmentId: id }); } catch (e) { }
+        if (!s) return [];
+        const noms = [];
+        for (const sid of [s.primaryStreetId, ...(s.alternateStreetIds || [])]) {
+            if (sid == null) continue;
+            try { const st = await sdk.DataModel.Streets.getById({ streetId: sid }); if (st && st.name) noms.push(st.name); } catch (e) { }
+        }
+        return noms;
     }
     // `charges` : segments arrivés du serveur (état enregistré, même si d'autres modifications attendent).
     async function releverSignatures(charges) {
@@ -8707,16 +8876,27 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         const sortie = raison => { log('après enregistrement : pas de recalcul (' + raison + ')'); };
         if (!r || jeton) { sortie(!r ? 'aucune analyse affichée' : 'analyse en cours'); return; }
         const changes = new Set();
-        let neufs = { ids: new Set(), voies: 0 };
+        let neufs = { ids: new Set(), voies: 0 }, voiesNoms = 0;
         // Référence des signatures absente (analyse suivie d'une modification sans déplacement de la carte) : pas de renommage
         // détectable, mais les RPP posés à la main se relisent quand même.
         if (renom.res === r) {
             const m = await signaturesChargees(r, null);
             if (resultat !== r || renom.res !== r || jeton) { sortie('analyse changée pendant la lecture des segments'); return; }
+            const suivis = segsSuivis(r), autres = [];
             for (const [id, sg] of m) {
                 const avant = renom.sig.get(id);
-                if (avant != null && avant !== sg) changes.add(id);
+                if (avant != null && avant !== sg) { if (suivis.has(id)) changes.add(id); else autres.push(id); }
                 renom.sig.set(id, sg);
+            }
+            // 0.30.42 — segment non suivi renommé : il compte s'il porte désormais (principal ou alternatif) le nom d'une voie BAN
+            // de la commune. Les autres renommages de la commune (voie sans adresse) ne relancent rien.
+            if (autres.length) {
+                const lus = [];
+                for (const id of autres.slice(0, 50)) lus.push({ id, noms: await nomsDuSegment(id) });
+                if (resultat !== r || jeton) { sortie('analyse changée pendant la lecture des noms'); return; }
+                const nb = Core.segsAuxNomsBan(r.voies, lus);
+                for (const id of nb.ids) changes.add(id);
+                voiesNoms = nb.voies;
             }
             neufs = await segsNeufsPresDesOrphelines(r);
             if (resultat !== r || renom.res !== r || jeton) { sortie('analyse changée pendant la lecture des segments neufs'); return; }
@@ -8729,7 +8909,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         try { sup = await suppressionsConfirmees(); } catch (e) { log('suppressions : ' + e.message); }
         if (resultat !== r || jeton) { sortie('analyse changée pendant la lecture des suppressions'); return; }
         if (!changes.size && !rv.voies && !sup.n) { sortie('aucun segment changé, ' + rppVus.size + ' RPP posé(s) à la main vu(s), référence des segments ' + (renom.res === r ? 'relevée' : 'absente')); return; }
-        const n = neufs.voies + (r.voies || []).filter(v => (v.segs || []).some(id => changes.has(id)) ||
+        const n = neufs.voies + voiesNoms + (r.voies || []).filter(v => (v.segs || []).some(id => changes.has(id)) ||
             (v.adresses || []).some(a => a.seg != null && changes.has(a.seg))).length;
         // Recalcul LOCAL : BAN gardée, seuls les carreaux des segments changés sont relus ; sans calcul gardé, analyse complète.
         const g = calculGarde && calculGarde.res === r && calculGarde.adresses ? calculGarde : null;
@@ -9942,6 +10122,12 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             if (a && a.alon != null) centrerLibre((a.wlon + a.alon) / 2, (a.wlat + a.alat) / 2, 18);
             return;
         }
+        const ret = ev.target.closest('[data-ret]');
+        if (ret && resultat) {
+            const v = (resultat.ruesEnTrop || [])[+ret.dataset.ret];
+            if (v) selectionnerSegs(v.segs, v.bbox);
+            return;
+        }
         const snb = ev.target.closest('[data-snb]');
         if (snb && resultat) {
             const v = (resultat.sansNomBan || [])[+snb.dataset.snb];
@@ -10073,14 +10259,18 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
 
     // setSelection est TOUT OU RIEN (un id absent du modèle fait tout échouer) : on ne passe que les segments chargés.
     async function selectionnerVoie(i) {
-        const v = resultat.voies[i], ids = v.segs || [];
+        const v = resultat.voies[i];
+        return selectionnerSegs(v.segs || [], v.bbox);
+    }
+    // 0.30.42 — commun à une voie BAN et à une rue de WME sans adresse BAN : ids et emprise suffisent.
+    async function selectionnerSegs(ids, bbox) {
         const charges = async () => {
             const oui = [];
             for (const id of ids) { try { if (await sdk.DataModel.Segments.getById({ segmentId: id })) oui.push(id); } catch (e) { } }
             return oui;
         };
         let l = await charges();
-        if (l.length < ids.length && (await cadrer(v.bbox))) {
+        if (l.length < ids.length && (await cadrer(bbox))) {
             for (let n = 0; n < 24 && (l = await charges()).length < ids.length; n++) await new Promise(r => setTimeout(r, 250));
         }
         if (!l.length) { statut(t('selSegsNone'), true); return; }
@@ -10782,6 +10972,12 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         if (!seule && ordre.length > 1) {
             const c0 = ordre[0].c;
             let ext = null;
+            // 0.30.42 — le cadrage du tronçon déplace la carte (2,5 s) : « Correction 1/N » s'affiche AVANT, comme le veut la 0.30.01
+            // (« on ne sait pas qu'il réfléchit », l'auteur, 25/11). La 0.30.40 l'avait fait passer après (banc-rappel rouge depuis).
+            vue.curseur = v.adresses.indexOf(ordre[0].a);
+            vue.hnMsg = { i, txt: t('corrProgress', nb(1), nb(ordre.length), c0.avant + ' → ' + c0.apres), err: false, enCours: true };
+            statut(vue.hnMsg.txt);
+            rendre();
             try {
                 const av0 = await assurerVue(c0.lon, c0.lat);
                 if (av0 !== 'zoom' && av0 !== 'fige') ext = await sdk.Map.getMapExtent();
