@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.30.46
+// @version      0.30.47
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -9001,7 +9001,10 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         if (!r || !r.voies) return;
         if (renom.res !== r) renom = { res: r, sig: new Map() };
         // Référence relevée une seule fois par commune : sinon un segment créé puis enregistré y entrerait avant d'être comparé.
-        if (!charges && (segsVus.code !== (r.commune && r.commune.code) || !segsVus.init)) await releverSegsVus(r);
+        // 0.30.47 — relevée aussi à chaque mouvement de la carte, SAUF dans les SAUVE_MS d'un enregistrement : un segment chargé en
+        // déplaçant la carte n'est pas « neuf » (sinon, avec la lecture des noms des segments neufs, il relancerait le calcul).
+        // Un segment créé reste à identifiant négatif jusqu'à l'enregistrement : il n'y entre pas avant d'être comparé.
+        if (!charges && (segsVus.code !== (r.commune && r.commune.code) || !segsVus.init || Date.now() - derniereSauvegarde > SAUVE_MS)) await releverSegsVus(r);
         if (!charges) {
             let attente = 1;
             try { attente = await sdk.Editing.getUnsavedChangesCount(); } catch (e) { }
@@ -9013,6 +9016,8 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     }
     // Segment enregistré (id positif) jamais vu, à moins de 80 m d'une adresse sans segment : relance la commune comme un renommage.
     let segsVus = { code: null, ids: new Set() };
+    let derniereSauvegarde = 0;
+    const SAUVE_MS = 8000;
     async function segsNeufsPresDesOrphelines(r) {
         const code = r.commune && r.commune.code;
         if (segsVus.code !== code) segsVus = { code, ids: new Set() };
@@ -9026,8 +9031,8 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
             const c = s.geometry && s.geometry.coordinates;
             if (c && c.length >= 2) neufs.push({ id: s.id, coords: c });
         }
-        if (!segsVus.init) { segsVus.init = true; return { ids: new Set(), voies: 0 }; }
-        return Core.segsPresDesOrphelines(r.voies, neufs);
+        if (!segsVus.init) { segsVus.init = true; return { ids: new Set(), voies: 0, tous: [] }; }
+        return Object.assign(Core.segsPresDesOrphelines(r.voies, neufs), { tous: neufs.map(x => x.id) });
     }
     async function releverSegsVus(r) {
         const code = r && r.commune && r.commune.code;
@@ -9066,9 +9071,21 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
                 for (const id of nb.ids) changes.add(id);
                 voiesNoms = nb.voies;
             }
-            neufs = await segsNeufsPresDesOrphelines(r);
-            if (resultat !== r || renom.res !== r || jeton) { sortie('analyse changée pendant la lecture des segments neufs'); return; }
-            for (const id of neufs.ids) changes.add(id);
+        }
+        // 0.30.47 — segments neufs (une COUPE en crée deux) : relevés même sans référence des signatures. Comptent ceux proches d'une
+        // adresse sans segment (0.30.38) ET ceux qui portent le nom d'une voie BAN (Ju2P0mme, 03/12 : « je coupe un segment pour ne
+        // nommer que la bonne partie, puis je suis obligé de Mettre à jour »).
+        neufs = await segsNeufsPresDesOrphelines(r);
+        if (resultat !== r || jeton) { sortie('analyse changée pendant la lecture des segments neufs'); return; }
+        for (const id of neufs.ids) changes.add(id);
+        const neufsALire = (neufs.tous || []).filter(id => !changes.has(id)).slice(0, 50);
+        if (neufsALire.length) {
+            const lus = [];
+            for (const id of neufsALire) lus.push({ id, noms: await nomsDuSegment(id) });
+            if (resultat !== r || jeton) { sortie('analyse changée pendant la lecture des noms des segments neufs'); return; }
+            const nb = Core.segsAuxNomsBan(r.voies, lus);
+            for (const id of nb.ids) changes.add(id);
+            voiesNoms += nb.voies;
         }
         try { await lireRppVus(); } catch (e) { log('RPP posés à la main : ' + e.message); }
         if (resultat !== r || jeton) { sortie('analyse changée pendant la lecture des RPP'); return; }
@@ -9076,6 +9093,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         let sup = { segs: new Set(), cles: new Set(), n: 0 };
         try { sup = await suppressionsConfirmees(); } catch (e) { log('suppressions : ' + e.message); }
         if (resultat !== r || jeton) { sortie('analyse changée pendant la lecture des suppressions'); return; }
+        for (const id of sup.segsSupprimes || []) changes.add(id);
         if (!changes.size && !rv.voies && !sup.n) { sortie('aucun segment changé, ' + rppVus.size + ' RPP posé(s) à la main vu(s), référence des segments ' + (renom.res === r ? 'relevée' : 'absente')); return; }
         const n = neufs.voies + voiesNoms + (r.voies || []).filter(v => (v.segs || []).some(id => changes.has(id)) ||
             (v.adresses || []).some(a => a.seg != null && changes.has(a.seg))).length;
@@ -11658,7 +11676,8 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         return c.length > 16 ? [] : c;
     }
     async function noterSuppressions(e) {
-        const type = e && e.dataModelName === 'segmentHouseNumbers' ? 'hn' : e && e.dataModelName === 'venues' ? 'rpp' : null;
+        // 0.30.47 — segment supprimé (une COUPE supprime le segment d'origine) : sa voie est recalculée après l'enregistrement.
+        const type = e && e.dataModelName === 'segmentHouseNumbers' ? 'hn' : e && e.dataModelName === 'venues' ? 'rpp' : e && e.dataModelName === 'segments' ? 'seg' : null;
         if (!type || !resultat) return;
         const quand = Date.now(), ids = (e.objectIds || []).filter(id => Core.suppressionRetenue(id, quand, dernierMouvement));
         // Déchargement en masse (plus de 20 objets d'un coup) : jamais un geste d'édition.
@@ -11689,6 +11708,17 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
                     if (lus.has(Number(h.segmentId))) lus.get(Number(h.segmentId)).add(String(h.number));
             for (const [seg, xs] of parSeg) for (const x of xs) if (!lus.get(seg).has(x.num)) { segs.add(seg); n++; }
         }
+        // 0.30.47 — segment : confirmé s'il n'est plus dans le modèle après l'enregistrement ; ses carreaux viennent du cache.
+        const segsSupprimes = new Set();
+        for (const x of l) {
+            if (x.type !== 'seg') continue;
+            let sg = null;
+            try { sg = await sdk.DataModel.Segments.getById({ segmentId: Number(x.id) }); } catch (e) { }
+            if (sg) continue;
+            segs.add(Number(x.id));
+            segsSupprimes.add(Number(x.id));
+            n++;
+        }
         for (const x of l) {
             if (x.type !== 'rpp') continue;
             let v = null;
@@ -11697,7 +11727,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             for (const k of x.cles || []) cles.add(k);
             n++;
         }
-        return { segs, cles, n };
+        return { segs, cles, n, segsSupprimes };
     }
     // Numéro en attente : identifiant négatif (« -12345 », relevé dans WME le 23/11) ; enregistré : « <segment>/<numéro> ».
     const idHnEnAttente = id => id != null && /^-\d+$/.test(String(id));
@@ -13204,7 +13234,9 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         // La relecture attend après l'enregistrement : WME met son modèle à jour avec la réponse du serveur.
         // 0.30.33 : après la relecture des corrections (même délai, lancée juste avant) — les deux couraient en parallèle, et le
         // recalcul remplaçait le résultat que la relecture mettait à jour.
-        try { sdk.Events.on({ eventName: 'wme-save-finished', eventHandler: r => { if (r && r.success) setTimeout(() => { Promise.resolve(majCorrEnCours).then(() => verifierRenommages()).catch(e => log('renommage : ' + e.message)); }, 1600); } }); }
+        // 0.30.47 — référence des signatures absente (analyse finie avec des modifications en attente) : relevée juste après la
+        // vérification, sur l'état enregistré ; le renommage SUIVANT est alors vu sans déplacer la carte.
+        try { sdk.Events.on({ eventName: 'wme-save-finished', eventHandler: r => { derniereSauvegarde = Date.now(); if (r && r.success) setTimeout(() => { Promise.resolve(majCorrEnCours).then(() => verifierRenommages()).then(() => { if (resultat && renom.res !== resultat && !jeton) return releverSignatures(false); }).catch(e => log('renommage : ' + e.message)); }, 1600); } }); }
         catch (e) { log('événement d\'enregistrement (renommage) : ' + e.message); }
         try { sdk.Events.on({ eventName: 'wme-map-move-end', eventHandler: () => { releverSignatures(false).catch(e => log('renommage : ' + e.message)); } }); }
         catch (e) { log('événement de déplacement (renommage) : ' + e.message); }
@@ -13230,7 +13262,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             } });
             sdk.Events.on({ eventName: 'wme-data-model-objects-removed', eventHandler: e => {
                 if (e && e.dataModelName === 'segmentHouseNumbers') for (const id of e.objectIds || []) hnVivants.delete(String(id));
-                if (e && (e.dataModelName === 'segmentHouseNumbers' || e.dataModelName === 'venues')) noterSuppressions(e).catch(x => log('suppressions : ' + x.message));
+                if (e && (e.dataModelName === 'segmentHouseNumbers' || e.dataModelName === 'venues' || e.dataModelName === 'segments')) noterSuppressions(e).catch(x => log('suppressions : ' + x.message));
             } });
             for (const ev of ['wme-map-move-end', 'wme-map-zoom-changed']) sdk.Events.on({ eventName: ev, eventHandler: () => { dernierMouvement = Date.now(); } });
         } catch (e) { log('numéros ajoutés : ' + e.message); }
