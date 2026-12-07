@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.30.47
+// @version      0.30.48
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -4096,7 +4096,13 @@
             pte: 'porte', res: 'residence', lot: 'lotissement', za: 'zone artisanale', zi: 'zone industrielle',
             st: 'saint', ste: 'sainte', mal: 'marechal', gal: 'general', pdt: 'president', dr: 'docteur', prof: 'professeur',
         };
-        const motsNom = nom => !nom ? [] : String(nom).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
+        // 0.30.48 — ordinal : toutes les marques ramenées à « e », « 58° », « 58ᵉ », « 58ème », « 58 ème », « 58e » sont le même nom
+        // (BAN « Rue du 58° R.I. », WME « Rue du 58e R.I. », Avignon : l'ajout des numéros était refusé ; personne ne tape « ° »).
+        // Un « e » ou un « d » seul n'est jamais touché : « D104E », « Bâtiment 3D » restent distincts de « D104 », « Bâtiment 3 » (relecture indépendante).
+        // Avant le retrait des diacritiques, qui effacerait « ᵉ » et « ʳ ». Partagé par motsNom (analyse) et nomGraphie (pose).
+        const ORDINAL_RE = /(\d)(?:\s*[°º]|\s*ʳ?ᵉ|(?:\s*i?[eè]mes?|[eè]res?|ers?|res?|nde?s?)(?![a-zà-ÿ0-9]))/g;
+        const sansOrdinal = s => String(s).toLowerCase().replace(ORDINAL_RE, '$1e ');
+        const motsNom = nom => !nom ? [] : sansOrdinal(nom).normalize('NFD').replace(/\p{Diacritic}/gu, '')
             .replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae')
             .replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
         function normNom(nom) {
@@ -5000,7 +5006,8 @@
         function nomGraphie(s) {
             // 0.28.08 \u2014 signal\u00e9 par milkyway35 (Foug\u00e8res, all\u00e9e des \u0152illets) : la BAN \u00e9crit \u00ab Oeillets \u00bb, WME \u00ab \u0152illets \u00bb.
             // normNom (analyse) pliait d\u00e9j\u00e0 \u0153/\u00e6 ; nomGraphie (pose, villes) non \u21d2 la rue n'\u00e9tait pas admise et la pose partait en RPP.
-            return String(s || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[\u2018\u2019`\u00b4]/g, "'")
+            // 0.30.48 — ordinal ramené à « e » (sansOrdinal) : c'est nomSouple, donc nomGraphie, qui admet les segments pour l'ajout des numéros (planHn).
+            return sansOrdinal(s || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[\u2018\u2019`\u00b4]/g, "'")
                 .replace(/\s+/g, ' ').trim().toLowerCase().replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae');
         }
         function nomSouple(s) {
@@ -9073,7 +9080,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
             }
         }
         // 0.30.47 — segments neufs (une COUPE en crée deux) : relevés même sans référence des signatures. Comptent ceux proches d'une
-        // adresse sans segment (0.30.38) ET ceux qui portent le nom d'une voie BAN (Ju2P0mme, 03/12 : « je coupe un segment pour ne
+        // adresse sans segment (0.30.38) ET ceux qui portent le nom d'une voie BAN (demande de l’auteur, 03/12 : « je coupe un segment pour ne
         // nommer que la bonne partie, puis je suis obligé de Mettre à jour »).
         neufs = await segsNeufsPresDesOrphelines(r);
         if (resultat !== r || jeton) { sortie('analyse changée pendant la lecture des segments neufs'); return; }
@@ -9343,7 +9350,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     const cleMemo = (code, cert) => code + '|' + (cert ? 'c' : 't');
     // FORMAT du résultat gardé : à relever à chaque changement du CALCUL (un format antérieur n'est pas rouvert tel quel).
     // 3 (0.30.21) : position BAN retenue, candidats « ↻ », règle 3 ; un balayage gardé en 2 est relancé, pas rouvert à l'écriture.
-    const MEMO_FMT = 3;
+    const MEMO_FMT = 4; // 0.30.48 : ordinal ramené à « e » dans les noms (regroupement et statuts changent) ⇒ analyses gardées recalculées
     const memoAJour = o => !!o && o.fmt === MEMO_FMT;
     const dateHeure = ms => new Intl.DateTimeFormat(LOCALES[_lang] || 'en', Object.assign(FORMAT_DATE(), { hour: '2-digit', minute: '2-digit' })).format(ms);
 
