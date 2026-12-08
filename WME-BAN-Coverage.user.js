@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.30.48
+// @version      0.30.49
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -6960,6 +6960,8 @@
     const SURVOL_PX = 9;
     let pointsVus = [];
     let fiche = null;
+    // 0.30.49 — signature des fenêtres posées sur la carte (survol, bulle, avis) : « on ne sait plus qui affiche quoi » (Glenan56).
+    const MARQUE_WBC = '<div class="wbc-marque" aria-hidden="true"><span>WBC</span></div>';
     function htmlFiche(p) {
         const r = resultat, lignes = [];
         const etiq = (cls, txt) => (cls === 'suffixe' ? '' : pastille(cls)) + '<span class="wbc-f-etat ' + cls + '">' + esc(txt) + '</span>';
@@ -7043,7 +7045,7 @@
             document.body.appendChild(fiche);
         }
         poserSens(fiche);
-        fiche.innerHTML = html;
+        fiche.innerHTML = html + MARQUE_WBC;
         fiche.hidden = false;
         const w = fiche.offsetWidth, h = fiche.offsetHeight;
         fiche.style.left = Math.max(4, Math.min(ev.clientX + 14, window.innerWidth - w - 4)) + 'px';
@@ -7179,6 +7181,8 @@
         avis.classList.toggle('neutre', !!neutre);
         avis.setAttribute('role', neutre ? 'status' : 'alert');
         avis.textContent = (neutre ? '' : '⚠️ ') + txt;
+        // 0.30.49 — Glenan56 (08/12) : chaque fenêtre de WBC dit qu'elle vient de WBC (comme DBF, Road Shield Helper).
+        avis.insertAdjacentHTML('beforeend', MARQUE_WBC);
         avis.hidden = false;
         const w = avis.offsetWidth, h = avis.offsetHeight;
         avis.style.left = Math.max(4, Math.min(ou.x, window.innerWidth - w - 4)) + 'px';
@@ -7283,7 +7287,7 @@
         bulle.innerHTML = '<button type="button" class="wbc-bulle-x" data-bulle-fermer title="' + esc(t('close')) + '" aria-label="' + esc(t('close')) + '">&#x2715;</button>' + htmlFiche(p) +
             (corr ? '<div class="wbc-bulle-act"><button type="button" class="wbc-bulle-btn corr" data-corr1="' + i + ':' + k + '" title="' + esc(tipCorr(corr)) + '"' + (hnEnCours ? ' disabled' : '') + '>&#x21BB; ' + esc(lbl) + '</button>' +
                 (corr.entrop ? '<div class="wbc-bulle-raison">' + esc(t('corrEntropTip', corr.avant)) + '</div>' : '') + '</div>' : '<div class="wbc-bulle-act"><button type="button" class="wbc-bulle-btn' + (rpp || versRpp ? ' rpp' : '') + '" ' + (rpp ? 'data-rpphn1' : versRpp ? 'data-hnrpp1' : 'data-hn1') + '="' + i + ':' + k + '" title="' + esc(raison || t(rpp ? 'rhnConvTip' : versRpp ? 'rhnVersRppTip' : 'ajHn1Tip')) + '"' + (raison || hnEnCours ? ' disabled' : '') + '>' + (rpp || versRpp ? '&#x21C4; ' : '+ ') + esc(lbl) + '</button>' +
-            (raison ? '<div class="wbc-bulle-raison">' + esc(raison) + '</div>' : '') + '</div>');
+            (raison ? '<div class="wbc-bulle-raison">' + esc(raison) + '</div>' : '') + '</div>') + MARQUE_WBC;
         if (corr) { /* hors quota, droit relu au clic */ }
         else if (rpp && !raison) precontrolerRpp(p.ad, v, i, k);
         else if (!versRpp && (!raison || raison === motifNomHn(v))) precontrolerHn1(p.ad, v, i, k, !!raison).catch(e => log('droit du segment : ' + e.message));
@@ -7935,6 +7939,8 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 #wbc-avis { position: fixed; z-index: 10052; max-width: 320px; padding: 8px 10px; border: 1px solid #b23c00; border-radius: 8px; background: #fff3e0;
     color: #8a2e00; font: 500 12px/1.4 'Rubik','Open Sans',sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.25); pointer-events: none; }
 #wbc-avis[hidden] { display: none; }
+.wbc-marque { margin-top: 4px; text-align: end; line-height: 1; }
+.wbc-marque span { display: inline-block; padding: 2px 5px; border-radius: 4px; background: #00796b; color: #fff; font: 700 9px/1 'Rubik','Open Sans',sans-serif; letter-spacing: .5px; }
 #wbc-avis.neutre { border-color: #006064; background: #e0f7fa; color: #004d57; }
 .wbc-f-etat { display: inline-block; margin-top: 2px; padding: 0 7px; border-radius: 50px; font-weight: 600; }
 .wbc-f-etat.manquant { background: #ffebee; color: #c62828; }
