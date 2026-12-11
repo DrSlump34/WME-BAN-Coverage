@@ -49,6 +49,8 @@ attente : vous la relisez, puis vous enregistrez ou annulez.
 - **Tous rangs** : « + » (poser un numéro ou un RPP), « ⇄ » (numéro ↔ RPP), « ↻ » (réécrire un numéro mal écrit
   ou mal placé). Sur un segment verrouillé au-dessus de votre rang, la pose part en suggestion.
 - **L6** : « Ajouter les numéros » et « Corriger les numéros » d'une voie entière.
+- **Touche** (Alt+S par défaut, à choisir dans l'onglet Scripts) : bulle d'un point BAN ouverte, elle pose ce numéro comme « + » ;
+  en L6, segment sélectionné, elle lance « Ajouter les numéros » de sa voie. Elle ne fait que poser.
 - **Quota** : 500 éditions par heure glissante, par éditeur (« ↻ » hors quota).
 - Un rappel de responsabilité s'affiche à la première écriture.
 
@@ -77,6 +79,8 @@ Install it from [GreasyFork](https://greasyfork.org/scripts/600088); questions o
 - The script suggests edits but never saves: every edit is a pending change you review, then save or undo in WME.
   Single edits (« + », « ⇄ », « ↻ ») are open to all ranks; whole-street edits are L6 only; at most 500 edits per
   rolling hour per editor.
+- A key (Alt+S by default, set in the Scripts tab) clicks the « + » of an open BAN bubble; for L6, with a segment selected,
+  it starts « Add the house numbers » for its street. It only adds numbers.
 - A withdrawn version, or a modified copy, does not start: an integrity check compares the code's fingerprint with
   those of the published versions.
 - MIT licence.

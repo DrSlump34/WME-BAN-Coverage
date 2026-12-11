@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.30.50
+// @version      0.31.00
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -207,6 +207,22 @@
             sbRppLot: "RPP in batch",
             sbRangBas: "Adding or correcting house numbers requires level 2 (L2) or higher. The analysis remains available to everyone.",
             sbRppLotHint: "“Add the numbers” of a whole street also creates residential places (RPP) where needed (end of a driveway, outside a built-up area, no street of that name nearby). Off: only segment house numbers are added; RPPs are left to the “+”, one at a time. L6 only; your own setting.",
+            sbTouche: 'Key to add numbers',
+            sbToucheNone: 'None',
+            sbToucheHint: 'BAN point clicked (bubble open): the key adds that number, like “+”. L6, a segment selected: it adds the missing numbers of its street, like “Add the numbers” (WBC window open on the analysed municipality). Only free key combinations are offered.',
+            sbTouchePrise: k => k + ' is already used by another shortcut: no key set. Choose another one.',
+            sbToucheErr: k => k + ' could not be set: no key. Choose another one.',
+            toucheDesc: 'WBC: add the number of the open bubble, or (L6) those of the selected street',
+            toucheRien: 'Click a missing BAN point first.',
+            toucheRienL6: 'Click a missing BAN point first, or select a segment of an analysed street.',
+            toucheNumero: 'A house number is selected: the key does not add a whole street. Select a segment.',
+            toucheFenetre: 'Open the WBC window on the analysed municipality.',
+            toucheVoie: 'This segment belongs to no street of the analysis.',
+            toucheBulle: 'Nothing to add at this point: the key only adds numbers.',
+            toucheRang: 'Your rank does not allow adding numbers with WBC (L2 or above; just after start-up, the rank may not be read yet).',
+            toucheEnCours: 'An add is already in progress.',
+            toucheResel: 'Select the segment again to add the whole street.',
+            toucheVoies: 'Segments of several streets are selected: select only one street.',
             sbColors: "Colours",
             sbColorsReset: "Default colours",
             legColMap: "Municipality map",
@@ -699,6 +715,22 @@
             sbRppLot: "RPP en lot",
             sbRangBas: "Ajouter ou corriger des numéros demande le niveau 2 (L2) ou plus. L’analyse reste ouverte à tous.",
             sbRppLotHint: "«\u00a0Ajouter les numéros\u00a0» d’une voie entière crée aussi les lieux résidentiels (RPP) quand il le faut (bout d’allée, hors agglomération, pas de rue de ce nom à côté). Coupé\u00a0: seuls les numéros de segment sont posés\u00a0; les RPP restent au «\u00a0+\u00a0», un par un. Réservé aux L6\u00a0; réglage propre à chaque éditeur.",
+            sbTouche: 'Touche pour poser les numéros',
+            sbToucheNone: 'Aucune',
+            sbToucheHint: 'Point BAN cliqué (bulle ouverte)\u00a0: la touche pose ce numéro, comme «\u00a0+\u00a0». En L6, segment sélectionné\u00a0: elle pose les numéros manquants de sa voie, comme «\u00a0Ajouter les numéros\u00a0» (fenêtre de WBC ouverte sur la commune analysée). Seules les combinaisons libres sont proposées.',
+            sbTouchePrise: k => k + ' est déjà prise par un autre raccourci\u00a0: aucune touche posée. Choisissez-en une autre.',
+            sbToucheErr: k => k + ' n’a pas pu être posée\u00a0: aucune touche. Choisissez-en une autre.',
+            toucheDesc: 'WBC\u00a0: poser le numéro de la bulle ouverte, ou (L6) ceux de la voie sélectionnée',
+            toucheRien: 'Cliquez d’abord un point BAN manquant.',
+            toucheRienL6: 'Cliquez d’abord un point BAN manquant, ou sélectionnez un segment d’une voie analysée.',
+            toucheNumero: 'Un numéro est sélectionné\u00a0: la touche ne pose pas toute la voie. Sélectionnez un segment.',
+            toucheFenetre: 'Ouvrez la fenêtre de WBC sur la commune analysée.',
+            toucheVoie: 'Ce segment n’appartient à aucune voie de l’analyse.',
+            toucheBulle: 'Rien à poser à ce point\u00a0: la touche ne fait que poser des numéros.',
+            toucheRang: 'Votre rang ne permet pas de poser des numéros avec WBC (L2 ou plus\u00a0; juste après le démarrage, il peut ne pas être encore lu).',
+            toucheEnCours: 'Une pose est déjà en cours.',
+            toucheResel: 'Sélectionnez à nouveau le segment pour poser toute la voie.',
+            toucheVoies: 'Des segments de plusieurs voies sont sélectionnés\u00a0: sélectionnez une seule voie.',
             sbColors: "Couleurs",
             sbColorsReset: "Couleurs par défaut",
             legColMap: "Carte des communes",
@@ -1191,6 +1223,22 @@
             sbRppLot: "RPP im Stapel",
             sbRangBas: "Hausnummern hinzufügen oder korrigieren erfordert Stufe 2 (L2) oder höher. Die Analyse bleibt für alle verfügbar.",
             sbRppLotHint: "„Hausnummern hinzufügen“ für eine ganze Straße legt bei Bedarf auch Wohnorte (RPP) an (Ende einer Zufahrt, außerorts, keine Straße dieses Namens in der Nähe). Aus: nur Hausnummern auf Segmenten; RPP bleiben dem „+“ überlassen, einzeln. Nur L6; eigene Einstellung.",
+            sbTouche: 'Taste zum Hinzufügen der Nummern',
+            sbToucheNone: 'Keine',
+            sbToucheHint: 'BAN-Punkt angeklickt (Blase offen): Die Taste fügt diese Nummer hinzu, wie „+“. L6, Segment ausgewählt: Sie fügt die fehlenden Nummern seiner Straße hinzu, wie „Hausnummern hinzufügen“ (WBC-Fenster für die analysierte Gemeinde geöffnet). Nur freie Tastenkombinationen werden angeboten.',
+            sbTouchePrise: k => k + ' ist bereits von einem anderen Tastenkürzel belegt: keine Taste gesetzt. Wählen Sie eine andere.',
+            sbToucheErr: k => k + ' konnte nicht gesetzt werden: keine Taste. Wählen Sie eine andere.',
+            toucheDesc: 'WBC: Nummer der offenen Blase hinzufügen oder (L6) die der ausgewählten Straße',
+            toucheRien: 'Klicken Sie zuerst auf einen fehlenden BAN-Punkt.',
+            toucheRienL6: 'Klicken Sie zuerst auf einen fehlenden BAN-Punkt oder wählen Sie ein Segment einer analysierten Straße.',
+            toucheNumero: 'Eine Hausnummer ist ausgewählt: Die Taste fügt keine ganze Straße hinzu. Wählen Sie ein Segment.',
+            toucheFenetre: 'Öffnen Sie das WBC-Fenster für die analysierte Gemeinde.',
+            toucheVoie: 'Dieses Segment gehört zu keiner Straße der Analyse.',
+            toucheBulle: 'Hier ist nichts hinzuzufügen: Die Taste fügt nur Nummern hinzu.',
+            toucheRang: 'Ihr Rang erlaubt kein Hinzufügen von Nummern mit WBC (ab L2; kurz nach dem Start ist er eventuell noch nicht gelesen).',
+            toucheEnCours: 'Es läuft bereits ein Hinzufügen.',
+            toucheResel: 'Wählen Sie das Segment erneut aus, um die ganze Straße hinzuzufügen.',
+            toucheVoies: 'Segmente mehrerer Straßen sind ausgewählt: Wählen Sie nur eine Straße.',
             sbColors: "Farben",
             sbColorsReset: "Standardfarben",
             legColMap: "Gemeindekarte",
@@ -1683,6 +1731,22 @@
             sbRppLot: "RPP en lote",
             sbRangBas: "Añadir o corregir números de portal requiere el nivel 2 (L2) o superior. El análisis sigue disponible para todos.",
             sbRppLotHint: "«Añadir los números» de una calle entera también crea los lugares residenciales (RPP) cuando hace falta (final de un acceso, fuera de poblado, ninguna calle con ese nombre cerca). Desactivado: solo números en segmentos; los RPP quedan para el «+», uno a uno. Solo L6; ajuste propio de cada editor.",
+            sbTouche: 'Tecla para añadir los números',
+            sbToucheNone: 'Ninguna',
+            sbToucheHint: 'Punto BAN pulsado (burbuja abierta): la tecla añade ese número, como «+». L6, segmento seleccionado: añade los números que faltan de su calle, como «Añadir los números» (ventana de WBC abierta en el municipio analizado). Solo se proponen las combinaciones libres.',
+            sbTouchePrise: k => k + ' ya la usa otro atajo: no se ha asignado ninguna tecla. Elija otra.',
+            sbToucheErr: k => k + ' no se pudo asignar: no hay ninguna tecla. Elija otra.',
+            toucheDesc: 'WBC: añadir el número de la burbuja abierta o (L6) los de la calle seleccionada',
+            toucheRien: 'Pulse primero un punto BAN que falte.',
+            toucheRienL6: 'Pulse primero un punto BAN que falte, o seleccione un segmento de una calle analizada.',
+            toucheNumero: 'Hay un número seleccionado: la tecla no añade una calle entera. Seleccione un segmento.',
+            toucheFenetre: 'Abra la ventana de WBC en el municipio analizado.',
+            toucheVoie: 'Este segmento no pertenece a ninguna calle del análisis.',
+            toucheBulle: 'Nada que añadir en este punto: la tecla solo añade números.',
+            toucheRang: 'Su rango no permite añadir números con WBC (L2 o superior; justo después del inicio puede no estar leído aún).',
+            toucheEnCours: 'Ya hay una adición en curso.',
+            toucheResel: 'Seleccione de nuevo el segmento para añadir toda la calle.',
+            toucheVoies: 'Hay segmentos de varias calles seleccionados: seleccione una sola calle.',
             sbColors: "Colores",
             sbColorsReset: "Colores por defecto",
             legColMap: "Mapa de municipios",
@@ -2175,6 +2239,22 @@
             sbRppLot: "RPP in blocco",
             sbRangBas: "Aggiungere o correggere numeri civici richiede il livello 2 (L2) o superiore. L’analisi resta disponibile a tutti.",
             sbRppLotHint: "«Aggiungi i numeri» di un’intera via crea anche i luoghi residenziali (RPP) quando serve (fine di un vialetto, fuori dal centro abitato, nessuna via con quel nome vicina). Disattivato: solo numeri sui segmenti; gli RPP restano al «+», uno alla volta. Solo L6; impostazione personale.",
+            sbTouche: 'Tasto per aggiungere i numeri',
+            sbToucheNone: 'Nessuno',
+            sbToucheHint: 'Punto BAN cliccato (fumetto aperto): il tasto aggiunge quel numero, come «+». L6, segmento selezionato: aggiunge i numeri mancanti della sua via, come «Aggiungi i numeri» (finestra di WBC aperta sul comune analizzato). Sono proposte solo le combinazioni libere.',
+            sbTouchePrise: k => k + ' è già usato da un’altra scorciatoia: nessun tasto impostato. Scegline un altro.',
+            sbToucheErr: k => k + ' non è stato impostato: nessun tasto. Scegline un altro.',
+            toucheDesc: 'WBC: aggiungi il numero del fumetto aperto o (L6) quelli della via selezionata',
+            toucheRien: 'Clicca prima su un punto BAN mancante.',
+            toucheRienL6: 'Clicca prima su un punto BAN mancante o seleziona un segmento di una via analizzata.',
+            toucheNumero: 'È selezionato un numero civico: il tasto non aggiunge un’intera via. Seleziona un segmento.',
+            toucheFenetre: 'Apri la finestra di WBC sul comune analizzato.',
+            toucheVoie: 'Questo segmento non appartiene a nessuna via dell’analisi.',
+            toucheBulle: 'Niente da aggiungere in questo punto: il tasto aggiunge solo numeri.',
+            toucheRang: 'Il tuo livello non consente di aggiungere numeri con WBC (L2 o superiore; subito dopo l’avvio potrebbe non essere ancora letto).',
+            toucheEnCours: 'Un’aggiunta è già in corso.',
+            toucheResel: 'Seleziona di nuovo il segmento per aggiungere tutta la via.',
+            toucheVoies: 'Sono selezionati segmenti di più vie: seleziona una sola via.',
             sbColors: "Colori",
             sbColorsReset: "Colori predefiniti",
             legColMap: "Mappa dei comuni",
@@ -2667,6 +2747,22 @@
             sbRppLot: "RPP em lote",
             sbRangBas: "Adicionar ou corrigir números requer o nível 2 (L2) ou superior. A análise continua disponível para todos.",
             sbRppLotHint: "“Adicionar os números” de uma rua inteira também cria os locais residenciais (RPP) quando necessário (fim de um acesso, fora da área urbana, nenhuma rua com esse nome por perto). Desativado: só números em segmentos; os RPP ficam para o “+”, um de cada vez. Só L6; configuração de cada editor.",
+            sbTouche: 'Tecla para adicionar os números',
+            sbToucheNone: 'Nenhuma',
+            sbToucheHint: 'Ponto BAN clicado (balão aberto): a tecla adiciona esse número, como “+”. L6, segmento selecionado: adiciona os números que faltam da sua rua, como “Adicionar os números” (janela do WBC aberta no município analisado). Só são propostas as combinações livres.',
+            sbTouchePrise: k => k + ' já é usada por outro atalho: nenhuma tecla definida. Escolha outra.',
+            sbToucheErr: k => k + ' não pôde ser definida: nenhuma tecla. Escolha outra.',
+            toucheDesc: 'WBC: adicionar o número do balão aberto ou (L6) os da rua selecionada',
+            toucheRien: 'Clique primeiro em um ponto BAN que falta.',
+            toucheRienL6: 'Clique primeiro em um ponto BAN que falta ou selecione um segmento de uma rua analisada.',
+            toucheNumero: 'Um número está selecionado: a tecla não adiciona uma rua inteira. Selecione um segmento.',
+            toucheFenetre: 'Abra a janela do WBC no município analisado.',
+            toucheVoie: 'Este segmento não pertence a nenhuma rua da análise.',
+            toucheBulle: 'Nada a adicionar neste ponto: a tecla só adiciona números.',
+            toucheRang: 'Seu nível não permite adicionar números com o WBC (L2 ou superior; logo após o início, ele pode ainda não ter sido lido).',
+            toucheEnCours: 'Uma adição já está em andamento.',
+            toucheResel: 'Selecione o segmento de novo para adicionar a rua inteira.',
+            toucheVoies: 'Há segmentos de várias ruas selecionados: selecione uma única rua.',
             sbColors: "Cores",
             sbColorsReset: "Cores padrão",
             legColMap: "Mapa dos municípios",
@@ -3159,6 +3255,22 @@
             sbRppLot: "RPP em lote",
             sbRangBas: "Adicionar ou corrigir números de porta requer o nível 2 (L2) ou superior. A análise continua disponível para todos.",
             sbRppLotHint: "«Adicionar os números» de uma rua inteira também cria os locais residenciais (RPP) quando necessário (fim de um acesso, fora da zona urbana, nenhuma rua com esse nome perto). Desativado: só números em segmentos; os RPP ficam para o «+», um de cada vez. Só L6; definição de cada editor.",
+            sbTouche: 'Tecla para adicionar os números',
+            sbToucheNone: 'Nenhuma',
+            sbToucheHint: 'Ponto BAN clicado (balão aberto): a tecla adiciona esse número, como «+». L6, segmento selecionado: adiciona os números em falta da sua rua, como «Adicionar os números» (janela do WBC aberta no município analisado). Só são propostas as combinações livres.',
+            sbTouchePrise: k => k + ' já é usada por outro atalho: nenhuma tecla definida. Escolha outra.',
+            sbToucheErr: k => k + ' não pôde ser definida: nenhuma tecla. Escolha outra.',
+            toucheDesc: 'WBC: adicionar o número do balão aberto ou (L6) os da rua selecionada',
+            toucheRien: 'Clique primeiro num ponto BAN em falta.',
+            toucheRienL6: 'Clique primeiro num ponto BAN em falta ou selecione um segmento de uma rua analisada.',
+            toucheNumero: 'Está selecionado um número: a tecla não adiciona uma rua inteira. Selecione um segmento.',
+            toucheFenetre: 'Abra a janela do WBC no município analisado.',
+            toucheVoie: 'Este segmento não pertence a nenhuma rua da análise.',
+            toucheBulle: 'Nada a adicionar neste ponto: a tecla só adiciona números.',
+            toucheRang: 'O seu nível não permite adicionar números com o WBC (L2 ou superior; logo após o arranque, pode ainda não ter sido lido).',
+            toucheEnCours: 'Já está em curso uma adição.',
+            toucheResel: 'Selecione o segmento de novo para adicionar a rua inteira.',
+            toucheVoies: 'Estão selecionados segmentos de várias ruas: selecione uma só rua.',
             sbColors: "Cores",
             sbColorsReset: "Cores predefinidas",
             legColMap: "Mapa dos municípios",
@@ -3651,6 +3763,22 @@
             sbRppLot: "RPP באצווה",
             sbRangBas: "הוספה או תיקון של מספרי בתים דורשים דרגה 2 (L2) ומעלה. הניתוח נשאר זמין לכולם.",
             sbRppLotHint: "„הוספת המספרים” לרחוב שלם יוצרת גם מקומות מגורים (RPP) בעת הצורך (סוף דרך גישה, מחוץ לשטח בנוי, אין רחוב בשם זה בקרבת מקום). כבוי: רק מספרי בתים על מקטעים; ה-RPP נשארים ל-„+”, אחד אחד. ל-L6 בלבד; הגדרה אישית.",
+            sbTouche: 'מקש להוספת המספרים',
+            sbToucheNone: 'ללא',
+            sbToucheHint: 'נקודת BAN שנלחצה (בועה פתוחה): המקש מוסיף את המספר הזה, כמו „+”. L6, מקטע נבחר: הוא מוסיף את המספרים החסרים של הרחוב שלו, כמו „הוספת המספרים” (חלון WBC פתוח על היישוב שנותח). מוצעים רק צירופי מקשים פנויים.',
+            sbTouchePrise: k => k + ' כבר תפוס על ידי קיצור אחר: לא הוגדר מקש. בחרו מקש אחר.',
+            sbToucheErr: k => 'לא ניתן היה להגדיר את ' + k + ': אין מקש. בחרו מקש אחר.',
+            toucheDesc: 'WBC: הוספת המספר של הבועה הפתוחה, או (L6) המספרים של הרחוב הנבחר',
+            toucheRien: 'לחצו קודם על נקודת BAN חסרה.',
+            toucheRienL6: 'לחצו קודם על נקודת BAN חסרה, או בחרו מקטע של רחוב שנותח.',
+            toucheNumero: 'נבחר מספר בית: המקש אינו מוסיף רחוב שלם. בחרו מקטע.',
+            toucheFenetre: 'פתחו את חלון WBC על היישוב שנותח.',
+            toucheVoie: 'מקטע זה אינו שייך לאף רחוב בניתוח.',
+            toucheBulle: 'אין מה להוסיף בנקודה זו: המקש מוסיף מספרים בלבד.',
+            toucheRang: 'הדרגה שלך אינה מאפשרת להוסיף מספרים עם WBC (L2 ומעלה; מיד לאחר ההפעלה ייתכן שהיא עוד לא נקראה).',
+            toucheEnCours: 'הוספה כבר מתבצעת.',
+            toucheResel: 'בחרו שוב את המקטע כדי להוסיף את הרחוב כולו.',
+            toucheVoies: 'נבחרו מקטעים של כמה רחובות: בחרו רחוב אחד בלבד.',
             sbColors: "צבעים",
             sbColorsReset: "צבעי ברירת מחדל",
             legColMap: "מפת הרשויות",
@@ -7329,6 +7457,7 @@
         else if (rpp && !raison) precontrolerRpp(p.ad, v, i, k);
         else if (!versRpp && (!raison || raison === motifNomHn(v))) precontrolerHn1(p.ad, v, i, k, !!raison).catch(e => log('droit du segment : ' + e.message));
         bulle.hidden = false;
+        bulleOuverteT = Date.now();
         bulleAdr = [i, k];
         const ll = { lon: p.lon, lat: p.lat };
         bulleLL = ll; bulleZ = zoomCarte();
@@ -7381,7 +7510,11 @@
             if (!bas || ev.button !== 0 || Math.hypot(ev.clientX - bas[0], ev.clientY - bas[1]) > 4) return;
             if (pointsDirect.length) surSurvol({ clientX: ev.clientX, clientY: ev.clientY }, true).catch(e => log('fiche : ' + e.message));
             if (!calqueAffiche()) return;
-            if (droitGeste('hn1') && resultat && pointsVus.length) {
+            // 0.31.00 — essai de l'auteur (11/12) : un numéro tapé à la main, pas encore enregistré, est inconnu de l'analyse ; un clic
+            // dessus ouvrait la bulle du point BAN dessous, et son « + » (ou la touche) le posait une 2e fois. Tout numéro de WME est un
+            // div.house-number (mesuré le 11/12) : un clic dessus est pour WME, jamais pour la bulle.
+            const surNumeroWme = !!(ev.target && ev.target.closest && ev.target.closest('.house-number'));
+            if (droitGeste('hn1') && resultat && pointsVus.length && !surNumeroWme) {
                 let sous = null;
                 try { sous = await pointSous(ev.clientX, ev.clientY); } catch (e) { }
                 if (sous && sous.best && sous.best.ad && (hnPosable(sous.best.ad) || aCorriger(sous.best.ad) || rppConvertible(sous.best.ad) || hnConvertible(sous.best.ad))) {
@@ -7405,7 +7538,8 @@
         // sur son marqueur de numéro avant qu'il ne remonte.
         vueEl.addEventListener('mouseup', ev => {
             if (!bas || ev.button !== 0 || Math.hypot(ev.clientX - bas[0], ev.clientY - bas[1]) > 4) return;
-            dernierClicCarte = { x: ev.clientX, y: ev.clientY, t: Date.now(), ll: llDe(ev.clientX, ev.clientY) };
+            dernierClicCarte = { x: ev.clientX, y: ev.clientY, t: Date.now(), ll: llDe(ev.clientX, ev.clientY),
+                numero: !!(ev.target && ev.target.closest && ev.target.closest('.house-number')) };
             setTimeout(() => { majBoutonSel().catch(e => log('bouton ⇄ : ' + e.message)); }, CLIC_SEL_ATTENTE_MS);
         }, true);
         try { sdk.Events.on({ eventName: 'wme-map-move', eventHandler: () => { cacherFiche(); bulleBougee(); suivreBoutonSel().catch(e => log('bouton ⇄ : ' + e.message)); } }); } catch (e) { }
@@ -7590,6 +7724,8 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-sb-links[hidden] { display: none; }
 .wbc-sb-maj { margin: 0 0 8px; padding: 5px 8px; border-radius: 8px; background: #ffebee; color: #c62828; font-size: 11px; font-weight: 600; }
 .wbc-sb-maj[hidden] { display: none; }
+.wbc-sb-touche { color: #c62828; font-weight: 600; }
+.wbc-sb-touche[hidden] { display: none; }
 .wbc-sb-maj a { color: #c62828; }
 .wbc-sb-foot { margin-top: 10px; font-size: 11px; color: #566372; line-height: 1.6; }
 .wbc-sb-foot a { color: var(--wbc-blue-dk); }
@@ -7998,7 +8134,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 
 
     let ovEl = null;
-    const OPTS_DEF = () => ({ mode: 'here', carte: false, trouves: false, certSeules: false, survol: true, couleurs: {}, carteDep: true, replie: false, seuilArret: 80, seuilDecale: 10, decaleActif: false, numRpp: true, rppLot: true, calque: false, contour: false });
+    const OPTS_DEF = () => ({ mode: 'here', carte: false, trouves: false, certSeules: false, survol: true, couleurs: {}, carteDep: true, replie: false, seuilArret: 80, seuilDecale: 10, decaleActif: false, numRpp: true, rppLot: true, touche: 'A+s', calque: false, contour: false });
     let opts = OPTS_DEF();
     let choixCommune = null;          // {code, nom, dep} choisi dans la recherche
     let choixDep = '';
@@ -12239,21 +12375,37 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         if (j !== suiviJeton || !resultat || !sel || !sel.ids || !sel.ids.length) return;
         if (sel.objectType === 'venue') { if (sel.ids.length === 1) await bulleDuRpp(String(sel.ids[0]), j); return; }
         if (sel.objectType !== 'segment') return;
+        const i = await voieDeSelection(sel);
+        if (j !== suiviJeton || !resultat || i < 0 || vue.ouverte === i) return;
+        ouvrirVoieSel(i);
+    }
+    // Voie de l'analyse d'un segment sélectionné : par ses segments, sinon par le nom de sa rue (-1 : aucune).
+    // strict (touche) : par le nom seul, il faut aussi la ville du segment = la commune analysée, et une seule voie de ce nom ;
+    // sinon un segment homonyme d'une commune voisine lancerait la pose sur la voie de l'analyse (relecture du 11/12).
+    async function voieDeSelection(sel, strict) {
+        const r = resultat;
+        if (!r || !sel || !sel.ids || !sel.ids.length) return -1;
         const id = String(sel.ids[0]);
-        let i = resultat.voies.findIndex(v => (v.segs || []).some(s => String(s) === id));
-        if (i < 0) {
-            let nom = '';
-            try {
-                const s = await sdk.DataModel.Segments.getById({ segmentId: Number(id) });
-                const st = s && s.primaryStreetId != null ? await sdk.DataModel.Streets.getById({ streetId: s.primaryStreetId }) : null;
-                nom = (st && st.name) || '';
-            } catch (e) { }
-            if (j !== suiviJeton || !resultat || !nom) return;
-            const k = Core.normNom(nom);
-            i = resultat.voies.findIndex(v => Core.normNom(v.nom) === k && (!vue.deleguee || v.deleguee === vue.deleguee));
-        }
-        if (i < 0 || vue.ouverte === i) return;
+        const i = r.voies.findIndex(v => (v.segs || []).some(s => String(s) === id));
+        if (i >= 0) return i;
+        let nom = '', ville = null;
+        try {
+            const s = await sdk.DataModel.Segments.getById({ segmentId: Number(id) });
+            const st = s && s.primaryStreetId != null ? await sdk.DataModel.Streets.getById({ streetId: s.primaryStreetId }) : null;
+            nom = (st && st.name) || '';
+            if (strict && st && st.cityId != null) { const c = await sdk.DataModel.Cities.getById({ cityId: st.cityId }); ville = (c && c.name) || ''; }
+        } catch (e) { }
+        if (r !== resultat || !nom) return -1;
+        const k = Core.normNom(nom);
+        const ok = v => Core.normNom(v.nom) === k && (!vue.deleguee || v.deleguee === vue.deleguee);
+        if (!strict) return r.voies.findIndex(ok);
+        if (!ville || !Core.villeHnOk(ville, r.commune.nom)) return -1;
+        const tous = r.voies.filter(ok);
+        return tous.length === 1 ? r.voies.indexOf(tous[0]) : -1;
+    }
+    function ouvrirVoieSel(i) {
         if (!voiesFiltrees(resultat).includes(resultat.voies[i])) { vue.texte = ''; vue.filtre = 'all'; }
+        if (vue.deleguee && resultat.voies[i].deleguee !== vue.deleguee) vue.deleguee = '';
         vue.curseur = -1;
         vue.ouverte = i;
         rendre();
@@ -12261,6 +12413,134 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         const tr = ovEl.querySelector('tr[data-voie="' + i + '"]');
         if (tr) tr.scrollIntoView({ block: 'start' });
         setTimeout(() => { if (vue.ouverte === i) apercuHn(i); }, 300);
+    }
+
+    // ==WBC-TOUCHE== — 0.31.00 : une touche pour poser (demande de l'auteur, 11/12/2026).
+    // Bulle d'un point BAN ouverte avec son « + » : la touche fait ce clic (tous rangs ; mêmes contrôles, mêmes refus). Sinon, en L6,
+    // un segment sélectionné dans une voie analysée : elle fait le clic de « Ajouter les numéros » de cette voie, dans la fenêtre
+    // (mêmes contraintes que le bouton, nom identique compris). Elle ne corrige ni ne convertit (↻, ⇄) : elle POSE, rien d'autre.
+    // Piège : cliquer un numéro de WME sélectionne TOUTE sa rue (mesuré le 25/11, voir ==WBC-SELBTN==). Si le dernier clic sur la
+    // carte, fait avec ou après la sélection, tombait sur un numéro, le lot n'est pas lancé.
+    // Touches (mesuré le 11/12/2026) : avec Alt, WME ne prend que Alt+P, Maj+Alt+P, Maj+Alt+R ; Chrome capte Alt+D/E/F ; Ctrl+Alt
+    // est AltGr en AZERTY. D'où des Alt+lettre de la main gauche, proposées si elles sont libres (areShortcutKeysInUse, au format
+    // « A+s » : un format faux répond « pris »). Une frappe simulée n'atteint pas les raccourcis de WME : la touche s'essaie à la main.
+    const TOUCHE_ID = 'wbc-poser';
+    const TOUCHES = ['s', 'q', 'z', 'a', 'w', 'x', 'c', 'r', 'v', 'g', 't', 'b'].map(k => 'A+' + k);
+    const toucheVoulue = () => TOUCHES.includes(opts.touche) ? opts.touche : '';
+    const libTouche = k => k ? 'Alt+' + k.slice(2).toUpperCase() : t('sbToucheNone');
+    let toucheActive = '', toucheEtat = '', derniereSel = null, toucheFile = Promise.resolve(), choixJeton = 0, toucheOccupee = false, bulleOuverteT = 0;
+    async function toucheLibre(k) {
+        if (k === toucheActive) return true;
+        try { return (await sdk.Shortcuts.areShortcutKeysInUse({ shortcutKeys: k })) === false; } catch (e) { return false; }
+    }
+    async function poserTouche() {
+        const voulue = toucheVoulue();
+        if (toucheActive === voulue && voulue) { toucheEtat = ''; majEtatTouche(); return; }
+        if (toucheActive) {
+            // Retrait refusé : l'ancienne touche reste active, on ne prétend pas le contraire (relecture du 11/12).
+            try { await sdk.Shortcuts.deleteShortcut({ shortcutId: TOUCHE_ID }); }
+            catch (e) { log('touche : retrait impossible (' + e.message + ')'); toucheEtat = 'erreur'; majEtatTouche(); return; }
+            toucheActive = '';
+        }
+        toucheEtat = '';
+        if (voulue && !(await toucheLibre(voulue))) { toucheEtat = 'prise'; log('touche ' + voulue + ' déjà prise : aucune posée'); }
+        else if (voulue) {
+            try {
+                await sdk.Shortcuts.createShortcut({ shortcutId: TOUCHE_ID, shortcutKeys: voulue, description: t('toucheDesc'),
+                    callback: () => { toucheAction().catch(e => log('touche : ' + e.message)); } });
+                toucheActive = voulue;
+                log('touche ' + voulue + ' posée');
+            } catch (e) { toucheEtat = 'erreur'; log('touche ' + voulue + ' : ' + e.message); }
+        }
+        majEtatTouche();
+    }
+    const reposerTouche = () => (toucheFile = toucheFile.then(poserTouche, poserTouche));
+    function majEtatTouche() {
+        const e = document.querySelector('#wbc-sidebar [data-touche-etat]');
+        if (!e) return;
+        const k = libTouche(toucheVoulue());
+        e.textContent = toucheEtat === 'prise' ? t('sbTouchePrise', k) : toucheEtat === 'erreur' ? t('sbToucheErr', k) : '';
+        e.hidden = !toucheEtat;
+    }
+    // La touche choisie reste dans la liste même prise (son état le dit) ; « Aucune » toujours.
+    const optionsTouche = libres => [''].concat(TOUCHES.filter(k => k === toucheVoulue() || libres.includes(k)))
+        .map(k => '<option value="' + k + '"' + (k === toucheVoulue() ? ' selected' : '') + '>' + esc(libTouche(k)) + '</option>').join('');
+    async function majChoixTouche() {
+        const j = ++choixJeton, libres = [];
+        for (const k of TOUCHES) if (await toucheLibre(k)) libres.push(k);
+        const s = document.getElementById('wbc-touche');
+        // Liste dépliée ou en main : on ne la reconstruit pas sous le curseur.
+        if (j !== choixJeton || !s || s === document.activeElement) return;
+        s.innerHTML = optionsTouche(libres);
+    }
+    function noterSel() { derniereSel = { t: Date.now() }; }
+    // Le dernier clic sur la carte (fait au plus CLIC_SEL_MS avant la sélection, ou après) tombait-il sur un numéro de WME ?
+    // D'abord l'élément cliqué (div.house-number, tout numéro de WME, posé à la main compris) ; puis, en secours, les numéros
+    // connus de l'analyse. Dans le doute (sélection d'heure inconnue, point illisible) : oui, le lot ne part pas.
+    async function clicSurNumero() {
+        const c = dernierClicCarte, s = derniereSel, r = resultat;
+        if (!c) return false;
+        if (!s) return true;
+        if (c.t < s.t - CLIC_SEL_MS) return false;
+        if (c.numero) return true;
+        if (!r) return true;
+        const ll = await c.ll, pc = ll ? await pixelDe(ll) : null;
+        if (!pc) return true;
+        const pts = [], pres = p => p && p.lon != null && Math.abs(p.lon - ll.lon) < 0.005 && Math.abs(p.lat - ll.lat) < 0.005;
+        for (const v of r.voies) for (const a of v.adresses) {
+            if (a.trouve === 'HN' && a.wlon != null) pts.push({ lon: a.wlon, lat: a.wlat });
+            if (a.hnPose) pts.push({ lon: a.lon, lat: a.lat });
+            if (a.corr && a.corr.lon != null) pts.push({ lon: a.corr.lon, lat: a.corr.lat });
+        }
+        for (const x of (r.enTrop || []).concat(r.doublons || [])) if (x.type !== 'RPP') pts.push({ lon: x.lon, lat: x.lat });
+        for (const p of pts.filter(pres)) {
+            const q = await pixelDe(p);
+            if (q && Math.hypot(q[0] - pc[0], q[1] - pc[1]) <= BULLE_OBJET_PX) return true;
+        }
+        return false;
+    }
+    const ouAvisTouche = () => dernierClicCarte ? { x: dernierClicCarte.x + 14, y: dernierClicCarte.y + 14 } : { x: window.innerWidth / 2, y: window.innerHeight / 3 };
+    // Une frappe à la fois : un drapeau posé AVANT le premier await (relecture : deux lots pouvaient partir ensemble).
+    async function toucheAction() {
+        if (toucheOccupee) return;
+        toucheOccupee = true;
+        try { await toucheGeste(); } finally { toucheOccupee = false; }
+    }
+    async function toucheGeste() {
+        if (!droitGeste('hn1')) { montrerAvis(t('toucheRang'), ouAvisTouche()); return; }
+        if (hnEnCours) { montrerAvis(t('toucheEnCours'), ouAvisTouche()); return; }
+        // 1. Bulle ouverte : son « + », rien d'autre. Encore invisible (placement, 600 ms au plus) : on attend qu'elle se montre.
+        for (let k = 0; k < 8 && bulle && !bulle.hidden && bulleAdr && bulle.style.visibility === 'hidden'; k++) await new Promise(r => setTimeout(r, 100));
+        if (bulle && !bulle.hidden && bulleAdr) {
+            const b = bulle.querySelector('[data-hn1]'), raison = bulle.querySelector('.wbc-bulle-raison');
+            const ou = { x: parseFloat(bulle.style.left) || 0, y: (parseFloat(bulle.style.top) || 0) + bulle.offsetHeight + 6 };
+            if (!b) montrerAvis(t('toucheBulle'), ou);
+            else if (b.disabled) montrerAvis((raison && raison.textContent) || b.title || t('toucheBulle'), ou);
+            else b.click();
+            return;
+        }
+        // 2. L6 : « Ajouter les numéros » de la voie du segment sélectionné.
+        const l6 = droitGeste('voie');
+        let sel = null;
+        try { sel = await sdk.Editing.getSelection(); } catch (e) { }
+        if (!l6 || !sel || String(sel.objectType || '') !== 'segment' || !sel.ids || !sel.ids.length) { montrerAvis(t(l6 ? 'toucheRienL6' : 'toucheRien'), ouAvisTouche()); return; }
+        // Sélection antérieure à la dernière bulle (le point BAN cliqué était sur ce segment) : un 2e appui après le « + » ne
+        // doit pas lancer toute la voie par réflexe (relecture du 11/12) ; il faut re-sélectionner le segment.
+        if (bulleOuverteT && derniereSel && derniereSel.t <= bulleOuverteT) { montrerAvis(t('toucheResel'), ouAvisTouche()); return; }
+        if (await clicSurNumero()) { montrerAvis(t('toucheNumero'), ouAvisTouche()); return; }
+        if (!ovEl || !ovEl.classList.contains('open') || !resultat) { montrerAvis(t('toucheFenetre'), ouAvisTouche()); return; }
+        const voiesSel = new Set();
+        for (const id of sel.ids) { const j = resultat.voies.findIndex(v => (v.segs || []).some(x => String(x) === String(id))); if (j >= 0) voiesSel.add(j); }
+        if (voiesSel.size > 1) { montrerAvis(t('toucheVoies'), ouAvisTouche()); return; }
+        const i = await voieDeSelection(sel, true);
+        if (i < 0) { montrerAvis(t('toucheVoie'), ouAvisTouche()); return; }
+        if (!resultat) { montrerAvis(t('toucheFenetre'), ouAvisTouche()); return; }
+        if (hnEnCours) { montrerAvis(t('toucheEnCours'), ouAvisTouche()); return; }
+        if (vue.ouverte !== i) ouvrirVoieSel(i);
+        const b = ovEl.querySelector('[data-act="hnvoie"]');
+        if (!b) montrerAvis(t('toucheVoie'), ouAvisTouche());
+        else if (b.disabled) montrerAvis(b.title, ouAvisTouche());
+        else b.click();
     }
 
     // ==WBC-SELBTN== — 0.30.11 : « ⇄ » depuis la carte, par un bouton qui suit la sélection WME.
@@ -12984,6 +13264,10 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
     <div data-rpplot${droitGeste('voie') ? '' : ' hidden'}><div class="wbc-toggle-row wbc-sb-ligne"><label class="wbc-toggle-lbl" for="wbc-rpplot">${esc(t('sbRppLot'))}</label>
         <label class="wbc-toggle"><input type="checkbox" id="wbc-rpplot"${opts.rppLot !== false ? ' checked' : ''}><span class="wbc-toggle-slider"></span></label></div>
     <p class="wbc-sb-hint">${esc(t('sbRppLotHint'))}</p></div>
+    <div data-hn${droitGeste('hn1') ? '' : ' hidden'}><p class="wbc-sb-lbl"><label for="wbc-touche">${esc(t('sbTouche'))}</label></p>
+    <select class="wbc-champ wbc-sb-select" id="wbc-touche" aria-describedby="wbc-touche-aide wbc-touche-etat">${optionsTouche([])}</select>
+    <p class="wbc-sb-hint" id="wbc-touche-aide">${esc(t('sbToucheHint'))}</p>
+    <p class="wbc-sb-hint wbc-sb-touche" id="wbc-touche-etat" role="status" aria-live="polite" data-touche-etat hidden></p></div>
     <p class="wbc-sb-lbl"><label for="wbc-arret">${esc(t('sbArret'))}</label></p>
     <select class="wbc-champ wbc-sb-select" id="wbc-arret">${Core.PALIERS_ARRET.map(p => `<option value="${p}"${p === seuilArret() ? ' selected' : ''}>${esc(nb(p))}\u00a0m</option>`).join('')}</select>
     <p class="wbc-sb-hint">${esc(t('sbArretHint'))}</p>
@@ -13019,6 +13303,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
                 if (ev.target.id === 'wbc-survol') { opts.survol = ev.target.checked; ecrireOpts(); if (!opts.survol) cacherFiche(); }
                 if (ev.target.id === 'wbc-numrpp') { opts.numRpp = ev.target.checked; ecrireOpts(); majRpp(); }
                 if (ev.target.id === 'wbc-rpplot') { opts.rppLot = ev.target.checked; ecrireOpts(); if (resultat) rendre(); }
+                if (ev.target.id === 'wbc-touche') { opts.touche = ev.target.value; ecrireOpts(); reposerTouche().then(majChoixTouche); }
                 if (ev.target.id === 'wbc-arret') { opts.seuilArret = Number(ev.target.value) || 80; ecrireOpts(); majCalque(); if (resultat || resDep) rendre(); }
                 if (ev.target.id === 'wbc-decale') { opts.seuilDecale = Number(ev.target.value) || Core.DECALE_DEF; ecrireOpts(); majCalque(); if (resultat || resDep) rendre(); }
                 if (ev.target.id === 'wbc-decale-actif') {
@@ -13028,6 +13313,8 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
                 }
             });
             brancherCouleurs(res.tabPane);
+            majEtatTouche();
+            majChoixTouche();
             ongletMemo = res.tabPane.querySelector('#wbc-memo-onglet');
             majMemoOnglet();
             res.tabPane.addEventListener('click', async ev => {
@@ -13307,6 +13594,9 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             document.querySelectorAll('#wbc-sidebar [data-rangbas]').forEach(e => { e.hidden = !rangTropBas; });
             if (!droitGeste('hn1')) return;
             document.querySelectorAll('#wbc-sidebar [data-hn]').forEach(e => { e.hidden = false; });
+            // 0.31.00 — la touche de pose : seulement pour qui peut poser (relecture : un L1 l'aurait eue, muette et sans réglage).
+            reposerTouche().then(majChoixTouche);
+            setTimeout(majChoixTouche, 8000);
             // Option « RPP en lot » : seulement pour qui a « Ajouter les numéros » d'une voie entière (L6).
             document.querySelectorAll('#wbc-sidebar [data-rpplot]').forEach(e => { e.hidden = !droitGeste('voie'); });
             rendre();
@@ -13319,7 +13609,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         });
         try { sdk.Events.on({ eventName: 'wme-map-move-end', eventHandler: () => { if (calqueSuitLaVue) majCalque(); verifierDecharges(); noterDeplacementAttente().catch(e => log('déplacement : ' + e.message)); } }); }
         catch (e) { log('événement de déplacement : ' + e.message); }
-        try { sdk.Events.on({ eventName: 'wme-selection-changed', eventHandler: () => { surSelectionWme().catch(e => log('bulle : ' + e.message)); suivreSelection().catch(e => log('suivi de sélection : ' + e.message)); majBoutonSel().catch(e => log('bouton ⇄ : ' + e.message)); } }); }
+        try { sdk.Events.on({ eventName: 'wme-selection-changed', eventHandler: () => { surSelectionWme().catch(e => log('bulle : ' + e.message)); noterSel(); suivreSelection().catch(e => log('suivi de sélection : ' + e.message)); majBoutonSel().catch(e => log('bouton ⇄ : ' + e.message)); } }); }
         catch (e) { log('événement de sélection : ' + e.message); }
         // La relecture attend après l'enregistrement : WME met son modèle à jour avec la réponse du serveur.
         // 0.30.33 : après la relecture des corrections (même délai, lancée juste avant) — les deux couraient en parallèle, et le
