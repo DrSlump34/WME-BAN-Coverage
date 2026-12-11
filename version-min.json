@@ -105,7 +105,13 @@
     "0.30.48": "dcaeda92bfed1eaa5bc28c55caab0a8b8fc898b1ed8ca2182b5f1265f3abac20",
     "0.30.49": "1e2a61b0b453679694a0d78bab9bfa6563f1f90b9899b217024f4dc23ce71d66",
     "0.30.50": "5226674a62c98ef9a2beef9dcd36b9285d4b353fc166ec202ff35c94468b0bf8",
-    "0.31.00": "b1cf5c893ea4cab93fa44828b56722aab70f50c0656f049c4a1d85299e5ca319"
+    "0.31.00": "b1cf5c893ea4cab93fa44828b56722aab70f50c0656f049c4a1d85299e5ca319",
+    "0.31.01": "e748805427f0b13f8bb7239645f67ccc38192a9228fa546156ec490cc4969b42",
+    "0.31.02": "75cfd5710d351a95a0b46027cc02fbfc2298a0fcb4437bd76e62340fe5f8d174",
+    "0.31.03": "e027485bb9b5452966850dc35602eea03552bcf051bd24167135a155dc604b2b",
+    "0.31.04": "b287e79ac7be272e4b536a217dfc4fd29522e77d39e4a737df9e119cff41b181",
+    "0.31.05": "04c1331fc6f712545422eca524fd048f8f822b3819d154831be4a04556111459",
+    "0.31.06": "3ea84c25faeac78fa94afbf0d046c02ef1af25674694091befedf508a96b0189"
   },
   "_lisezmoi": "Version minimale autorisée et empreinte SHA-256 du code de chaque version publiée (texte de l’enveloppe _wmeIntegre, fins de ligne LF). Une version plus ancienne, une copie modifiée ou une version absente ne démarre pas."
 }

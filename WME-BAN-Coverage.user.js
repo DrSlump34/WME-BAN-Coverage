@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.00
+// @version      0.31.06
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -7671,7 +7671,10 @@
     // ⚠️ Pas d'accent grave dans ce bloc : il vit dans un template literal.
     const CSS = `
 :root {
-    --wbc-blue: #2196f3; --wbc-blue-btn: #1976d2; --wbc-blue-dk: #1565c0; --wbc-grey: #9e9e9e;
+    --wbc-blue: #0075e3; --wbc-blue-btn: #0075e3; --wbc-blue-dk: #0062bf; --wbc-accent-ink: #0067c7; --wbc-grey: #9e9e9e;
+    --wbc-hdr-bg: #0075e3; --wbc-hdr-fg: #ffffff; --wbc-accent-bg: #e6f1fc; --wbc-accent-line: #b8d4f2;
+    --wbc-neutral: #eef1f4; --wbc-neutral-hover: #e2e7ec; --wbc-neutral-line: #d8dee5;
+    --wbc-danger: #c5221f; --wbc-num-bg: #eef1f4; --wbc-badge-bg: #e1e6eb; --wbc-badge-fg: #c5221f;
     --wbc-surface: #ffffff; --wbc-bg: #f5f7f9; --wbc-border: #dde3ea;
     --wbc-text: #2d3748; --wbc-text2: #566372; --wbc-radius: 8px;
 }
@@ -7703,16 +7706,16 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sidebar :is([class*="help-hdr"],[class*="aide-h"]).on { background: var(--wme-studio-hover, #454b52); color: var(--wme-studio-text, #e8eaed); }
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sidebar :is([class*="help-body"],[class*="aide-c"]) { color: var(--wme-studio-text, #e8eaed); }
 #wbc-sidebar { padding: 10px 12px; font-family: 'Rubik','Open Sans',sans-serif; font-size: 12px; color: var(--wbc-text); }
-#wbc-sidebar h2 { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #1976d2; margin: 0 0 8px; }
+#wbc-sidebar h2 { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--wbc-accent-ink); margin: 0 0 8px; }
 #wbc-sidebar h2 .wbc-sb-ico { display: inline-flex; }
 #wbc-sidebar h2 .wbc-sb-ver { font-size: 11px; font-weight: 400; color: #566372; }
 .wbc-sb-hint { font-size: 11px; color: var(--wbc-text2); line-height: 1.6; margin: 0; }
-.wbc-sb-sec { font-size: 11px; font-weight: 700; color: #1976d2; text-transform: uppercase; letter-spacing: .05em; margin: 14px 0 6px; }
+.wbc-sb-sec { font-size: 11px; font-weight: 700; color: var(--wbc-accent-ink); text-transform: uppercase; letter-spacing: .05em; margin: 14px 0 6px; }
 .wbc-help-section { border: 1px solid var(--wbc-border); border-radius: var(--wbc-radius); margin-bottom: 4px; overflow: hidden; }
 .wbc-help-hdr { display: flex; align-items: center; justify-content: space-between; width: 100%; height: auto; min-height: 0; margin: 0;
     border: none; font-family: inherit; text-align: start; padding: 5px 9px; font-size: 11px; font-weight: 700;
     cursor: pointer; background: var(--wbc-bg); color: var(--wbc-text); user-select: none; }
-.wbc-help-hdr.on { color: var(--wbc-blue-dk); background: #e3f2fd; }
+.wbc-help-hdr.on { color: var(--wbc-accent-ink); background: var(--wbc-accent-bg); }
 .wbc-help-hdr:hover { background: #eef4fb; }
 .wbc-help-body { padding: 7px 9px; font-size: 11px; line-height: 1.5; color: var(--wbc-text); }
 .wbc-help-body p { margin: 0 0 5px; }
@@ -7720,7 +7723,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-help-table td { padding: 3px 5px; vertical-align: top; border-bottom: 1px solid var(--wbc-border); }
 .wbc-help-table td:first-child { width: 58px; white-space: nowrap; color: var(--wbc-text2); }
 .wbc-sb-links { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--wbc-border); font-size: 11px; color: var(--wbc-text2); text-align: center; }
-.wbc-sb-links a { color: var(--wbc-blue-dk); }
+.wbc-sb-links a { color: var(--wbc-accent-ink); }
 .wbc-sb-links[hidden] { display: none; }
 .wbc-sb-maj { margin: 0 0 8px; padding: 5px 8px; border-radius: 8px; background: #ffebee; color: #c62828; font-size: 11px; font-weight: 600; }
 .wbc-sb-maj[hidden] { display: none; }
@@ -7728,13 +7731,13 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-sb-touche[hidden] { display: none; }
 .wbc-sb-maj a { color: #c62828; }
 .wbc-sb-foot { margin-top: 10px; font-size: 11px; color: #566372; line-height: 1.6; }
-.wbc-sb-foot a { color: var(--wbc-blue-dk); }
+.wbc-sb-foot a { color: var(--wbc-accent-ink); }
 /* Rappel de responsabilité : modale sur le body, au-dessus de la fenêtre, des bulles et des avis ; en-tête de la fenêtre. */
 #wbc-rappel { position: fixed; inset: 0; z-index: 10070; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; background: rgba(38,50,56,.28); }
 #wbc-rappel .wbc-rp { width: 380px; max-width: 100%; max-height: 100%; overflow: auto; box-sizing: border-box; background: #fff; border: 1px solid var(--wbc-border);
     border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,.22), 0 2px 8px rgba(0,0,0,.12); font-family: 'Rubik','Open Sans',sans-serif; font-size: 12px; line-height: 1.5; color: var(--wbc-text); outline: none; }
 #wbc-rappel .wbc-rp-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px 7px 12px;
-    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%); color: #fff; }
+    background: var(--wbc-hdr-bg); color: var(--wbc-hdr-fg); }
 #wbc-rappel .wbc-rp-titre { white-space: normal; gap: 6px; }
 /* Bulle commune aux scripts de la collection (référence : WME Magic Wand) : icône sans pastille, pilules de 1,6 d'interligne. */
 /* Pastille blanche de l'en-tête (22 px) gardée : la maison orange se lit mal sur le bleu. L'écart vient du titre. */
@@ -7742,7 +7745,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 #wbc-rappel .wbc-btn { display: inline-block; min-height: 0; line-height: 1.6; }
 #wbc-rappel .wbc-btn:hover { filter: none; }
 #wbc-rappel .wbc-btn-primary:hover { background: var(--wbc-blue-dk); }
-#wbc-rappel .wbc-btn-neutral:hover { background: #cfd8e2; }
+#wbc-rappel .wbc-btn-neutral:hover { background: var(--wbc-neutral-hover); }
 #wbc-rappel .wbc-rp-tete :focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .wbc-rp-corps { padding: 10px 12px 2px; }
 .wbc-rp-corps p { margin: 0 0 7px; }
@@ -7764,10 +7767,10 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     border: none; border-radius: 50px; font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; white-space: nowrap; }
 .wbc-btn-primary { background: var(--wbc-blue-btn); color: #fff; }
 .wbc-go-lib { min-width: 0; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
-.wbc-btn-neutral { background: #dde3ea; color: var(--wbc-text); }
+.wbc-btn-neutral { background: var(--wbc-neutral); box-shadow: inset 0 0 0 1px var(--wbc-neutral-line); color: var(--wbc-text); }
 /* 0.30.27 (rang 39) : le survol FONCE, sans filter (brightness éclaircissait : plein à 4,05:1, neutre à peine visible). */
 .wbc-btn-primary:not([disabled]):hover { background: var(--wbc-blue-dk); }
-.wbc-btn-neutral:not([disabled]):hover { background: #cfd8e2; }
+.wbc-btn-neutral:not([disabled]):hover { background: var(--wbc-neutral-hover); }
 .wbc-btn[hidden] { display: none; }
 .wbc-btn[disabled] { opacity: .5; cursor: not-allowed; }
 
@@ -7775,15 +7778,15 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     background: #fff; border: 1px solid var(--wbc-border); border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,.22), 0 2px 8px rgba(0,0,0,.12);
     overflow: hidden; font-family: 'Rubik','Open Sans',sans-serif; font-size: 12px; color: var(--wbc-text); }
 #wbc-ov.open { display: flex; }
-/* Dégradé parti de #1976d2 : depuis #1e88e5, le titre blanc n'avait que 3,7:1 (AA : 4,5:1). */
+/* 0.31.05 : aplat au bleu de WME #0075e3 (titre blanc 4,51:1) ; ardoise #2a3442 en sombre (choix de l'auteur, maquette B + C). */
 #wbc-hdr { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px;
-    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%); color: #fff; cursor: move; user-select: none; }
+    background: var(--wbc-hdr-bg); color: var(--wbc-hdr-fg); cursor: move; user-select: none; }
 .wbc-hdr-title { display: flex; align-items: center; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wbc-hdr-v { font-size: 11px; font-weight: 400; opacity: .9; margin-inline-start: 5px; }
+.wbc-hdr-v { font-size: 11px; font-weight: 400; margin-inline-start: 5px; }
 .wbc-hdr-ico { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-inline-end: 7px; border-radius: 50%; background: #fff; flex-shrink: 0; }
 .wbc-hdr-btn { flex-shrink: 0; width: 24px; height: 24px; min-height: 0; padding: 0; margin: 0; border: none; border-radius: 50%;
-    background: rgba(255,255,255,.18); color: #fff; font-size: 12px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.wbc-hdr-btn:hover { background: rgba(255,255,255,.35); }
+    background: transparent; color: var(--wbc-hdr-fg); font-size: 12px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.wbc-hdr-btn:hover { background: rgba(0,0,0,.2); }
 /* Focus blanc : un contour bleu serait invisible sur l'en-tête bleu. */
 #wbc-ov .wbc-hdr-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .wbc-hdr-btns { display: flex; gap: 5px; flex-shrink: 0; }
@@ -7793,11 +7796,11 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 #wbc-haut { flex-shrink: 0; padding: 8px 10px 8px; border-bottom: 1px solid var(--wbc-border); }
 .wbc-lbl { font-size: 12px; font-weight: 600; margin: 0 0 4px; }
 .wbc-modes { display: flex; flex-wrap: wrap; gap: 4px; }
-.wbc-mode { display: inline-flex; align-items: center; padding: 2px 10px; height: auto; min-height: 24px; margin: 0; border: 1px solid #90caf9; border-radius: 50px; background: #fff; color: var(--wbc-blue-dk);
+.wbc-mode { display: inline-flex; align-items: center; padding: 2px 10px; height: auto; min-height: 24px; margin: 0; border: 1px solid var(--wbc-accent-line); border-radius: 50px; background: #fff; color: var(--wbc-accent-ink);
     font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; white-space: nowrap; }
 .wbc-mode:hover { background: #f0f7fe; }
 /* Sélection lisible sans la couleur (WCAG 1.4.1). */
-.wbc-mode[aria-checked="true"] { background: #e3f2fd; border-color: var(--wbc-blue-dk); box-shadow: inset 0 0 0 1px var(--wbc-blue-dk); font-weight: 700; }
+.wbc-mode[aria-checked="true"] { background: var(--wbc-accent-bg); border-color: var(--wbc-accent-ink); box-shadow: inset 0 0 0 1px var(--wbc-accent-ink); font-weight: 700; }
 .wbc-mode[disabled] { opacity: .5; cursor: not-allowed; }
 .wbc-choix { margin-top: 6px; position: relative; }
 .wbc-choix[hidden] { display: none; }
@@ -7810,7 +7813,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     background: #fff; border: 1px solid var(--wbc-border); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
 .wbc-sugg[hidden] { display: none; }
 .wbc-sugg li { padding: 5px 9px; font-size: 11px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wbc-sugg li.sel, .wbc-sugg li[data-code]:hover { background: #e3f2fd; }
+.wbc-sugg li.sel, .wbc-sugg li[data-code]:hover { background: var(--wbc-accent-bg); }
 .wbc-sugg li.wbc-vide { color: #566372; font-style: italic; cursor: default; }
 .wbc-sugg small { color: var(--wbc-text2); }
 .wbc-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; min-width: 0; }
@@ -7866,7 +7869,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-titre { display: flex; align-items: baseline; gap: 6px; margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--wbc-text); }
 .wbc-titre small { font-size: 11px; font-weight: 400; color: var(--wbc-text2); }
 .wbc-retour { display: inline-block; margin: 0 0 6px; padding: 0; border: none; background: none; height: auto; min-height: 0;
-    color: var(--wbc-blue-dk); font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
+    color: var(--wbc-accent-ink); font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
 .wbc-retour:hover { text-decoration: underline; }
 .wbc-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .wbc-kpi { padding: 3px 7px; border: 1px solid var(--wbc-border); border-radius: 7px; background: var(--wbc-bg); min-width: 0; }
@@ -7891,7 +7894,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 #wbc-ov .wbc-mode { padding: 2px 7px; }
 .wbc-toggle-lbl .wbc-pt { width: 8px; height: 8px; border-width: 1px; margin-inline-end: 2px; vertical-align: 0; }
 .wbc-toggle-lbl .wbc-pt:last-of-type { margin-inline-end: 5px; }
-.wbc-kpi.ko b { color: #c62828; }
+.wbc-kpi.ko b { color: var(--wbc-danger); }
 .wbc-kpi.ok b { color: #2e7d32; }
 .wbc-kpi.warn b { color: #b23c00; }
 .wbc-cov { height: 8px; margin: 8px 0 4px; border-radius: 4px; background: #e3eaf1; overflow: hidden; }
@@ -7924,7 +7927,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-toggle-slider { position: absolute; cursor: pointer; inset: 0; background: #8a94a0; border-radius: 50px; transition: background .2s; }
 .wbc-toggle-slider:before { content: ''; position: absolute; width: 14px; height: 14px; inset-inline-start: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: transform .2s; }
 .wbc-toggle input:checked + .wbc-toggle-slider { background: var(--wbc-blue); }
-.wbc-toggle input:focus-visible + .wbc-toggle-slider { outline: 2px solid var(--wbc-blue-dk); outline-offset: 2px; }
+.wbc-toggle input:focus-visible + .wbc-toggle-slider { outline: 2px solid var(--wbc-accent-ink); outline-offset: 2px; }
 .wbc-toggle input:checked + .wbc-toggle-slider:before { transform: translateX(16px); }
 #wbc-ov[dir="rtl"] .wbc-toggle input:checked + .wbc-toggle-slider:before { transform: translateX(-16px); }
 .wbc-table { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: fixed; }
@@ -7943,8 +7946,8 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-table td { padding: 4px 6px; border-bottom: 1px solid #eef1f4; vertical-align: top; overflow: hidden; text-overflow: ellipsis; }
 .wbc-table tr.wbc-l { cursor: pointer; }
 .wbc-table tr.wbc-l:hover td { background: #f0f7fe; }
-.wbc-table tr.wbc-l.ouvert td { background: #e3f2fd; }
-.wbc-table td.ecart.ko { color: #c62828; font-weight: 700; }
+.wbc-table tr.wbc-l.ouvert td { background: var(--wbc-accent-bg); }
+.wbc-table td.ecart.ko { color: var(--wbc-danger); font-weight: 700; }
 .wbc-table td.ecart.ok { color: #1b5e20; font-weight: 700; }
 .wbc-nom-ok { color: #2e7d32; font-weight: 700; }
 .wbc-nom-diff { color: #b23c00; }
@@ -7956,9 +7959,9 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-detail h4 { margin: 0 0 4px; font-size: 11px; font-weight: 700; color: var(--wbc-text2); }
 .wbc-nums { display: flex; flex-wrap: wrap; gap: 3px; }
 .wbc-couleurs-def { margin: 6px 0 0; }
-.wbc-num { display: inline-flex; align-items: center; padding: 2px 8px; height: auto; min-height: 24px; margin: 0; border: 1px solid #ef9a9a; border-radius: 50px; background: #ffebee;
-    color: #c62828; font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
-.wbc-num:hover { background: #ffcdd2; color: #b71c1c; }
+.wbc-num { display: inline-flex; align-items: center; padding: 2px 8px; height: auto; min-height: 24px; margin: 0; border: 1px solid transparent; border-radius: 50px; background: var(--wbc-num-bg);
+    color: var(--wbc-danger); font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
+.wbc-num:hover { background: var(--wbc-neutral-hover); }
 .wbc-num.trop { border-color: var(--wbc-c-trop, #ffcc80); background: #fff3e0; color: #b23c00; }
 .wbc-num.trop.rppdbl { border-color: var(--wbc-c-doublonRpp, #212121); background: #eceff1; color: #212121; }
 /* Violet : l'orange est réservé aux numéros EN TROP. */
@@ -8008,7 +8011,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-pt.manquant { background: var(--wbc-c-manquant, #e53935); }
 .wbc-pt.present { background: var(--wbc-c-present, #43a047); }
 .wbc-pt.trop { background: var(--wbc-c-trop, #fb8c00); }
-.wbc-num.courant { outline: 2px solid var(--wbc-blue-dk); outline-offset: 1px; }
+.wbc-num.courant { outline: 2px solid var(--wbc-accent-ink); outline-offset: 1px; }
 .wbc-copier { display: inline-flex; align-items: center; gap: 5px; }
 .wbc-ico-copie { flex: none; }
 /* Jamais « ✚ », qui marque déjà un numéro POSÉ. */
@@ -8023,7 +8026,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 /* Caché, il ne capte pas la souris (il recouvrirait le « + » voisin) ; le clavier l'atteint toujours. */
 .wbc-num-g:hover .wbc-num-plus, .wbc-num-g:focus-within .wbc-num-plus, .wbc-num-g.courant .wbc-num-plus { opacity: 1; pointer-events: auto; }
 .wbc-num-plus:hover { background: #006064; }
-.wbc-num-plus:focus-visible { outline: 2px solid var(--wbc-blue-dk); outline-offset: 1px; }
+.wbc-num-plus:focus-visible { outline: 2px solid var(--wbc-accent-ink); outline-offset: 1px; }
 /* Geste impossible pour l'instant (écriture en cours, quota, nom) : grisé, motif en infobulle. */
 .wbc-num-plus.off, .wbc-num-plus.off:hover { background: #78838f; cursor: not-allowed; }
 /* Sans droit direct sur le segment : la pose deviendra une suggestion de WME à l'enregistrement (bord pointillé, couleur ambre). */
@@ -8062,11 +8065,11 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-ibtn:hover { filter: brightness(1.08); }
 .wbc-ibtn[disabled] { opacity: .5; cursor: not-allowed; }
 /* Outil actif (contour…) : teinte et liseré, comme le mode coché ; plein, il faisait un second bouton plein (rang 42). */
-.wbc-ibtn.on { background: #e3f2fd; color: var(--wbc-blue-dk); box-shadow: inset 0 0 0 1px var(--wbc-blue-dk); }
-#wbc-ov .wbc-ibtn:focus-visible { outline: 2px solid var(--wbc-blue-dk); outline-offset: 1px; }
+.wbc-ibtn.on { background: var(--wbc-accent-bg); color: var(--wbc-accent-ink); box-shadow: inset 0 0 0 1px var(--wbc-accent-ink); }
+#wbc-ov .wbc-ibtn:focus-visible { outline: 2px solid var(--wbc-accent-ink); outline-offset: 1px; }
 .wbc-ibtn-n { position: absolute; top: -7px; inset-inline-end: -7px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px;
-    background: #d32f2f; color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; pointer-events: none; }
-.wbc-ibtn[disabled] .wbc-ibtn-n { background: #78909c; }
+    background: var(--wbc-badge-bg); color: var(--wbc-badge-fg); font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; pointer-events: none; }
+.wbc-ibtn[disabled] .wbc-ibtn-n { background: #78909c; color: #fff; }
 .wbc-memo { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 10px; margin: 0 0 6px; padding: 3px 8px; border: 1px solid var(--wbc-border);
     border-radius: 8px; background: var(--wbc-bg); font-size: 11px; color: var(--wbc-text2); }
 .wbc-memo .date { font-weight: 600; color: var(--wbc-text); }
@@ -8108,7 +8111,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-bulle-btn { height: 26px; margin: 0; padding: 0 12px; border: 1px solid #006064; border-radius: 50px; background: #00838f; color: #fff;
     font: 600 11.5px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
 .wbc-bulle-btn:hover { background: #006064; }
-.wbc-bulle-btn:focus-visible { outline: 2px solid var(--wbc-blue-dk); outline-offset: 2px; }
+.wbc-bulle-btn:focus-visible { outline: 2px solid var(--wbc-accent-ink); outline-offset: 2px; }
 .wbc-bulle-btn[disabled] { border-color: #b0bec5; background: #eceff1; color: #78909c; cursor: not-allowed; }
 .wbc-bulle-raison { margin-top: 4px; color: #b23c00; }
 #wbc-selbtn { position: fixed; z-index: 10051; max-width: 260px; font: 11px/1.45 'Rubik','Open Sans',sans-serif; color: var(--wbc-text); }
@@ -13526,6 +13529,195 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         (document.body || document.documentElement).appendChild(d);
     };
     // Vrai si le script ne doit pas démarrer : le bandeau est posé, et l'appelant s'arrête.
+    // ==WBC-SOMBRE== — 0.31.02 : thème sombre (remarque de kpouer, 09/12/2026 ; consigne de l'auteur, 11/12 : « les scripts
+    // suivent le thème du navigateur ou du système »).
+    // Quand sombre ? Un choix explicite d'un script de thème l'emporte (WME Dark Mode : wz-theme="dark"|"light" sur <html> ;
+    // WME Studio : data-wme-studio-theme) ; sinon le réglage du navigateur ou du système (prefers-color-scheme), suivi en direct.
+    // Comment ? Pas de seconde feuille écrite à la main : au démarrage, on relit NOTRE feuille et on en tire la version sombre
+    // de chaque couleur, sur nos seuls éléments (id « wbc-… » ou à l'intérieur) : fond clair ⇒ sombre, texte foncé ⇒ clair,
+    // même teinte ; les couleurs soutenues (bleu des boutons, turquoise d'un numéro posé…) restent. Tout en !important :
+    // WME Dark Mode impose sa couleur à tous les boutons et titres (!important), et nos règles d'état (survol, interrupteur
+    // allumé…) gardent entre elles leur ordre et leur poids puisqu'elles sont toutes réécrites.
+    const SOMBRE_CLASSE = 'wbc-sombre';
+    const themeSombre = () => {
+        const h = document.documentElement;
+        const wz = h.getAttribute('wz-theme'), st = h.getAttribute('data-wme-studio-theme');
+        if (wz === 'dark' || st === 'dark' || st === 'black') return true;
+        if (wz === 'light' || st === 'light') return false;
+        return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    };
+    const cssSombre = (sheet) => {
+        const P = 'wbc', C = SOMBRE_CLASSE;
+        const PORTEE = `:is([id^="${P}-"],[id^="${P}-"] *)`;
+        const hex = (h) => {
+            h = h.slice(1);
+            if (h.length <= 4) h = [...h].map(c => c + c).join('');
+            return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1];
+        };
+        const tsl = ([r, g, b]) => {
+            r /= 255; g /= 255; b /= 255;
+            const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+            let h = 0, s = 0;
+            if (mx !== mn) {
+                const d = mx - mn;
+                s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+                h = (mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) / 6;
+            }
+            return [h * 360, s * 100, l * 100];
+        };
+        const ecrit = (h, s, l, a) => a < 1 ? `hsla(${h.toFixed(0)},${s.toFixed(0)}%,${l.toFixed(0)}%,${+a.toFixed(3)})`
+            : `hsl(${h.toFixed(0)},${s.toFixed(0)}%,${l.toFixed(0)}%)`;
+        // Rôles (teinte, saturation, luminosité en %) : un fond pâle devient sombre, un trait pâle un peu moins, un texte
+        // foncé devient clair ; ce qui est déjà soutenu ou déjà clair ne bouge pas.
+        // 0.31.03 (audit visuel du 11/12) : l'écart de luminosité entre deux fonds est gardé (× 0,75 : un bouton neutre a
+        // un contraste de forme proche du clair), plafonné à 34 % ; la saturation suit la CHROMA réelle
+        // de la couleur (C = S × (1 − |2L − 1|)) et non la saturation TSL, qui gonfle les quasi-blancs (#fafcfe devenait
+        // un bleu marine) ; un texte coloré prend une luminosité fixe de 74 %.
+        const chroma = (s, l) => s * (1 - Math.abs(2 * l / 100 - 1));
+        const satPour = (C, l2, plafond) => Math.min(plafond, C / Math.max(1 - Math.abs(2 * l2 / 100 - 1), .01));
+        const ROLE = {
+            fond: (h, s, l) => {
+                if (!(l > 50 && (s < 45 || l > 80))) return [h, s, l];
+                const l2 = Math.min(13 + (100 - l) * .75, 34);
+                return [h, satPour(1.3 * chroma(s, l), l2, s * .55), l2];
+            },
+            trait: (h, s, l) => {
+                if (!(l > 50 && (s < 45 || l > 70))) return [h, s, l];
+                const l2 = 24 + (100 - l) * .35;
+                return [h, satPour(1.6 * chroma(s, l), l2, s * .5), l2];
+            },
+            texte: (h, s, l) => l >= 62 ? [h, s, l] : s >= 40 ? [h, Math.min(s, 80), 74] : [h, Math.min(s, 90), Math.max(100 - l * .55, 66)],
+        };
+        // Jetons sombres écrits à la main, sur la palette de WME (Material de Google) : ils l'emportent sur le calcul.
+        const JETONS = {
+            '--wbc-surface': '#202124', '--wbc-bg': '#292a2d', '--wbc-border': '#3c4043',
+            '--wbc-text': '#e8eaed', '--wbc-text2': '#bdc1c6', '--wbc-accent-ink': '#8ab4f8',
+            // 0.31.05 — maquette B + C choisie par l'auteur : en-tête ardoise, bleu posé, pastilles neutres à chiffre rouge.
+            '--wbc-blue': '#3976c2', '--wbc-blue-btn': '#3976c2', '--wbc-blue-dk': '#346bb0', '--wbc-hdr-bg': '#2a3442', '--wbc-hdr-fg': '#e8eaed',
+            '--wbc-accent-bg': '#28323f', '--wbc-accent-line': '#3e4a5a', '--wbc-neutral': '#303134', '--wbc-neutral-hover': '#3a3b3f',
+            '--wbc-neutral-line': '#43474c', '--wbc-danger': '#f28b82', '--wbc-num-bg': '#303134', '--wbc-badge-bg': '#3c4043', '--wbc-badge-fg': '#f5a59e',
+        };
+        const COUL = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|\b(white|black)\b/g;
+        // Les variables de NOTRE :root (pas celles posées en ligne : couleurs des points choisies par l'éditeur) sont lues
+        // pour convertir la couleur qu'elles portent là où elles servent.
+        const VARS = {};
+        for (const r of sheet.cssRules)
+            if (r.selectorText === ':root' && r.style)
+                for (let i = 0; i < r.style.length; i++)
+                    if (r.style[i].startsWith('--')) VARS[r.style[i]] = r.style.getPropertyValue(r.style[i]).trim();
+        const conv = (val, role) => val
+            .replace(/var\((--[\w-]+)(?:,[^()]*)?\)/g, (m, n) => n in JETONS ? m : VARS[n] && /^(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))$/.test(VARS[n]) ? VARS[n] : m)
+            .replace(COUL, (m) => {
+                let c;
+                if (m[0] === '#') c = hex(m);
+                else if (m === 'white') c = [255, 255, 255, 1];
+                else if (m === 'black') c = [0, 0, 0, 1];
+                else { const p = m.match(/[\d.]+/g).map(Number); c = [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+                if (c[3] === 0) return m;
+                const [h, s, l] = ROLE[role](...tsl(c));
+                return ecrit(h, s, l, c[3]);
+            });
+        const ROLES = {
+            color: 'texte', fill: 'texte', 'caret-color': 'texte', 'text-decoration-color': 'texte',
+            'background-color': 'fond', 'background-image': 'fond',
+            stroke: 'trait', 'outline-color': 'trait', 'box-shadow': 'trait',
+            'border-top-color': 'trait', 'border-right-color': 'trait', 'border-bottom-color': 'trait', 'border-left-color': 'trait',
+        };
+        const roleVar = (n) => /text|txt|ink|fg|lbl|label/i.test(n) ? 'texte' : /border|line|trait|sep/i.test(n) ? 'trait'
+            : /surface|bg|fond|back|paper/i.test(n) ? 'fond' : null;
+        const coupe = (s) => {   // virgules du premier niveau seulement (pas celles de :is(…) ni des [attr])
+            const out = []; let d = 0, cur = '';
+            for (const ch of s) {
+                if (ch === '(' || ch === '[') d++; else if (ch === ')' || ch === ']') d--;
+                if (ch === ',' && d === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+            }
+            if (cur.trim()) out.push(cur.trim());
+            return out;
+        };
+        const pose = (s) => {    // la portée va sur l'élément visé, avant un éventuel pseudo-élément
+            const i = s.search(/::|:(before|after|placeholder|marker|selection)\b/);
+            return i < 0 ? s + PORTEE : s.slice(0, i) + PORTEE + s.slice(i);
+        };
+        const lignes = [
+            `html.${C} [id^="${P}-"]:not([id^="${P}-"] *) { color-scheme: dark; color: #e8eaed; }`,
+            `html.${C} #${P}-sidebar { background: var(--${P}-surface); border-radius: 8px; }`,
+            `html.${C} :is(h1,h2,h3,h4,h5,h6,legend,.label-text)${PORTEE} { color: inherit !important; }`,
+        ];
+        const parcourt = (regles, media) => {
+            for (const r of regles) {
+                if (r.cssRules && r.media) { parcourt(r.cssRules, r.media.mediaText); continue; }
+                if (!r.selectorText || !r.style) continue;
+                const decl = [], vus = new Set();
+                for (let i = 0; i < r.style.length; i++) {
+                    const p = r.style[i], v = r.style.getPropertyValue(p);
+                    if (p.startsWith('--')) {
+                        const ro = roleVar(p);
+                        if (ro && conv(v, ro) !== v) decl.push(`${p}: ${conv(v, ro)}`);
+                        continue;
+                    }
+                    const ro = ROLES[p];
+                    if (!ro) continue;
+                    if (!v) {   // raccourci écrit avec var() : ses propriétés détaillées sont vides, on reprend le raccourci
+                        const rac = p.startsWith('background') ? ['background'] : p.startsWith('border') ? ['border-color', 'border', 'border-top', 'border-right', 'border-bottom', 'border-left']
+                            : p.startsWith('outline') ? ['outline'] : [];
+                        for (const sh of rac) {
+                            const vs = r.style.getPropertyValue(sh);
+                            if (vs && !vus.has(sh)) { vus.add(sh); decl.push(`${sh}: ${conv(vs, ro)} !important`); }
+                        }
+                        continue;
+                    }
+                    if (p === 'background-image' && v === 'none') continue;
+                    decl.push(`${p}: ${conv(v, ro)} !important`);
+                }
+                if (!decl.length) continue;
+                const sels = coupe(r.selectorText);
+                const racine = sels.some(s => /^(:root|html)$/.test(s));
+                const autres = sels.filter(s => !/^(:root|html)\b/.test(s));   // les règles « WME Studio » (html:is…) restent à part
+                // Le bouton rond de la carte vit dans la colonne de boutons de WME : il suit le thème de WME (classe
+                // « -wme »), pas celui du système — sinon seul bouton sombre parmi les boutons blancs de WME.
+                const classe = (s) => s.includes(`#${P}-fab`) ? `${C}-wme` : C;
+                let l = '';
+                if (racine) l += `html.${C} { ${decl.map(d => d.replace(' !important', '')).join('; ')} }`;
+                if (autres.length) l += `${autres.map(s => `html.${classe(s)} ${pose(s)}`).join(', ')} { ${decl.join('; ')} }`;
+                if (l) lignes.push(media ? `@media ${media} { ${l} }` : l);
+            }
+        };
+        try { parcourt(sheet.cssRules, ''); } catch (e) { log('thème sombre : ' + e.message); }
+        // Écrits APRÈS le calcul (même poids, donc ils l'emportent) : jetons, interrupteurs, bouton de la carte.
+        lignes.push(
+            `html.${C} { ${Object.entries(JETONS).map(([k, v]) => `${k}: ${v}`).join('; ')} }`,
+            // Interrupteur : rail et rond sont des traits de contrôle, pas des fonds (rail éteint bordé #9aa0a6 : 6,1:1, le rail seul 2,7:1).
+            `html.${C} .${P}-toggle-slider${PORTEE} { background: #5f6368 !important; box-shadow: inset 0 0 0 1px #9aa0a6 !important; }`,
+            `html.${C} .${P}-toggle-slider${PORTEE}::before { background: #e8eaed !important; }`,
+            `html.${C} .${P}-toggle input:checked + .${P}-toggle-slider${PORTEE} { background: var(--${P}-blue) !important; box-shadow: none !important; }`,
+            `html.${C} .${P}-toggle input:checked + .${P}-toggle-slider${PORTEE}::before { background: #fff !important; }`,
+            // 0.31.06 (relecture indépendante) : contour de focus de l'en-tête dans la couleur du titre (le blanc converti
+            // tombait à 1,16:1) ; fenêtre détachée sans cadre, comme en clair (le raccourci border réécrit l'emportait).
+            `html.${C} :is(#${P}-ov .${P}-hdr-btn:focus-visible, #${P}-rappel .${P}-rp-tete :focus-visible) { outline-color: var(--${P}-hdr-fg) !important; }`,
+            `html.${C} #${P}-ov.detache${PORTEE} { border: 0 !important; }`,
+            `html.${C}-wme #${P}-fab-wrap${PORTEE} { background: #3c4043 !important; }`,
+            `html.${C}-wme #${P}-fab-btn.actif${PORTEE} { background: #394457 !important; }`,
+        );
+        return lignes.join('\n');
+    };
+    const themeWmeSombre = () => {
+        const h = document.documentElement, st = h.getAttribute('data-wme-studio-theme');
+        return h.getAttribute('wz-theme') === 'dark' || st === 'dark' || st === 'black';
+    };
+    const suivreThemeSombre = (st) => {
+        const sp = document.createElement('style');
+        sp.id = 'wbc-style-sombre';
+        sp.textContent = cssSombre(st.sheet);
+        document.head.appendChild(sp);
+        const maj = () => {
+            document.documentElement.classList.toggle(SOMBRE_CLASSE, themeSombre());
+            document.documentElement.classList.toggle(SOMBRE_CLASSE + '-wme', themeWmeSombre());
+        };
+        maj();
+        new MutationObserver(maj).observe(document.documentElement, { attributes: true, attributeFilter: ['wz-theme', 'data-wme-studio-theme'] });
+        try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', maj); } catch (e) { log('thème sombre (système) : ' + e.message); }
+    };
+
     const _vmBloque = async () => { const j = await _vmVerdict(); if (j) { _vmBandeau(j); return true; } return false; };
     const init = async () => {
         if (await _vmBloque()) return;   // version retirée, copie modifiée ou non publiée : bandeau, rien d’autre
@@ -13539,6 +13731,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
         const st = document.createElement('style');
         st.textContent = CSS;
         document.head.appendChild(st);
+        try { suivreThemeSombre(st); } catch (e) { log('thème sombre : ' + e.message); }
         majVarsCouleurs();
 
         await poserCalqueCommunes();
