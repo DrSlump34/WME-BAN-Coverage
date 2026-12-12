@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.06
+// @version      0.31.07
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -7109,14 +7109,43 @@
     // Sous la barre du haut de la carte (commune, droits de zone) : posé à top 8 px, il la recouvrait (MisterLogik, 16/11).
     // Au chargement de WME la barre est encore VIDE (0 px) et se remplit après : mesurée à chaque affichage ET suivie par un
     // ResizeObserver, jamais moins de 40 px (mesuré le 16/11 : 0 px au premier affichage, 31 px quelques secondes après).
-    let suiviBarre = null;
+    let suiviBarre = null, suiviStudio = null;
+    // 0.31.07 — WME Studio en disposition FLOTTANTE (data-wme-studio-compact="on" sur <html>) : la carte occupe tout l'écran et
+    // l'en-tête, la barre du lieu, le panneau latéral et la colonne d'icônes flottent dessus. Posée à 8 px du bord, la bulle
+    // passait dessous, coupée (signalé par l'auteur, 12/12/2026) : on la pose sous l'en-tête et la barre du lieu, à droite
+    // du panneau (ou de la colonne d'icônes si le panneau est fermé).
+    const rectVisible = el => { if (!el || !el.getClientRects().length) return null; const r = el.getBoundingClientRect(); return r.width && r.height ? r : null; };
+    function placerBadgeDirectFlottant(vue) {
+        const rv = vue.getBoundingClientRect();
+        const hauts = [document.getElementById('app-head'), document.querySelector('.wme-studio-header-location')].map(rectVisible).filter(Boolean);
+        const gauches = [document.getElementById('sidebar'), document.getElementById('drawer')].map(rectVisible)
+            .filter(r => r && r.left < rv.left + rv.width / 3);
+        const haut = Math.max(rv.top + 40, ...hauts.map(r => r.bottom + 8)) - rv.top;
+        const gauche = Math.max(rv.left + 8, ...gauches.map(r => r.right + 10)) - rv.left;
+        badgeDirect.style.top = Math.round(haut) + 'px';
+        badgeDirect.style.insetInlineStart = Math.round(gauche) + 'px';
+        badgeDirect.style.maxWidth = Math.max(200, Math.round(rv.width - gauche - 80)) + 'px';
+    }
     function placerBadgeDirect() {
         if (!badgeDirect) return;
         try {
-            const barre = document.getElementById('topbar-container'), vue = badgeDirect.parentElement;
+            const RO = window.ResizeObserver, vue = badgeDirect.parentElement;
+            if (!suiviStudio && typeof MutationObserver === 'function') {
+                suiviStudio = new MutationObserver(() => placerBadgeDirect());
+                suiviStudio.observe(document.documentElement, { attributes: true, attributeFilter: ['data-wme-studio', 'data-wme-studio-compact'] });
+                const sb = document.getElementById('sidebar');
+                if (sb && typeof RO === 'function') new RO(() => placerBadgeDirect()).observe(sb);
+                window.addEventListener('resize', () => placerBadgeDirect());
+            }
+            if (vue && document.documentElement.getAttribute('data-wme-studio-compact') === 'on' && getComputedStyle(badgeDirect).direction !== 'rtl') {
+                placerBadgeDirectFlottant(vue);
+                return;
+            }
+            badgeDirect.style.removeProperty('inset-inline-start');
+            badgeDirect.style.removeProperty('max-width');
+            const barre = document.getElementById('topbar-container');
             const bas = barre && vue ? barre.getBoundingClientRect().bottom - vue.getBoundingClientRect().top : NaN;
             badgeDirect.style.top = (bas >= 0 && bas < 200 ? Math.max(40, Math.round(bas + 6)) : 40) + 'px';
-            const RO = window.ResizeObserver;
             if (barre && !suiviBarre && typeof RO === 'function') { suiviBarre = new RO(() => placerBadgeDirect()); suiviBarre.observe(barre); }
         } catch (x) { }
     }
@@ -9836,7 +9865,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     }
 
 
-    // >>> DSX-DOCK 1.0.4 — rangement partagé des boutons de carte des scripts de DrSlump34.
+    // >>> DSX-DOCK 1.0.9 — rangement partagé des boutons de carte des scripts de DrSlump34.
     // Copie IDENTIQUE dans chaque script (source : Projets/DSX-Dock/dsx-dock.js ; contrôle :
     // node Projets/DSX-Dock/verifier-copies.js). Ne pas modifier ici : modifier la source, puis recopier.
     //
@@ -9848,9 +9877,9 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     //    data-dsx-actif="1" quand son script est en cours d'usage (jamais rangé alors).
     //  - Le module de la version la plus récente range ; les autres se taisent (attributs sur <html>).
     //  - Le VRAI élément est déplacé, jamais recréé : ses écouteurs suivent.
-    //  - Priorité pour rester visible : actif, puis épinglé (📌 dans le panneau), puis ordre d'arrivée.
+    //  - Priorité pour rester visible : actif, puis épinglé (📌 dans le panneau), puis ordre fixe (identifiant).
     const dsxDock = (() => {
-        const V = '1.0.4';
+        const V = '1.0.9';
         const cmp = (a, b) => {
             const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
             for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0 ? -1 : 1; }
@@ -9864,7 +9893,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         const langue = () => { const l = String(document.documentElement.lang || navigator.language || 'en').toLowerCase(); return l.startsWith('pt') ? (l.includes('br') ? 'pt-BR' : 'pt') : (l.startsWith('iw') ? 'he' : l.slice(0, 2)); };
         const TXT = {
             en: { plus: n => n + ' more script button' + (n > 1 ? 's' : ''), titre: 'Other script buttons', epingler: 'Keep in the column', desepingler: 'Stop keeping in the column', aide: 'Right-click a button in the column to pin or unpin it.' },
-            fr: { plus: n => n + ' autre' + (n > 1 ? 's' : '') + ' bouton' + (n > 1 ? 's' : '') + ' de script', titre: 'Autres boutons de scripts', epingler: 'Garder dans la colonne', desepingler: 'Ne plus garder dans la colonne', aide: 'Clic droit sur un bouton de la colonne pour l’épingler ou le désépingler.' },
+            fr: { plus: n => n + ' autre' + (n > 1 ? 's' : '') + ' bouton' + (n > 1 ? 's' : '') + ' de script', titre: 'Autres boutons de scripts', epingler: 'Garder dans la colonne', desepingler: 'Ne plus garder dans la colonne', aide: 'Clic droit sur un bouton de la colonne pour l\'épingler ou le désépingler.' },
             de: { plus: n => n + ' weitere Skript-Schaltfläche' + (n > 1 ? 'n' : ''), titre: 'Weitere Skript-Schaltflächen', epingler: 'In der Leiste behalten', desepingler: 'Nicht mehr in der Leiste behalten', aide: 'Rechtsklick auf eine Schaltfläche der Leiste, um sie anzuheften oder zu lösen.' },
             es: { plus: n => n + ' botón' + (n > 1 ? 'es' : '') + ' de script más', titre: 'Otros botones de scripts', epingler: 'Mantener en la columna', desepingler: 'Dejar de mantener en la columna', aide: 'Clic derecho en un botón de la columna para anclarlo o desanclarlo.' },
             it: { plus: n => n > 1 ? 'Altri ' + n + ' pulsanti di script' : 'Un altro pulsante di script', titre: 'Altri pulsanti di script', epingler: 'Tieni nella colonna', desepingler: 'Non tenere più nella colonna', aide: 'Clic destro su un pulsante della colonna per agganciarlo o sganciarlo.' },
@@ -9904,9 +9933,51 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
 /* Anneau de focus lisible sur fond sombre (#1976d2 n'y faisait que 2,93:1). */
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) :is(#dsx-panneau :focus-visible, #dsx-plus:focus-visible) { outline-color: #64b5f6; }
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-panneau .dsx-titre { color: #64b5f6; }
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-panneau .dsx-epingle:is([aria-pressed="true"], :hover) { background: var(--wme-studio-hover, #454b52); }
+/* 1.0.5 — « ⋯ » imite les boutons natifs de la colonne, comme les boutons de nos scripts.
+   WME Studio, disposition flottante (Studio pose data-wme-studio-compact="on" ; data-wme-studio-layout, vu d'abord, n'apparaît qu'après un changement de disposition et disparaît au rechargement) : transparent sur le rail, sans ombre.
+   WME Studio, disposition Standard (attribut absent) : fond plein, ombre et coins de Studio.
+   :not(#dsx-s1) et !important : Studio réécrit les feuilles des scripts et impose ses propres coins aux boutons. */
+html[data-wme-studio][data-wme-studio-compact="on"] #dsx-plus:not(#dsx-s1) { background: transparent !important; box-shadow: none !important; color: var(--wme-studio-text, #37474f); border-radius: var(--wme-studio-button-radius, 10px) !important; }
+html[data-wme-studio]:not([data-wme-studio-compact="on"]) #dsx-plus:not(#dsx-s1) { background: var(--wme-studio-surface, #fff) !important; box-shadow: var(--wme-studio-shadow, 0 2px 6px rgba(0,0,0,.3)) !important; color: var(--wme-studio-text, #37474f); border-radius: var(--wme-studio-button-radius, 10px) !important; }
+html[data-wme-studio] #dsx-plus:not(#dsx-s1):is(:hover, [aria-expanded="true"]) { background: var(--wme-studio-hover, #e3f2fd) !important; }
+html[data-wme-studio] #dsx-plus .dsx-compte { border-color: var(--wme-studio-surface, #fff); }
+/* WME Dark Mode (wz-theme="dark") sans Studio : mêmes gris que les boutons de carte de nos scripts. */
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-plus { background: #212121; color: #e8eaed; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-plus:is(:hover, [aria-expanded="true"]) { background: #3c4043; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-plus .dsx-compte { border-color: #212121; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-panneau { background: #202124; color: #e8eaed; border-color: #3c4043; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-panneau .dsx-ligne:hover, html[wz-theme="dark"]:not([data-wme-studio]) #dsx-panneau .dsx-epingle:is([aria-pressed="true"], :hover) { background: #3c4043; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-panneau .dsx-titre { color: #8ab4f8; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-panneau .dsx-aide { color: #bdc1c6; }
+html[wz-theme="dark"]:not([data-wme-studio]) :is(#dsx-panneau :focus-visible, #dsx-plus:focus-visible) { outline-color: #8ab4f8; }
+/* 1.0.6 — TOUS les boutons inscrits ont le rendu des boutons natifs, quel que soit le script (Magic Wand et Data
+   Layers restaient des carrés blancs sous Studio, le rond de WBC restait cerclé ; signalé par l'auteur, 12/12/2026).
+   « data-dsx-boite » marque ce qui se voit : le conteneur s'il fait la taille d'un bouton, sinon son bouton (PEU, WNA :
+   conteneur de 0 px, bouton débordant). Le reste du bouton inscrit devient transparent.
+   :not(#dsx-s1):not(#dsx-s2) : passer devant les règles sombres des scripts (#id:is(#id, …)). */
+html[data-wme-studio] .overlay-buttons-container [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2),
+html[data-wme-studio] .overlay-buttons-container [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2) > button { background: transparent !important; border-color: transparent !important; box-shadow: none !important; border-radius: var(--wme-studio-button-radius, 10px) !important; }
+html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-container [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2) { background: var(--wme-studio-surface, #fff) !important; box-shadow: var(--wme-studio-shadow, 0 2px 6px rgba(0,0,0,.3)) !important; }
+html[data-wme-studio] .overlay-buttons-container [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):hover { background: var(--wme-studio-hover, rgba(128,128,128,.18)) !important; }
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-dock]:not([data-dsx-boite]):not(#dsx-s1):not(#dsx-s2),
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2) > button:not([data-dsx-boite]) { background: transparent !important; box-shadow: none !important; }
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2) { background: #212121 !important; }
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):hover { background: #3c4043 !important; }
+/* 1.0.9 — Bouton « en cours d'usage » (fenêtre ouverte, outil actif) : les règles ci-dessus effaçaient son fond teinté
+   (classe .actif de WRP, WBC, WZM ; .on de Magic Wand et Data Layers ; data-dsx-actif) — relecture indépendante, 12/12/2026.
+   Un :not(#dsx-s3) de plus pour passer devant elles, survol compris. */
+html[data-wme-studio] .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
+html[data-wme-studio] .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { background: #e3f2fd !important; }
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { background: rgba(138,180,248,.24) !important; }
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { background: #394457 !important; }
+/* 1.0.7 — Dans le panneau « ⋯ », les icônes sont posées à plat, sans fond ni ombre, quel que soit le script :
+   Magic Wand et Data Layers y gardaient leur carré blanc (vu le 12/12/2026). */
+#dsx-panneau [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2), #dsx-panneau [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2) > button { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
 `;
 
-        let ordre = 0;
         let enCours = false;
 
         function plus(haut) {
@@ -10027,9 +10098,11 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
                 // Un script qui a repris (ou reconstruit) son bouton laisse une ligne vide : on la retire.
                 for (const l of [...liste.children]) if (!l.firstElementChild || !l.firstElementChild.hasAttribute('data-dsx-dock')) l.remove();
                 const items = [...document.querySelectorAll('[data-dsx-dock]')].filter(el => el.id !== 'dsx-plus');
-                for (const el of items) if (!el.hasAttribute('data-dsx-ordre')) el.setAttribute('data-dsx-ordre', String(Date.now() * 100 + (ordre++ % 100)));
-                const rang = el => Number(el.getAttribute('data-dsx-ordre')) || 0;
-                items.sort((a, b) => rang(a) - rang(b));
+                // 1.0.6 : ordre FIXE, par identifiant. L'ordre d'arrivée suivait l'ordre de chargement des scripts,
+                // qui change d'un chargement à l'autre (signalé par l'auteur, 12/12/2026).
+                const cle = el => String(el.getAttribute('data-dsx-dock') || '');
+                const rang = (a, b) => cle(a).localeCompare(cle(b));
+                items.sort(rang);
                 const epingles = lireEpingles();
                 const prio = el => el.getAttribute('data-dsx-actif') === '1' ? 0 : (epingles.includes(el.getAttribute('data-dsx-dock')) ? 1 : 2);
                 // L'épingle se voit sur le bouton, dans la colonne comme dans le panneau.
@@ -10043,7 +10116,19 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
                 const rh = haut.getBoundingClientRect();
                 const bas = document.querySelector('.overlay-buttons-container.bottom');
                 const rb = bas && bas.getBoundingClientRect();
-                const limite = (rb && rb.height && rb.top > rh.top + 40 ? rb.top : window.innerHeight) - 8;
+                let limite = (rb && rb.height && rb.top > rh.top + 40 ? rb.top : window.innerHeight) - 8;
+                // 1.0.6 : WME Studio en disposition flottante empile la colonne du bas JUSTE SOUS la nôtre, dans un
+                // même rail. Son haut dépend alors de ce qu'on vient d'afficher : le calcul se mordait la queue
+                // (tout visible après un rechargement, cinq rangés après un changement de disposition). On mesure
+                // le rail entier : sa hauteur permise, moins ce qu'occupe la colonne du bas.
+                const rail = haut.parentElement;
+                if (bas && rb && rb.height && bas.parentElement === rail && getComputedStyle(bas).position === 'static') {
+                    const rr = rail.getBoundingClientRect(), mh = parseFloat(getComputedStyle(rail).maxHeight);
+                    const fond = Math.min(window.innerHeight - 8, Number.isFinite(mh) ? rr.top + mh : Infinity);
+                    // 1.0.9 : moins l'écart entre nos deux colonnes, qui suit la nôtre (relecture indépendante, 12/12/2026).
+                    const jeu = Math.max(0, rb.top - haut.getBoundingClientRect().bottom);
+                    limite = fond - (rr.bottom - rb.top) - (jeu < 40 ? jeu : 0);
+                }
                 let occupe = 0;
                 for (const c of haut.children) {
                     if (c.id === 'dsx-plus' || c.hasAttribute('data-dsx-dock')) continue;
@@ -10056,7 +10141,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
                 if (items.length <= place) visibles = new Set(items);
                 else {
                     const n = Math.max(0, place - 1);      // une place pour « ⋯ »
-                    const choix = items.slice().sort((a, b) => prio(a) - prio(b) || rang(a) - rang(b));
+                    const choix = items.slice().sort((a, b) => prio(a) - prio(b) || rang(a, b));
                     visibles = new Set(choix.filter((el, i) => i < n || prio(el) === 0));
                 }
                 // Appliquer en ne déplaçant que ce qui doit bouger (les déplacements réveillent les
@@ -10075,7 +10160,20 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
                         liste.appendChild(ligne);
                     }
                 }
-                // Lignes dans l'ordre d'arrivée, libellés et état des épingles à jour.
+                // 1.0.6 : la colonne suit le même ordre fixe (un bouton déjà en place n'était jamais déplacé).
+                // On ne bouge rien si l'ordre est déjà bon : un déplacement réveille les observateurs des scripts.
+                // 1.0.6 : la partie visible de chaque bouton inscrit (voir la feuille, « data-dsx-boite »).
+                for (const el of items) {
+                    if (!visibles.has(el)) continue;
+                    const btn = el.matches('button') ? el : el.querySelector(':scope > button');
+                    const boite = el.getBoundingClientRect().width >= 30 || !btn ? el : btn;
+                    for (const x of [el, btn]) if (x && x !== boite && x.hasAttribute('data-dsx-boite')) x.removeAttribute('data-dsx-boite');
+                    if (!boite.hasAttribute('data-dsx-boite')) boite.setAttribute('data-dsx-boite', '');
+                }
+                const dansCol = [...haut.children].filter(c => visibles.has(c));
+                const voulu = items.filter(x => visibles.has(x));
+                if (dansCol.some((c, i) => c !== voulu[i])) for (const el of voulu) haut.insertBefore(el, b);
+                // Lignes dans l'ordre fixe, libellés et état des épingles à jour.
                 for (const el of items.filter(x => !visibles.has(x))) {
                     const ligne = el.parentElement;
                     liste.appendChild(ligne);
@@ -13531,20 +13629,19 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
     // Vrai si le script ne doit pas démarrer : le bandeau est posé, et l'appelant s'arrête.
     // ==WBC-SOMBRE== — 0.31.02 : thème sombre (remarque de kpouer, 09/12/2026 ; consigne de l'auteur, 11/12 : « les scripts
     // suivent le thème du navigateur ou du système »).
-    // Quand sombre ? Un choix explicite d'un script de thème l'emporte (WME Dark Mode : wz-theme="dark"|"light" sur <html> ;
-    // WME Studio : data-wme-studio-theme) ; sinon le réglage du navigateur ou du système (prefers-color-scheme), suivi en direct.
+    // Quand sombre ? Quand WME l'est (WME Dark Mode : wz-theme="dark" sur <html> ; WME Studio : data-wme-studio-theme
+    // "dark" ou "black"), suivi en direct. Depuis la 0.31.07, plus le système (voir themeSombre).
     // Comment ? Pas de seconde feuille écrite à la main : au démarrage, on relit NOTRE feuille et on en tire la version sombre
     // de chaque couleur, sur nos seuls éléments (id « wbc-… » ou à l'intérieur) : fond clair ⇒ sombre, texte foncé ⇒ clair,
     // même teinte ; les couleurs soutenues (bleu des boutons, turquoise d'un numéro posé…) restent. Tout en !important :
     // WME Dark Mode impose sa couleur à tous les boutons et titres (!important), et nos règles d'état (survol, interrupteur
     // allumé…) gardent entre elles leur ordre et leur poids puisqu'elles sont toutes réécrites.
     const SOMBRE_CLASSE = 'wbc-sombre';
+    // 0.31.07 : le thème suit WME (WME Dark Mode, WME Studio sombre ou noir), PAS le système — décision de l'auteur,
+    // 12/12/2026 : Windows sombre avec un WME clair (Studio désactivé) laissait panneaux et bulles sombres dans une page blanche.
     const themeSombre = () => {
-        const h = document.documentElement;
-        const wz = h.getAttribute('wz-theme'), st = h.getAttribute('data-wme-studio-theme');
-        if (wz === 'dark' || st === 'dark' || st === 'black') return true;
-        if (wz === 'light' || st === 'light') return false;
-        return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const h = document.documentElement, st = h.getAttribute('data-wme-studio-theme');
+        return h.getAttribute('wz-theme') === 'dark' || st === 'dark' || st === 'black';
     };
     const cssSombre = (sheet) => {
         const P = 'wbc', C = SOMBRE_CLASSE;
@@ -13714,8 +13811,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-pan
             document.documentElement.classList.toggle(SOMBRE_CLASSE + '-wme', themeWmeSombre());
         };
         maj();
-        new MutationObserver(maj).observe(document.documentElement, { attributes: true, attributeFilter: ['wz-theme', 'data-wme-studio-theme'] });
-        try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', maj); } catch (e) { log('thème sombre (système) : ' + e.message); }
+        new MutationObserver(maj).observe(document.documentElement, { attributes: true, attributeFilter: ['wz-theme', 'data-wme-studio-theme', 'data-wme-studio'] });
     };
 
     const _vmBloque = async () => { const j = await _vmVerdict(); if (j) { _vmBandeau(j); return true; } return false; };
