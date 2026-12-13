@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.07
+// @version      0.31.08
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -456,6 +456,8 @@
             occupeGeste: 'A WBC edit is in progress: wait for it to finish.',
             rhnVersRppAbsent: n => 'Number ' + n + ' not found in WME (segment not loaded, or number already removed): nothing changed.',
             rhnVersRppTipPose: 'Turned into an RPP (not saved yet).',
+            rhnVersRppSurPlace: n => 'Keep RPP No. ' + n + ' at the number’s spot until the next map build: an RPP moved far from a number that is still published has already been rejected by Waze (distance limit unknown). Save it here, move it after the build.',
+            rhnVersRppDeplace: (n, d, k) => 'Probable cause: RPP No. ' + n + ' (“⇄”) was moved ' + d + ' m' + (k > 1 ? ' (' + k + ' “⇄” RPPs moved in all)' : '') + '. An RPP moved far from a number that is still published has already been rejected by Waze (distance limit unknown): put it back (Ctrl+Z on the move), save, and move it after the next map build.',
             ajHnSkip: n => n + (un1(n) ? ' address skipped' : ' addresses skipped') + ' (details in the console).',
             ajHnRppLot: n => n + (un1(n) ? ' RPP left' : ' RPPs left') + ' to the “+” (“RPP in batch” is off).',
             ajHnCut: (n, h) => n + (un1(n) ? ' address not placed' : ' addresses not placed') + ': quota reached, adding can resume at ' + h + '.',
@@ -964,6 +966,8 @@
             occupeGeste: 'Une écriture WBC est en cours\xa0: attendez qu’elle se termine.',
             rhnVersRppAbsent: n => 'Le numéro ' + n + ' est introuvable dans WME (segment non chargé, ou numéro déjà retiré)\xa0: rien n’est changé.',
             rhnVersRppTipPose: 'Transformé en RPP (pas encore enregistré).',
+            rhnVersRppSurPlace: n => 'Laissez le RPP n°\xa0' + n + ' au point du numéro jusqu’au prochain assemblage de la carte\xa0: un RPP déplacé loin d’un numéro encore publié a déjà été refusé par Waze (distance limite inconnue). Enregistrez-le ici, déplacez-le après l’assemblage.',
+            rhnVersRppDeplace: (n, d, k) => 'Cause probable\xa0: le RPP n°\xa0' + n + ' («\xa0⇄\xa0») a été déplacé de ' + d + '\xa0m' + (k > 1 ? ' (' + k + ' RPP «\xa0⇄\xa0» déplacés en tout)' : '') + '. Un RPP déplacé loin d’un numéro encore publié a déjà été refusé par Waze (distance limite inconnue)\xa0: remettez-le à sa place (Ctrl+Z sur le déplacement), enregistrez, et déplacez-le après le prochain assemblage de la carte.',
             ajHnSkip: n => n + (un(n) ? ' adresse écartée' : ' adresses écartées') + ' (détail dans la console).',
             ajHnRppLot: n => n + ' RPP ' + (un(n) ? 'laissé' : 'laissés') + ' au «\u00a0+\u00a0» (option «\u00a0RPP en lot\u00a0» coupée).',
             ajHnCut: (n, h) => n + (un(n) ? ' adresse non posée' : ' adresses non posées') + '\xa0: quota atteint, reprise possible à ' + h + '.',
@@ -1472,6 +1476,8 @@
             occupeGeste: 'Eine WBC-Bearbeitung läuft: bitte warten, bis sie fertig ist.',
             rhnVersRppAbsent: n => 'Nummer ' + n + ' in WME nicht gefunden (Segment nicht geladen oder Nummer schon entfernt): nichts geändert.',
             rhnVersRppTipPose: 'In einen RPP umgewandelt (noch nicht gespeichert).',
+            rhnVersRppSurPlace: n => 'Lassen Sie RPP Nr. ' + n + ' bis zum nächsten Kartenaufbau an der Stelle der Nummer: Ein RPP, der weit von einer noch veröffentlichten Nummer verschoben wurde, wurde von Waze bereits abgelehnt (Grenzabstand unbekannt). Hier speichern, nach dem Kartenaufbau verschieben.',
+            rhnVersRppDeplace: (n, d, k) => 'Wahrscheinliche Ursache: RPP Nr. ' + n + ' („⇄“) wurde um ' + d + ' m verschoben' + (k > 1 ? ' (' + k + ' verschobene „⇄“-RPP insgesamt)' : '') + '. Ein RPP, der weit von einer noch veröffentlichten Nummer verschoben wurde, wurde von Waze bereits abgelehnt (Grenzabstand unbekannt): zurücksetzen (Strg+Z auf die Verschiebung), speichern und nach dem nächsten Kartenaufbau verschieben.',
             ajHnSkip: n => n + (un1(n) ? ' Adresse übersprungen' : ' Adressen übersprungen') + ' (Details in der Konsole).',
             ajHnRppLot: n => n + ' RPP dem „+“ überlassen („RPP im Stapel“ aus).',
             ajHnCut: (n, h) => n + (un1(n) ? ' Adresse nicht gesetzt' : ' Adressen nicht gesetzt') + ': Kontingent erreicht, weiter ab ' + h + '.',
@@ -1980,6 +1986,8 @@
             occupeGeste: 'Hay una edición de WBC en curso: espere a que termine.',
             rhnVersRppAbsent: n => 'El número ' + n + ' no se encuentra en WME (segmento no cargado, o número ya quitado): no se cambia nada.',
             rhnVersRppTipPose: 'Convertido en RPP (aún sin guardar).',
+            rhnVersRppSurPlace: n => 'Deje el RPP n.º ' + n + ' en el punto del número hasta la próxima compilación del mapa: Waze ya ha rechazado un RPP movido lejos de un número todavía publicado (distancia límite desconocida). Guárdelo aquí y muévalo después de la compilación.',
+            rhnVersRppDeplace: (n, d, k) => 'Causa probable: el RPP n.º ' + n + ' («⇄») se ha movido ' + d + ' m' + (k > 1 ? ' (' + k + ' RPP «⇄» movidos en total)' : '') + '. Waze ya ha rechazado un RPP movido lejos de un número todavía publicado (distancia límite desconocida): devuélvalo a su sitio (Ctrl+Z sobre el movimiento), guarde y muévalo después de la próxima compilación del mapa.',
             ajHnSkip: n => n + (un1(n) ? ' dirección descartada' : ' direcciones descartadas') + ' (detalle en la consola).',
             ajHnRppLot: n => n + ' RPP ' + (un1(n) ? 'dejado' : 'dejados') + ' para el «+» («RPP en lote» desactivado).',
             ajHnCut: (n, h) => n + (un1(n) ? ' dirección no colocada' : ' direcciones no colocadas') + ': cuota alcanzada, se podrá seguir a las ' + h + '.',
@@ -2488,6 +2496,8 @@
             occupeGeste: 'È in corso una modifica di WBC: attendi che finisca.',
             rhnVersRppAbsent: n => 'Il numero ' + n + ' non si trova in WME (segmento non caricato, o numero già tolto): nulla è cambiato.',
             rhnVersRppTipPose: 'Trasformato in RPP (non ancora salvato).',
+            rhnVersRppSurPlace: n => 'Lascia il RPP n. ' + n + ' nel punto del numero fino al prossimo aggiornamento della mappa: Waze ha già rifiutato un RPP spostato lontano da un numero ancora pubblicato (distanza limite sconosciuta). Salvalo qui e spostalo dopo l’aggiornamento.',
+            rhnVersRppDeplace: (n, d, k) => 'Causa probabile: il RPP n. ' + n + ' («⇄») è stato spostato di ' + d + ' m' + (k > 1 ? ' (' + k + ' RPP «⇄» spostati in tutto)' : '') + '. Waze ha già rifiutato un RPP spostato lontano da un numero ancora pubblicato (distanza limite sconosciuta): rimettilo al suo posto (Ctrl+Z sullo spostamento), salva e spostalo dopo il prossimo aggiornamento della mappa.',
             ajHnSkip: n => n + (un1(n) ? ' indirizzo scartato' : ' indirizzi scartati') + ' (dettagli nella console).',
             ajHnRppLot: n => n + ' RPP ' + (un1(n) ? 'lasciato' : 'lasciati') + ' al «+» («RPP in blocco» disattivato).',
             ajHnCut: (n, h) => n + (un1(n) ? ' indirizzo non inserito' : ' indirizzi non inseriti') + ': quota raggiunta, si potrà riprendere alle ' + h + '.',
@@ -2996,6 +3006,8 @@
             occupeGeste: 'Uma edição do WBC está em andamento: espere terminar.',
             rhnVersRppAbsent: n => 'O número ' + n + ' não foi encontrado no WME (segmento não carregado, ou número já retirado): nada mudou.',
             rhnVersRppTipPose: 'Transformado em RPP (ainda não salvo).',
+            rhnVersRppSurPlace: n => 'Deixe o RPP nº ' + n + ' no ponto do número até a próxima compilação do mapa: o Waze já recusou um RPP movido para longe de um número ainda publicado (distância limite desconhecida). Salve-o aqui e mova-o depois da compilação.',
+            rhnVersRppDeplace: (n, d, k) => 'Causa provável: o RPP nº ' + n + ' (“⇄”) foi movido ' + d + ' m' + (k > 1 ? ' (' + k + ' RPP “⇄” movidos no total)' : '') + '. O Waze já recusou um RPP movido para longe de um número ainda publicado (distância limite desconhecida): devolva-o ao lugar (Ctrl+Z no movimento), salve e mova-o depois da próxima compilação do mapa.',
             ajHnSkip: n => n + (un1(n) ? ' endereço ignorado' : ' endereços ignorados') + ' (detalhes no console).',
             ajHnRppLot: n => n + ' RPP ' + (un1(n) ? 'deixado' : 'deixados') + ' para o “+” (“RPP em lote” desativado).',
             ajHnCut: (n, h) => n + (un1(n) ? ' endereço não colocado' : ' endereços não colocados') + ': cota atingida, retomada possível às ' + h + '.',
@@ -3504,6 +3516,8 @@
             occupeGeste: 'Está em curso uma edição do WBC: aguarde que termine.',
             rhnVersRppAbsent: n => 'O número ' + n + ' não foi encontrado no WME (segmento não carregado, ou número já retirado): nada mudou.',
             rhnVersRppTipPose: 'Transformado em RPP (ainda não guardado).',
+            rhnVersRppSurPlace: n => 'Deixe o RPP n.º ' + n + ' no ponto do número até à próxima compilação do mapa: o Waze já recusou um RPP movido para longe de um número ainda publicado (distância limite desconhecida). Guarde-o aqui e mova-o depois da compilação.',
+            rhnVersRppDeplace: (n, d, k) => 'Causa provável: o RPP n.º ' + n + ' («⇄») foi movido ' + d + ' m' + (k > 1 ? ' (' + k + ' RPP «⇄» movidos no total)' : '') + '. O Waze já recusou um RPP movido para longe de um número ainda publicado (distância limite desconhecida): reponha-o no lugar (Ctrl+Z no movimento), guarde e mova-o depois da próxima compilação do mapa.',
             ajHnSkip: n => n + (un1(n) ? ' endereço ignorado' : ' endereços ignorados') + ' (detalhes na consola).',
             ajHnRppLot: n => n + ' RPP ' + (un1(n) ? 'deixado' : 'deixados') + ' para o «+» («RPP em lote» desativado).',
             ajHnCut: (n, h) => n + (un1(n) ? ' morada não colocada' : ' moradas não colocadas') + ': quota atingida, retoma possível às ' + h + '.',
@@ -4012,6 +4026,8 @@
             occupeGeste: 'עריכה של WBC מתבצעת: יש להמתין לסיומה.',
             rhnVersRppAbsent: n => 'המספר ' + n + ' לא נמצא ב-WME (המקטע לא נטען, או שהמספר כבר הוסר): דבר לא שונה.',
             rhnVersRppTipPose: 'הפך ל־RPP (עדיין לא נשמר).',
+            rhnVersRppSurPlace: n => 'השאירו את ה־RPP מספר ' + n + ' בנקודת המספר עד לבניית המפה הבאה: Waze כבר דחה RPP שהוזז הרחק ממספר שעדיין מפורסם (מרחק הסף לא ידוע). שמרו אותו כאן והזיזו אותו אחרי הבנייה.',
+            rhnVersRppDeplace: (n, d, k) => 'סיבה אפשרית: ה־RPP מספר ' + n + ' („⇄”) הוזז ' + d + ' מ׳' + (k > 1 ? ' (' + k + ' RPP „⇄” הוזזו בסך הכול)' : '') + '. Waze כבר דחה RPP שהוזז הרחק ממספר שעדיין מפורסם (מרחק הסף לא ידוע): החזירו אותו למקומו (Ctrl+Z על ההזזה), שמרו, והזיזו אותו אחרי בניית המפה הבאה.',
             ajHnSkip: n => (un1(n) ? 'כתובת אחת דולגה' : n + ' כתובות דולגו') + ' (פרטים במסוף).',
             ajHnRppLot: n => (un1(n) ? 'RPP אחד נשאר' : n + ' RPP נשארו') + ' ל-„+” („RPP באצווה” כבוי).',
             ajHnCut: (n, h) => n + (un1(n) ? ' כתובת לא הוצבה' : ' כתובות לא הוצבו') + ': המכסה נוצלה, ניתן להמשיך בשעה ' + h + '.',
@@ -6662,13 +6678,40 @@
             (dech.length ? ' — segment non chargé : ' + dech.map(x => x.seg).join(', ') : '') +
             ' — carte déplacée ' + deplAttente.n + ' fois avec des modifications en attente depuis le dernier enregistrement réussi' +
             (deplAttente.n ? ' (dont ' + deplAttente.geste + ' pendant un geste WBC ; le dernier il y a ' + Math.round((Date.now() - deplAttente.dernier) / 1000) + ' s)' : '') + ' : ' + brut);
+        // 0.31.08 — RPP issu d'un numéro enregistré, déplacé : cause PROBABLE du refus « numéro de rue invalide » (13/12).
+        const depl = await rppConvertisDeplaces();
+        if (depl.length) log('RPP « ⇄ » déplacés loin du numéro publié : ' + depl.map(x => x.n + ' (' + x.d + ' m)').join(', '));
         // Poses « + », lot et « ⇄ » en attente : sans « ↻ », WME seul le disait (boîte générique), sans rien sur WBC.
         let poses = 0;
         if (resultat) resultat.voies.forEach(v => v.adresses.forEach(a => { if (a.hnPose) poses++; }));
         // Segment déchargé : cause NON établie d'un échec (sans effet sur des poses, mesuré le 27/11) ⇒ dans la console seulement.
-        if (l.length) statut(t('corrSaveFail', nb(l.length), l.slice(0, 5).join(', ')), true);
+        // La raison du refus n'est pas lue : le RPP déplacé est une cause PROBABLE, et les « ↻ » en attente restent dits.
+        if (depl.length) statut(t('rhnVersRppDeplace', depl[0].n, nb(depl[0].d), depl.length) +
+            (l.length ? ' ' + t('corrSaveFail', nb(l.length), l.slice(0, 5).join(', ')) : ''), true);
+        else if (l.length) statut(t('corrSaveFail', nb(l.length), l.slice(0, 5).join(', ')), true);
         else if (poses) statut(t('ajHnSaveFail', nb(poses)), true);
-        if (l.length || poses) echecEnregistrementAffiche = true;
+        if (depl.length || l.length || poses) echecEnregistrementAffiche = true;
+    }
+    // 0.31.08 — MESURÉ le 13/12/2026 (Bagnols-sur-Cèze, 1952 Route des Cévennes) : un numéro ENREGISTRÉ transformé en RPP
+    // par « ⇄ », puis le RPP déplacé de ~95 m sur la maison ⇒ WME refuse « Le lieu en surbrillance a un numéro de rue invalide »
+    // (même rue, même commune, même entrée que le RPP voisin accepté) ; le même RPP au point du numéro ⇒ ENREGISTRÉ. HYPOTHÈSE
+    // (non prouvée) : le serveur valide le numéro d'un RPP contre la carte publiée, où l'ancien numéro reste jusqu'à l'assemblage
+    // (Narbonne, Chemin de Bougna, 20/11 : refus levés après l'assemblage). Seuil de refus INCONNU (0 m accepté, ~95 m refusé) :
+    // le seuil de 20 m ci-dessous est un choix, pour ne pas accuser un RPP à peine ajusté. ⇒ RPP « ⇄ » d'un numéro enregistré,
+    // déplacé de plus de 20 m de son point : [{ n, d }] (distance en m). Numéro enregistré le jour même : peut-être jamais publié.
+    async function rppConvertisDeplaces() {
+        const l = [];
+        if (!resultat) return l;
+        for (const v of resultat.voies) for (const a of v.adresses) {
+            if (!a.hnVersRpp || !a.hnVersRppPublie || !a.hnRppId || a.hnLon == null || a.hnLat == null) continue;
+            let p = null;
+            try { p = await sdk.DataModel.Venues.getById({ venueId: a.hnRppId }); } catch (e) { log('RPP ' + a.hnRppId + ' : ' + e.message); continue; }
+            const c = p && p.geometry && p.geometry.type === 'Point' ? p.geometry.coordinates : null;
+            if (!c) continue;
+            const d = Math.round(Math.hypot((c[0] - a.hnLon) * Math.cos(a.hnLat * Math.PI / 180) * 111320, (c[1] - a.hnLat) * 110540));
+            if (d > 20) l.push({ n: a.hnNum || a.brut, d });
+        }
+        return l;
     }
     // Après un déplacement de la carte : une pose en attente dont WME a déchargé le segment est notée dans la console seulement.
     // 0.30.28 — MESURÉ le 27/11 (Narbonne, 6 numéros posés en lot, carte déplacée de 3 km, segments déchargés) : l'enregistrement
@@ -12403,11 +12446,14 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
                 horo.push(Object.assign(entreeRppQ, { t: Date.now() + 1 }));
             }
             ecrireHorodatages(horo);
-            Object.assign(a, { hnVersRpp: true, hnRpp: true, hnPose: true, hnSeg: hn.seg, hnNum: hn.number, hnId: null, hnLon: hn.pos[0], hnLat: hn.pos[1], hnRang: await rangPile() });
+            Object.assign(a, { hnVersRpp: true, hnRpp: true, hnPose: true, hnSeg: hn.seg, hnNum: hn.number, hnId: null, hnLon: hn.pos[0], hnLat: hn.pos[1], hnRang: await rangPile(),
+                hnRppId: String(r.id), hnVersRppPublie: !enAtt });
             try { await sdk.Editing.setSelection({ selection: { ids: [String(r.id)], objectType: 'venue' } }); } catch (e) { log('sélection du RPP : ' + e.message); }
             // Enchaîner un autre « ⇄ » sans enregistrer, comme le sens inverse — seulement si rien d'autre n'attendait.
             if (!enAtt) attenteWbc = (await enAttente()) || 0;
-            msg = [t('rhnVersRppDone', hn.number, nb(Core.quotaHn(horo, Date.now()).reste)) + (dEntree != null ? ' ' + t('rhnVersRppEntree', voieEntree, nb(dEntree)) : ''), false];
+            // 0.31.08 — un RPP issu d'un numéro ENREGISTRÉ, déplacé loin de lui, a été refusé avant l'assemblage (mesuré le 13/12).
+            msg = [t('rhnVersRppDone', hn.number, nb(Core.quotaHn(horo, Date.now()).reste)) + (dEntree != null ? ' ' + t('rhnVersRppEntree', voieEntree, nb(dEntree)) : '') +
+                (!enAtt ? ' ' + t('rhnVersRppSurPlace', hn.number) : ''), false];
         } catch (e) { log('numéro → RPP : ' + e.message); msg = [t('rhnErr', e.message), true]; }
         finally {
             hnEnCours = false;
