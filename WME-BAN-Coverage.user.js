@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.09
+// @version      0.31.10
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -5878,7 +5878,7 @@
         }
         return f();
     }
-    const gm = (url, surProgres, complet, jeton) => avecEssais(() => gmUneFois(url, surProgres, complet, jeton));
+    const gm = (url, surProgres, complet, jeton) => essaisGm(p => gmUneFois(url, surProgres, complet, jeton, p));
     const etagDe = h => { const m = /^etag:\s*(.+)$/im.exec(h || ''); return m ? m[1].trim() : ''; };
     // HEAD : l'ETag, stable et identique au GET, dit si le fichier BAN a changé.
     const gmTete = url => avecEssais(() => new Promise((ok, ko) => {
@@ -5894,10 +5894,20 @@
     // 0.30.25 — audit du 26/11 (rang 32) : 90 s au TOTAL coupaient le fichier BAN d'une grande commune sur une connexion lente,
     // et « Arrêter » laissait la requête courir. Délai d'INACTIVITÉ, réarmé à chaque morceau reçu, plus un plafond total large.
     const GM_INACTIF_MS = 45000, GM_TOTAL_MS = 600000;
+    // 0.31.10 — Glenan56 (13/12/2026, Discord WazeFrance) : sous Chrome, la BAN « très longue » depuis deux jours dans plusieurs
+    // scripts. MESURÉ chez l'auteur (Tavel, zoom 18) : 43 s, console « nouvel essai dans 1500 ms : data.geopf.fr (timeout) » —
+    // le 1er essai n'a reçu AUCUN octet en 45 s, le 2e est passé aussitôt (curl : 0,15-0,4 s ; serveurs sains). ⇒ au 1er essai
+    // seulement, une requête sans aucun octet reçu est relancée après GM_PREMIER_OCTET_MS ; dès le premier octet, et aux essais
+    // suivants, le délai d'inactivité reste GM_INACTIF_MS (gros fichiers BAN sur connexion lente, rang 32). Sans nouvel essai
+    // derrière (outre-mer, essai unique), délai long d'emblée.
+    const GM_PREMIER_OCTET_MS = 10000;
+    // Seconde relecture (0.31.10) : « délai normal » = undefined, jamais 0 (un 0 ne tenait qu'au `||` d'armer).
+    const essaisGm = f => { let n = 0; return avecEssais(() => f(n++ === 0 ? GM_PREMIER_OCTET_MS : undefined)); };
     // 0.30.26 — audit du 26/11 (rang 34) : l'aide promet « sans identité ni cookie » ; seule la BAN de la vue l'appliquait. Toutes
     // les requêtes du gestionnaire de scripts partent anonymes : services publics lus sans compte (relevé le 27/11 : aucun ne pose
     // de cookie). jeton : « Arrêter » coupe la requête (Arret).
-    function gmUneFois(url, surProgres, complet, jeton) {
+    // premierOctet (ms, facultatif) : délai avant le PREMIER morceau reçu ; ensuite GM_INACTIF_MS.
+    function gmUneFois(url, surProgres, complet, jeton, premierOctet) {
         const hote = url.split('/')[2];
         return new Promise((ok, ko) => {
             if (typeof GM_xmlhttpRequest !== 'function') { ko(new Error(t('errGrant'))); return; }
@@ -5908,9 +5918,9 @@
             const finir = (f, v) => { if (fini) return; fini = true; clearTimeout(minuteur); if (sig) sig.removeEventListener('abort', couper); f(v); };
             // Conclu AVANT d'abandonner : abort() peut rappeler onabort sur-le-champ, qui conclurait en « arrêt ».
             const couper = () => { finir(ko, Arret()); abandon(); };
-            const armer = () => { clearTimeout(minuteur); minuteur = setTimeout(() => { finir(ko, errReseau(hote + ' (timeout)', 0, 'ext')); abandon(); }, GM_INACTIF_MS); };
+            const armer = ms => { clearTimeout(minuteur); minuteur = setTimeout(() => { finir(ko, errReseau(hote + ' (timeout)', 0, 'ext')); abandon(); }, ms || GM_INACTIF_MS); };
             if (sig) sig.addEventListener('abort', couper);
-            armer();
+            armer(premierOctet);
             req = GM_xmlhttpRequest({
                 method: 'GET', url, timeout: GM_TOTAL_MS, anonymous: true,
                 onprogress: p => { armer(); if (surProgres && p) surProgres(p.lengthComputable && p.total ? Math.min(1, p.loaded / p.total) : null, p.loaded || 0); },
@@ -7105,7 +7115,7 @@
         return !!b && b[0] <= ext[2] && b[2] >= ext[0] && b[1] <= ext[3] && b[3] >= ext[1];
     }
     const directVoulu = ext => calqueVisible && !analyseCouvre(ext);
-    const gmDirect = url => avecEssais(() => gmUneFois(url, null, false));
+    const gmDirect = url => essaisGm(p => gmUneFois(url, null, false, undefined, p));
     const LAYER_DIRECT = 'wbc-ban-vue';
     let calqueDirectOk = false, pointsDirect = [];
     async function poserCalqueDirect() {
@@ -12356,19 +12366,30 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
         return t(masque ? 'rhnNoPlaces' : 'rhnNoPlacesVue');
     }
     // 0.30.22 (audit, rang 17) : RPP du même numéro et de la même rue, en attente compris, à RPP_DOUBLON_M au plus de (lon, lat)
-    // ⇒ { dist } du plus proche ; aucun ⇒ null. Lieux illisibles, ou aucun lieu chargé (calque masqué) ⇒ { erreur } : sans
-    // cette lecture, « ⇄ » pourrait créer un doublon ; il est refusé.
-    async function rppMemeNumero(numero, rue, lon, lat) {
+    // ⇒ { dist } du plus proche ; aucun ⇒ null. Lieux illisibles ⇒ { erreur } : « ⇄ » pourrait créer un doublon ; il est refusé.
+    // 0.31.10 — auteur (13/12/2026, Avignon, 68 Avenue Pierre Semard, « ⇄ » d'un numéro en attente au zoom 20) : aucun lieu dans la
+    // vue (RPP le plus proche à 112 m) ⇒ liste du modèle VIDE ⇒ refus « WME n'a chargé aucun lieu… déplacez un peu la carte » — faux :
+    // il n'y avait rien à charger, et déplacer n'y changeait rien. Et la vue ne couvre pas RPP_DOUBLON_M (150 m) : un doublon PUBLIÉ
+    // hors de la vue passait. ⇒ les RPP publiés sont lus au serveur sur RPP_DOUBLON_M (une requête, lecture seule) ; ceux du modèle
+    // (en attente compris) priment pour leur identifiant. Relecture indépendante (0.31.10) : serveur illisible ⇒ refus
+    // (illisibleRpp ; modèle vide : motifAucunLieu, qui dit aussi un calque masqué) — sans quoi un doublon publié hors de la vue
+    // passait EN SILENCE. modeleSeul (bouton de la carte, à chaque sélection) : modèle seul, aucune requête ; le clic relit tout.
+    async function rppMemeNumero(numero, rue, lon, lat, modeleSeul) {
         let liste;
         try { liste = (await sdk.DataModel.Venues.getAll()) || []; } catch (e) { log('lieux chargés : ' + e.message); return { erreur: t('illisibleRpp') }; }
-        if (!liste.length) return { erreur: motifAucunLieu(), aucunLieu: true };
+        if (modeleSeul && !liste.length) return { erreur: motifAucunLieu(), aucunLieu: true };
         const m = Core.normNum(numero), kx = Math.cos(lat * Math.PI / 180) * 111320;
+        const dist = g => {
+            let pos = g.coordinates;
+            if (g.type === 'Polygon') { const r = pos[0]; pos = [r.reduce((x, q) => x + q[0], 0) / r.length, r.reduce((x, q) => x + q[1], 0) / r.length]; }
+            return Math.hypot((pos[0] - lon) * kx, (pos[1] - lat) * 110540);
+        };
+        const vus = new Set();
         let proche = null;
         for (const p of liste) {
+            if (p && p.id != null) vus.add(String(p.id));
             if (!p || !p.isResidential || !p.geometry || rppRetires.has(String(p.id))) continue;
-            let pos = p.geometry.coordinates;
-            if (p.geometry.type === 'Polygon') { const r = pos[0]; pos = [r.reduce((x, q) => x + q[0], 0) / r.length, r.reduce((x, q) => x + q[1], 0) / r.length]; }
-            const d = Math.hypot((pos[0] - lon) * kx, (pos[1] - lat) * 110540);
+            const d = dist(p.geometry);
             if (!(d <= Core.RPP_DOUBLON_M) || (proche && d >= proche.dist)) continue;
             let ad = null;
             try { ad = await sdk.DataModel.Venues.getAddress({ venueId: String(p.id) }); }
@@ -12376,7 +12397,32 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
             if (!ad || !ad.houseNumber || Core.normNum(ad.houseNumber) !== m || !ad.street || !memeNomBan(ad.street.name, rue)) continue;
             proche = { dist: d, id: String(p.id) };
         }
+        if (modeleSeul || proche) return proche;
+        const srv = await rppPubliesAutour(lon, lat);
+        // Seconde relecture : calque affiché + serveur illisible ⇒ « illisible », pas « déplacez un peu la carte » (faux ici).
+        if (!srv) return (liste.length || !calqueLieuxMasque()) ? { erreur: t('illisibleRpp') } : { erreur: motifAucunLieu(), aucunLieu: true };
+        for (const x of srv.rpps) {
+            if (vus.has(String(x.id)) || rppRetires.has(String(x.id))) continue;
+            const d = dist(x.geometry);
+            if (!(d <= Core.RPP_DOUBLON_M) || (proche && d >= proche.dist)) continue;
+            const st = srv.streets.get(x.streetID);
+            if (!x.houseNumber || Core.normNum(x.houseNumber) !== m || !st || !memeNomBan(st.name, rue)) continue;
+            proche = { dist: d, id: String(x.id) };
+        }
         return proche;
+    }
+    // RPP PUBLIÉS dans un carré de RPP_DOUBLON_M autour de (lon, lat), lus au serveur comme l'analyse (un essai, rien d'écrit) :
+    // { rpps, streets } ; illisible ou forme inattendue ⇒ null.
+    async function rppPubliesAutour(lon, lat) {
+        const dLat = Core.RPP_DOUBLON_M / 110540, dLon = Core.RPP_DOUBLON_M / (Math.cos(lat * Math.PI / 180) * 111320);
+        const b = [lon - dLon, lat - dLat, lon + dLon, lat + dLat].map(x => +x.toFixed(6)).join(',');
+        try {
+            const r = await wmeUneFois(cheminWme('features', '/row-Descartes/app/Features') + '?bbox=' + b + '&language=' + encodeURIComponent(_lang) + '&v=2&apiV2=true&zoomLevel=17&roadTypes=' + ROAD_TYPES + '&venueLevel=4&venueFilter=1,1,1,1');
+            const forme = Core.formeWme(r);
+            if (forme) { log('RPP publiés autour : forme inattendue (' + forme + ')'); return null; }
+            const streets = new Map(((r.streets && r.streets.objects) || []).map(x => [x.id, x]));
+            return { rpps: ((r.venues && r.venues.objects) || []).filter(x => x && x.residential && x.geometry), streets };
+        } catch (e) { log('RPP publiés autour : ' + e.message); return null; }
     }
     async function convertirHnRpp(i, k) {
         if (hnEnCours) return;
@@ -12794,7 +12840,8 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
             if (seg != null && !(await hnPermis(seg))) return { motif: t('suggMixte') };
             // Rang 17 : les deux refus de la conversion, dits d'avance (modification en attente, RPP du même numéro tout près).
             if (a.trouve) { const n0 = await enAttente(); if (n0 !== 0 && (n0 == null || n0 !== attenteWbc)) return { motif: t('rhnUnsaved') }; }
-            const dbl = await rppMemeNumero(a.brut, c.voie.nom, a.trouve ? a.wlon : a.lon, a.trouve ? a.wlat : a.lat);
+            // 0.31.10 (relecture) : modèle seul — pas de requête au serveur à chaque sélection ; le clic relit les RPP publiés.
+            const dbl = await rppMemeNumero(a.brut, c.voie.nom, a.trouve ? a.wlon : a.lon, a.trouve ? a.wlat : a.lat, true);
             // 0.30.30 : aucun lieu chargé n'est pas un refus d'avance — l'éditeur a peut-être sélectionné le numéro pour le
             // déplacer. Le bouton reste offert, sans bulle ; la conversion refait la lecture et refuse, motif à l'appui, au clic.
             if (dbl && dbl.aucunLieu) return {};
