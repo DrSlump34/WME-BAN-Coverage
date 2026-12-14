@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.10
+// @version      0.31.11
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -353,6 +353,8 @@
             hovProbSeg: (id, d) => 'Probable segment: ' + id + ' (' + d + ' m)',
             selSegs: n => 'Select the segments (' + n + ')',
             selSegsTip: 'Selects in WME the segments that carry this street’s addresses',
+            copyName: 'Copy the name',
+            copyNameTip: 'Copies the street’s BAN name, to paste into WME (new segment, alternate name…)',
             selSegsPart: (a, b) => a + '/' + b + ' segments selected: the others are not loaded — zoom in on the street.',
             selSegsNone: 'No segment of this street is loaded in WME: zoom in on it and try again.',
             banVoie: 'Report to the BAN',
@@ -863,6 +865,8 @@
             hovProbSeg: (id, d) => 'Segment probable\u00a0: ' + id + ' (' + d + '\u00a0m)',
             selSegs: n => 'Sélectionner les segments (' + n + ')',
             selSegsTip: 'Sélectionne dans WME les segments qui portent les adresses de cette voie',
+            copyName: 'Copier le nom',
+            copyNameTip: 'Copie le nom BAN de la voie, à coller dans WME (nouveau segment, nom alternatif…)',
             selSegsPart: (a, b) => a + '/' + b + ' segments sélectionnés\u00a0: les autres ne sont pas chargés — zoomez sur la voie.',
             selSegsNone: 'Aucun segment de cette voie n’est chargé dans WME\u00a0: zoomez dessus et recommencez.',
             banVoie: 'Signaler à la BAN',
@@ -1373,6 +1377,8 @@
             hovProbSeg: (id, d) => 'Wahrscheinliches Segment: ' + id + ' (' + d + ' m)',
             selSegs: n => 'Segmente auswählen (' + n + ')',
             selSegsTip: 'Wählt im WME die Segmente aus, die die Adressen dieser Straße tragen',
+            copyName: 'Namen kopieren',
+            copyNameTip: 'Kopiert den BAN-Namen der Straße zum Einfügen im WME (neues Segment, alternativer Name …)',
             selSegsPart: (a, b) => a + '/' + b + ' Segmente ausgewählt: die anderen sind nicht geladen — auf die Straße zoomen.',
             selSegsNone: 'Kein Segment dieser Straße ist im WME geladen: hineinzoomen und erneut versuchen.',
             banVoie: 'An die BAN melden',
@@ -1883,6 +1889,8 @@
             hovProbSeg: (id, d) => 'Segmento probable: ' + id + ' (' + d + ' m)',
             selSegs: n => 'Seleccionar los segmentos (' + n + ')',
             selSegsTip: 'Selecciona en WME los segmentos que llevan las direcciones de esta calle',
+            copyName: 'Copiar el nombre',
+            copyNameTip: 'Copia el nombre BAN de la calle para pegarlo en WME (segmento nuevo, nombre alternativo…)',
             selSegsPart: (a, b) => a + '/' + b + ' segmentos seleccionados: los demás no están cargados — acérquese a la calle.',
             selSegsNone: 'Ningún segmento de esta calle está cargado en WME: acérquese y vuelva a intentarlo.',
             banVoie: 'Señalar a la BAN',
@@ -2393,6 +2401,8 @@
             hovProbSeg: (id, d) => 'Segmento probabile: ' + id + ' (' + d + ' m)',
             selSegs: n => 'Seleziona i segmenti (' + n + ')',
             selSegsTip: 'Seleziona in WME i segmenti che portano gli indirizzi di questa via',
+            copyName: 'Copia il nome',
+            copyNameTip: 'Copia il nome BAN della via, da incollare in WME (nuovo segmento, nome alternativo…)',
             selSegsPart: (a, b) => a + '/' + b + ' segmenti selezionati: gli altri non sono caricati — ingrandisci sulla via.',
             selSegsNone: 'Nessun segmento di questa via è caricato in WME: ingrandisci e riprova.',
             banVoie: 'Segnala alla BAN',
@@ -2903,6 +2913,8 @@
             hovProbSeg: (id, d) => 'Segmento provável: ' + id + ' (' + d + ' m)',
             selSegs: n => 'Selecionar os segmentos (' + n + ')',
             selSegsTip: 'Seleciona no WME os segmentos que levam os endereços desta rua',
+            copyName: 'Copiar o nome',
+            copyNameTip: 'Copia o nome BAN da rua para colar no WME (novo segmento, nome alternativo…)',
             selSegsPart: (a, b) => a + '/' + b + ' segmentos selecionados: os outros não estão carregados — aproxime da rua.',
             selSegsNone: 'Nenhum segmento desta rua está carregado no WME: aproxime e tente de novo.',
             banVoie: 'Reportar à BAN',
@@ -3413,6 +3425,8 @@
             hovProbSeg: (id, d) => 'Segmento provável: ' + id + ' (' + d + ' m)',
             selSegs: n => 'Selecionar os segmentos (' + n + ')',
             selSegsTip: 'Seleciona no WME os segmentos que levam as moradas desta rua',
+            copyName: 'Copiar o nome',
+            copyNameTip: 'Copia o nome BAN da rua para colar no WME (novo segmento, nome alternativo…)',
             selSegsPart: (a, b) => a + '/' + b + ' segmentos selecionados: os outros não estão carregados — aproxime-se da rua.',
             selSegsNone: 'Nenhum segmento desta rua está carregado no WME: aproxime-se e tente de novo.',
             banVoie: 'Comunicar à BAN',
@@ -3923,6 +3937,8 @@
             hovProbSeg: (id, d) => 'מקטע סביר: ' + id + ' (' + d + ' מ׳)',
             selSegs: n => 'בחירת המקטעים (' + n + ')',
             selSegsTip: 'בוחר ב-WME את המקטעים שנושאים את הכתובות של רחוב זה',
+            copyName: 'העתקת השם',
+            copyNameTip: 'מעתיק את שם ה-BAN של הרחוב להדבקה ב-WME (מקטע חדש, שם חלופי…)',
             selSegsPart: (a, b) => a + '/' + b + ' מקטעים נבחרו: האחרים אינם טעונים — יש להתקרב לרחוב.',
             selSegsNone: 'אף מקטע של רחוב זה אינו טעון ב-WME: יש להתקרב ולנסות שוב.',
             banVoie: 'דיווח ל-BAN',
@@ -8890,6 +8906,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         mail: '<rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M2 4.5l6 4.6 6-4.6" stroke="currentColor" stroke-width="1.5" fill="none"/>',
         flag: '<path d="M3.5 14.5V2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 2.5h8.5l-2 3 2 3H4z" fill="currentColor"/>',
         map: '<path d="M1.5 3.8l4-1.6 5 1.6 4-1.6v10l-4 1.6-5-1.6-4 1.6z M5.5 2.2v10 M10.5 3.8v10" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/>',
+        copie: '<rect x="5.5" y="5.5" width="8.5" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
         contour: '<path d="M2.5 5l5-3 6 3.5-1.5 7-7.5 1.5z" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.4 1.6" stroke-linejoin="round" fill="none"/>',
     };
     function boutonOutil(act, ico, libelle, aide, n, inactif, actif) {
@@ -9032,7 +9049,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
                     '<td class="num" title="' + esc(t('kHnRpp', v.hn, v.rpp)) + '">' + nb(v.presents) + '</td>' +
                     '<td class="num ecart ' + (gap ? 'ko' : 'ok') + '">' + (gap ? ltr('−' + nb(gap)) : '0') + '</td>' +
                     (cc ? celluleDelta((() => { const a = cc.data.voies.get(Core.normNom(v.nom) + '|' + (v.deleguee || '')); return a ? v.presents - a.presents : null; })(), dC) : '') + '</tr>';
-                if (ouvert) h += '<tr class="wbc-detail"><td colspan="' + nCol + '"><p class="wbc-voie-outils">' + boutonOutil('selvoie', 'select', t('selSegs', nb((v.segs || []).length)), t('selSegsTip'), (v.segs || []).length, !(v.segs || []).length) +
+                if (ouvert) h += '<tr class="wbc-detail"><td colspan="' + nCol + '"><p class="wbc-voie-outils">' + boutonOutil('selvoie', 'select', t('selSegs', nb((v.segs || []).length)), t('selSegsTip'), (v.segs || []).length, !(v.segs || []).length) + boutonOutil('copienom', 'copie', t('copyName'), t('copyNameTip')) +
                     (droitGeste('voie') ? boutonHn(v) + boutonCorrVoie(v) : '') + boutonBanVoie(v) + '</p>' +
                     (droitGeste('hn1') && vue.hnMsg && vue.hnMsg.i === i ? '<p class="wbc-hn-msg' + (vue.hnMsg.err ? ' erreur' : '') + '" role="status">' + (vue.hnMsg.enCours && hnEnCours ? roue(vue.hnMsg.txt) + ' ' : '') + esc(vue.hnMsg.txt) + '</p>' : '') + htmlFormes(v, i) +
                     (nSeulsManquants(v) || !v.manquants.length ? '<h4>' + esc(t('missingT')) +
@@ -9154,18 +9171,30 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
             t('copyAdr', nb(pres), nb(ban), pct(pres, ban)),
             t('copyCommunes', nb(ok.length), nb(d.communes.length), dateCourte(d.date || Date.now()))].join('\n');
     }
-    async function copierCouverture(bouton) {
-        const txt = resDep ? texteCouvDep(resDep) : '';
-        if (!txt) return;
-        let ok = false;
-        try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+    async function copierTexte(txt) {
+        try { await navigator.clipboard.writeText(txt); return true; } catch (e) {
             // Repli : sélection d'un champ caché (presse-papiers refusé hors geste, ou navigateur ancien).
             try {
                 const D = docPanneau(), z = D.createElement('textarea');
                 z.value = txt; z.style.position = 'fixed'; z.style.opacity = '0';
-                D.body.appendChild(z); z.select(); ok = D.execCommand('copy'); z.remove();
-            } catch (e2) { ok = false; }
+                D.body.appendChild(z); z.select({ preventScroll: true }); const ok = D.execCommand('copy'); z.remove();
+                return ok;
+            } catch (e2) { return false; }
         }
+    }
+    // 0.31.11 — Glenan56 (14/12/2026, MP Discord) : pour nommer un segment neuf, il copiait le nom de la voie dans la fenêtre au
+    // Ctrl+C, et la sélection se perdait au moindre rendu. Un clic copie le nom BAN tel qu'affiché ; rien n'est écrit dans WME.
+    async function copierNomVoie(bouton, nom) {
+        if (!nom) return;
+        const ok = await copierTexte(nom);
+        annoncer(ok ? t('copyDone') + '\u00a0: ' + nom : t('copyFail'));
+        statut(ok ? t('copyDone') + '\u00a0: «\u00a0' + nom + '\u00a0»' : t('copyFail'), !ok);
+        if (bouton && bouton.isConnected) { bouton.classList.toggle('on', ok); setTimeout(() => { if (bouton.isConnected) bouton.classList.remove('on'); }, 1500); }
+    }
+    async function copierCouverture(bouton) {
+        const txt = resDep ? texteCouvDep(resDep) : '';
+        if (!txt) return;
+        const ok = await copierTexte(txt);
         bouton.textContent = ok ? '✓ ' + t('copyDone') : t('copyFail');
         annoncer(ok ? t('copyDone') : t('copyFail'));
         setTimeout(() => { if (bouton.isConnected) bouton.innerHTML = LIB_COPIER; }, 2000);
@@ -10619,6 +10648,7 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
             else if (a === 'reprise') lancer(true);
             else if (a === 'replier') basculerRepli(!opts.replie);
             else if (a === 'copier') copierCouverture(act);
+            else if (a === 'copienom' && resultat && vue.ouverte != null && resultat.voies[vue.ouverte]) copierNomVoie(act, resultat.voies[vue.ouverte].nom);
             else if (a === 'taille') basculerTaille();
             else if (a === 'detacher') basculerDetache();
             else if (a === 'petite') petiteFenetre();
