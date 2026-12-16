@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.11
+// @version      0.31.13
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -4265,8 +4265,14 @@
         const motsNom = nom => !nom ? [] : sansOrdinal(nom).normalize('NFD').replace(/\p{Diacritic}/gu, '')
             .replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae')
             .replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+        // 0.31.13 — nombres en lettres = nombres en chiffres (décision de l'auteur, 16/12, Rosières-en-Santerre : BAN « Rue des 4 Épines »,
+        // WME « Rue des Quatre Épines »). Mots simples seulement : « un/une » sont des articles, les composés (« quatre-vingt »,
+        // « vingt et un ») restent tels quels, comme avant. Pour la pose, même garde que les titres : nom commun à deux voies BAN ⇒ graphie exacte.
+        const NOMBRES = { deux: '2', trois: '3', quatre: '4', cinq: '5', six: '6', sept: '7', huit: '8', neuf: '9', dix: '10', onze: '11',
+            douze: '12', treize: '13', quatorze: '14', quinze: '15', seize: '16', vingt: '20', trente: '30', quarante: '40', cinquante: '50',
+            soixante: '60', cent: '100', mille: '1000' };
         function normNom(nom) {
-            return motsNom(nom).map(m => ABREV[m] || m).join(' ');
+            return motsNom(nom).map(m => ABREV[m] || NOMBRES[m] || m).join(' ');
         }
         // 0.30.27 — audit du 26/11 (rang 43) : ABREV développe aussi des mots réels (« Rue du Lot » ⇒ « rue du lotissement ») et
         // deux voies BAN distinctes n'en faisaient qu'une. Les adresses BAN se regroupent sur le nom plié SANS abréviations ;
@@ -5183,7 +5189,7 @@
         const ABREV_TITRES = { st: 'saint', ste: 'sainte', mal: 'marechal', gal: 'general', pdt: 'president', dr: 'docteur', prof: 'professeur',
             cdt: 'commandant', cne: 'capitaine', lt: 'lieutenant', mgr: 'monseigneur', nd: 'notre dame' };
         // « N.-D. » donne deux mots, « n d » : ramenés à « nd » avant le développement.
-        const nomTitres = nom => motsNom(nom).join(' ').replace(/(^| )n d(?= |$)/g, '$1nd').split(' ').map(m => ABREV_TITRES[m] || m).join(' ');
+        const nomTitres = nom => motsNom(nom).join(' ').replace(/(^| )n d(?= |$)/g, '$1nd').split(' ').map(m => ABREV_TITRES[m] || NOMBRES[m] || m).join(' ');
         const ambigusParVoies = new WeakMap();
         function ambigusAbrev(voies) {
             if (!Array.isArray(voies)) return null;
@@ -5361,6 +5367,12 @@
             // 0.30.21 — audit du 26/11 : segment au nom BAN, à SEG_MAX_M, écarté pour sa seule VILLE (non vide) : la voie est là, sa
             // ville est à vérifier. Repli RPP interdit (le lot posait des RPP « nom BAN / commune » à côté d'elle, objet de mauvais type).
             const villeAutre = segs.filter(s => bonNom(s) && nomSouple(s.ville) && !villeHnOk(s.ville, commune) && !horsAgglo(s) && traceOk(s));
+            // 0.31.13 — Rosières-en-Santerre, Rue des 4 Épines (Glenan56, 15/12) : principal « Rue des Quatre Épines / Rosières »,
+            // alternatif « Rue des 4 Épines / Rosières » (nom BAN). La voie est là, EN agglomération, sous un autre nom principal ;
+            // elle n'était pas admise (le principal ne vaut pas le nom BAN) et la pose retombait sur « voie roulable d'un autre nom »
+            // ⇒ RPP « nom BAN / commune » à côté de la rue. Règle du 25/11 : voie présente sous un autre nom ⇒ la renommer, jamais de RPP.
+            const altEnAgglo = segs.filter(s => !bonNom(s) && villeHnOk(s.ville, commune) && !!altBan(s) && traceOk(s));
+            let aRenommer = '';
             const villesWme = new Set();
             // 0.28.10 — option « RPP en lot » (L6, par éditeur ; demandée par milkyway35, décision de l'auteur 20/11) : coupée, « Ajouter les
             // numéros » d'une voie ne pose que des numéros de segment, comme avant ; les RPP restent au « + », un par un.
@@ -5418,6 +5430,8 @@
                         // (il porte sa propre adresse), entrée sur cette voie ; en lot comme au « + ». Pas si la voie existe sous
                         // un nom à vérifier (0.30.14) : elle se renomme d'abord.
                         if (sousAutreNom) { ecartes.renommer++; continue; }
+                        const vAlt = altEnAgglo.find(s => distTrace(a.lon, a.lat, s.coords) <= SEG_MAX_M);
+                        if (vAlt) { ecartes.renommer++; aRenommer = aRenommer || vAlt.nom; continue; }
                         // 0.30.21 — audit du 26/11 (Ju2P0mme, Chemin du Calvaire) : point BAN hors de sa commune ⇒ pas de RPP « nom BAN /
                         // commune » sur le territoire voisin. Seulement ici : un numéro sur un segment admis reste posable.
                         if (a.horsCom != null) { ecartes.horsCom++; continue; }
@@ -5454,7 +5468,7 @@
                 vus.add(cle);
                 poses.push({ number, lon: a.lon, lat: a.lat, segmentId: best.id, adresse: a, rpp: alt ? { rue: alt.nom, ville: villeRpp(alt.ville) } : null });
             }
-            return { poses, ecartes, admis: admis.length, hors: horsA.length, refus, nomsVoie, villesWme: [...villesWme] };
+            return { poses, ecartes, admis: admis.length, hors: horsA.length, refus, nomsVoie, villesWme: [...villesWme], aRenommer };
         }
         // Segment où le « + » d'UN numéro poserait (même choix que planHn, doublons non comptés) ; rpp : la pose deviendrait un RPP.
         function segmentProbableHn(voie, a, commune, segs, voies) {
@@ -5465,10 +5479,16 @@
         function segsDesExistants(nomBan, voie, ids, segs, voies) {
             const deVoie = new Set(voie || []);
             const parId = new Map((segs || []).map(s => [s.id, s]));
+            const porteBan = s => memeNomVoie(s.nom, nomBan, voies) || (s.alts || []).some(a => memeNomVoie(a.nom, nomBan, voies));
+            // 0.31.12 — Avignon, Place Alexandre Farnèse (16/12) : voie sans segment à son nom ; le nom WME retenu près de ses numéros
+            // (Rue François 1er, statut « different ») rattachait ses segments à la voie ⇒ leurs 14-22 comptaient « existe » et le « + »
+            // taisait 16, 18, 20, 22. Un segment de la voie dont le nom principal est une AUTRE voie BAN (graphie souple exacte) ne prête
+            // plus ses numéros, sauf s'il porte aussi le nom BAN. Non chargé ou nom inconnu de la BAN : gardé, comme avant.
+            const autresBan = new Set((voies || []).map(v => v && v.nom ? nomSouple(v.nom) : '').filter(n => n && n !== nomSouple(nomBan)));
             return [...new Set((ids || []).concat((segs || []).map(s => s.id)))].filter(id => {
-                if (deVoie.has(id)) return true;
                 const s = parId.get(id);
-                return !!s && (memeNomVoie(s.nom, nomBan, voies) || (s.alts || []).some(a => memeNomVoie(a.nom, nomBan, voies)));
+                if (deVoie.has(id)) return !s || porteBan(s) || !autresBan.has(nomSouple(s.nom));
+                return !!s && porteBan(s);
             });
         }
         // 0.30.39 — suppression d'un objet ENREGISTRÉ (numéro « seg/num », RPP) faite dans WME : retenue si elle n'arrive pas dans les
@@ -7045,6 +7065,17 @@
     const hnDirect = new Map();           // segment → [{ num, pt }] enregistrés ; vidé à chaque enregistrement
     const DIRECT_RELIRE_MS = 4000;       // 2e relecture après un enregistrement
     let relireDirect = null;
+    // 0.31.13 — kpouer (16/12) : un numéro posé par WBC s'affichait « en double » sur le calque « BAN de la vue » : son point BAN
+    // restait dessous jusqu'à l'enregistrement, car ce calque lit les numéros ENREGISTRÉS (fetchHouseNumbers) et le SDK ne rend pas un
+    // numéro en attente (mesuré dans WME 2.385 : ni getById, ni relecture). WBC retient donc ses propres poses en attente (identifiant
+    // connu seulement) ; le calque les compte et se redessine aussitôt. Annulée (objet retiré) ⇒ oubliée ; enregistrée ⇒ la relecture du
+    // serveur prend le relais.
+    const posesLocales = new Map();
+    function noterPoseLocale(id, seg, number, lon, lat) {
+        if (id == null) return;
+        posesLocales.set(String(id), { seg: Number(seg), num: Core.normNum(number), pt: [lon, lat] });
+        demanderDirect(true);   // sans calque affiché, majDirect s'arrête aussitôt (directVoulu)
+    }
     async function numerosWme(ext) {
         const dLat = DIRECT_AUTOUR, dLon = dLat / Math.cos((ext[1] + ext[3]) / 2 * Math.PI / 180);
         const dans = (x, y) => x >= ext[0] - dLon && x <= ext[2] + dLon && y >= ext[1] - dLat && y <= ext[3] + dLat;
@@ -7058,9 +7089,10 @@
             lot.forEach(id => hnDirect.set(id, []));
             for (const h of r || []) if (hnDirect.has(h.segmentId)) hnDirect.get(h.segmentId).push({ num: Core.normNum(h.number), pt: (h.geometry && h.geometry.coordinates) || null });
         }
-        const out = [];
+        const out = [], locales = new Map();
+        for (const x of posesLocales.values()) { const l = locales.get(x.seg); if (l) l.push(x); else locales.set(x.seg, [x]); }
         for (const sg of segs) {
-            const l = hnDirect.get(sg.id) || [];
+            const l = (hnDirect.get(sg.id) || []).concat(locales.get(Number(sg.id)) || []);
             if (!l.length) continue;
             const noms = new Set();
             try {
@@ -7796,7 +7828,7 @@
 #wbc-fab-wrap:hover { box-shadow: 0 3px 10px rgba(0,0,0,.4); }
 #wbc-fab-btn { background: none; border: none; padding: 0; margin: 0; cursor: inherit; display: flex; align-items: center;
     justify-content: center; width: 100%; height: 100%; border-radius: 50%; }
-#wbc-fab-btn.actif { background: #e3f2fd; }
+#wbc-fab-btn.actif { background: #e3f2fd; box-shadow: inset 0 0 0 2px var(--wbc-blue-dk); }
 #wbc-fab-btn { position: relative; }
 #wbc-fab-btn.wbc-occupe svg { animation: wbc-roue 1.1s linear infinite; }
 #wbc-fab-btn.wbc-echec::after { content: '!'; position: absolute; top: -3px; inset-inline-end: -3px; width: 15px; height: 15px; border-radius: 50%;
@@ -8196,7 +8228,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-memo-nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .wbc-chip-x { flex-shrink: 0; width: 22px; height: 22px; padding: 0; border: 1px solid var(--wbc-border); border-radius: 50%; background: #fff;
     color: var(--wbc-text2); font-size: 10px; cursor: pointer; }
-.wbc-chip-x:hover { background: #e53935; border-color: #e53935; color: #fff; }
+.wbc-chip-x:hover { background: #d32f2f; border-color: #d32f2f; color: #fff; }   /* 0.31.13 : #e53935 = 4,26:1 sous le blanc ; #d32f2f = 4,98:1 */
 .wbc-extra { margin-top: 10px; border: 1px solid var(--wbc-border); border-radius: 8px; }
 .wbc-extra summary { padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; background: var(--wbc-bg); border-radius: 8px; }
 .wbc-extra[open] summary { border-radius: 8px 8px 0 0; }
@@ -9962,7 +9994,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     }
 
 
-    // >>> DSX-DOCK 1.0.9 — rangement partagé des boutons de carte des scripts de DrSlump34.
+    // >>> DSX-DOCK 1.0.10 — rangement partagé des boutons de carte des scripts de DrSlump34.
     // Copie IDENTIQUE dans chaque script (source : Projets/DSX-Dock/dsx-dock.js ; contrôle :
     // node Projets/DSX-Dock/verifier-copies.js). Ne pas modifier ici : modifier la source, puis recopier.
     //
@@ -9976,7 +10008,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     //  - Le VRAI élément est déplacé, jamais recréé : ses écouteurs suivent.
     //  - Priorité pour rester visible : actif, puis épinglé (📌 dans le panneau), puis ordre fixe (identifiant).
     const dsxDock = (() => {
-        const V = '1.0.9';
+        const V = '1.0.10';
         const cmp = (a, b) => {
             const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
             for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0 ? -1 : 1; }
@@ -10070,6 +10102,14 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) .overlay
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { background: rgba(138,180,248,.24) !important; }
 html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
 html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { background: #394457 !important; }
+/* 1.0.10 — Bouton « en cours d'usage » : un ANNEAU en plus du fond teinté. Le fond seul ne se distinguait presque pas
+   (#e3f2fd sur blanc : 1,14:1) ; charte commune des scripts, décision de l'auteur du 15/12/2026. Couleur par thème. */
+html[data-wme-studio], html[wz-theme="dark"] { --dsx-anneau: #1565c0; }
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]), html[wz-theme="dark"]:not([data-wme-studio]) { --dsx-anneau: #8ab4f8; }
+html:is([data-wme-studio], [wz-theme="dark"]) .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
+html:is([data-wme-studio], [wz-theme="dark"]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { box-shadow: inset 0 0 0 2px var(--dsx-anneau) !important; }
+html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
+html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { box-shadow: inset 0 0 0 2px var(--dsx-anneau), var(--wme-studio-shadow, 0 2px 6px rgba(0,0,0,.3)) !important; }
 /* 1.0.7 — Dans le panneau « ⋯ », les icônes sont posées à plat, sans fond ni ombre, quel que soit le script :
    Magic Wand et Data Layers y gardaient leur carré blanc (vu le 12/12/2026). */
 #dsx-panneau [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2), #dsx-panneau [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2) > button { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
@@ -10836,6 +10876,9 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
     const nomOkHn = v => v.statutNom === 'identique' || v.statutNom === 'alternatif' || !!(v.apercuHn && v.apercuHn.rpp);
     // 0.30.14 — voie présente sous un nom à vérifier : dire de la renommer (aucun RPP ne sera créé à sa place).
     const motifNomHn = v => Core.voieSousAutreNom(v) && v.nomWme ? t('ajHnRenommer', v.nomWme, v.nom) : t('ajHnNoName');
+    // 0.31.13 — nom à remplacer : celui que la pose a trouvé (nom BAN seulement en alternatif ⇒ le PRINCIPAL du segment), sinon le nom WME
+    // retenu ; pour le statut « alternatif », nomWme est le nom BAN lui-même (« renommer X en X »), c'est le principal qu'il faut dire.
+    const nomARenommer = (v, plan) => (plan && plan.aRenommer) || (v.statutNom === 'alternatif' ? v.nomPrincipal : v.nomWme) || '—';
     function voieSuivante() {
         if (!resultat) return -1;
         const code = resultat.commune.code;
@@ -12001,6 +12044,7 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
                         n++;
                         inscrire(p, false, idPose);
                         p.adresse.hnId = idPose;
+                        noterPoseLocale(idPose, p.segmentId, p.number, p.lon, p.lat);
                     }
                     p.adresse.hnPose = true;
                     p.adresse.hnSeg = p.segmentId;
@@ -12020,7 +12064,7 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
                     const e = plan.ecartes, num = Core.numeroHn(seule.brut);
                     if (suggRetiree) msg = [t('suggAttente'), true];
                     else if (quotaVide) msg = [t('ajHnQuota', heureCourte(quotaFrais().libre)), true];
-                    else if (e.renommer) msg = [t('ajHnRenommer', v.nomWme || '—', v.nom), true];
+                    else if (e.renommer) msg = [t('ajHnRenommer', nomARenommer(v, plan), v.nom), true];
                     else if (e.ville) msg = [t('ajHnVille', villesTxt(), v.nom, commune), true];
                     else if (e.horsCom) msg = [t('ajHnHorsCom', nb(e.horsCom)), true];
                     else if (!admisTotal) msg = [t('ajHnNoSeg') + msgAlt(), true];
@@ -12047,11 +12091,11 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
                     if (refusRappel) { statut(''); return; }
                     log('zone ' + z.lon.toFixed(5) + ',' + z.lat.toFixed(5) + ' (' + z.adresses.length + ' adresses) : ' + pz.poses.length + ' posé(s)');
                 }
-                plan = { ecartes: Object.assign({}, plan.ecartes, { loin: restantes().filter(a => !a.hnPose).length }) };
+                plan = { ecartes: Object.assign({}, plan.ecartes, { loin: restantes().filter(a => !a.hnPose).length }), aRenommer: plan.aRenommer };
                 plan.ecartes.existe = 0; plan.ecartes.quota = 0;
             }
             // Sans segment admis, une pose a pu partir en RPP « nom BAN / commune » : le bilan de la pose l'emporte alors.
-            if (!admisTotal && !(n + nRpp)) { msg = [plan.ecartes.renommer ? t('ajHnRenommer', v.nomWme || '—', v.nom) : nVille ? t('ajHnVille', villesTxt(), v.nom, commune) : t('ajHnNoSeg') + msgAlt(), true]; return; }
+            if (!admisTotal && !(n + nRpp)) { msg = [plan.ecartes.renommer ? t('ajHnRenommer', nomARenommer(v, plan), v.nom) : nVille ? t('ajHnVille', villesTxt(), v.nom, commune) : t('ajHnNoSeg') + msgAlt(), true]; return; }
             const e = plan.ecartes, ecartes = seule ? 0 : e.existe + e.suffixe + e.format + e.loin;
             const coupe = !seule && e.quota ? ' ' + t('ajHnCut', nb(e.quota), heureCourte(quotaFrais().libre)) : '';
             msg = [(critiques.length ? t('ajRppCrit', critiques.join(' · ')) + ' ' : '') +
@@ -12269,6 +12313,7 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
                     await DM.HouseNumbers.addHouseNumber({ number, point: { type: 'Point', coordinates: [lon, lat] }, segmentId: cible.id });
                     // 0.30.38 — identifiant retenu comme pour « + » : sans lui, le journal ne compte pas ce numéro comme présent.
                     if (hnAjout.n === nA + 1 && idHnEnAttente(hnAjout.id)) idHn = hnAjout.id;
+                    noterPoseLocale(idHn, cible.id, number, lon, lat);
                     if (suggSeg) {
                         await new Promise(r => setTimeout(r, 400));
                         const apres = await enAttente();
@@ -13101,22 +13146,39 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
     // seuls ceux que WBC a cochés sont décochés (un réglage changé entre-temps par l'éditeur est laissé tel quel).
     const CALQUES_WME = ['layer-switcher-group_places', 'layer-switcher-item_residential_places', 'layer-switcher-item_house_numbers'];
     let calquesCoches = null;
+    // 0.31.13 — le SDK d'abord : LayerSwitcher.setWMELayerVisibility (SDK 2.383, WME v2.385) coche le groupe « Lieux » et les
+    // numéros de rue ET charge les lieux (mesuré le 16/12/2026 : 0 lieu, puis 205 en 1,5 s). Les lieux résidentiels n'ont pas de
+    // nom dans le SDK : leur case reste cliquée. Clic aussi en secours si le SDK refuse (version plus ancienne).
+    const CALQUES_SDK = { 'layer-switcher-group_places': 'places', 'layer-switcher-item_house_numbers': 'houseNumbers' };
+    async function calqueWmeAllume(id) {
+        const nom = CALQUES_SDK[id];
+        if (nom) { try { return (await sdk.LayerSwitcher.getWMELayerVisibility({ layerName: nom })) === true; } catch (e) { } }
+        const el = repereWme('calque ' + id, document.getElementById(id));
+        return el ? !!el.checked : null;
+    }
+    async function basculerCalqueWme(id, allumer) {
+        const nom = CALQUES_SDK[id];
+        if (nom) { try { await sdk.LayerSwitcher.setWMELayerVisibility({ layerName: nom, isVisible: allumer }); return true; } catch (e) { log('calque ' + nom + ' (SDK) : ' + e.message); } }
+        const el = document.getElementById(id);
+        if (!el) return false;
+        if (el.checked !== allumer) { try { el.click(); } catch (e) { log('calque ' + id + ' : ' + e.message); } }
+        return el.checked === allumer;
+    }
     function afficherCalquesWme() {
         if (calquesCoches) return;
-        calquesCoches = [];
-        for (const id of CALQUES_WME) {
-            const el = repereWme('calque ' + id, document.getElementById(id));
-            if (!el || el.checked) continue;
-            try { el.click(); if (el.checked) calquesCoches.push(id); } catch (e) { log('calque ' + id + ' : ' + e.message); }
-        }
+        const coches = calquesCoches = [];
+        (async () => {
+            for (const id of CALQUES_WME) {
+                if ((await calqueWmeAllume(id)) !== false) continue;
+                if (await basculerCalqueWme(id, true)) coches.push(id);
+            }
+        })().catch(e => log('calques : ' + e.message));
     }
     function rendreCalquesWme() {
         if (!calquesCoches) return;
-        for (const id of calquesCoches.slice().reverse()) {
-            const el = document.getElementById(id);
-            if (el && el.checked) { try { el.click(); } catch (e) { log('calque ' + id + ' : ' + e.message); } }
-        }
+        const aRendre = calquesCoches.slice().reverse();
         calquesCoches = null;
+        (async () => { for (const id of aRendre) if ((await calqueWmeAllume(id)) === true) await basculerCalqueWme(id, false); })().catch(e => log('calques : ' + e.message));
     }
     window.addEventListener('pagehide', rendreCalquesWme);
     function ouvrirFenetre(prendreFocus) {
@@ -13852,6 +13914,39 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
                 const [h, s, l] = ROLE[role](...tsl(c));
                 return ecrit(h, s, l, c[3]);
             });
+        // 0.31.13 — garde-fou de contraste (remarque des Guillaume, 16/12 : pastille « quota bas » illisible en sombre, mesurée
+        // 1,34:1). Un fond saturé reste clair (orange #ffb74d, l 65 %) mais son texte foncé (#3e2723) était inversé en quasi-blanc.
+        // Règle qui pose fond ET texte en couleurs littérales : si le couple converti tombe sous 4,5:1, le texte prend, parmi
+        // l'original, le converti, le blanc et le gris foncé de WME, celui qui contraste le mieux avec le fond converti.
+        const rgbDe = (m) => {
+            m = String(m || '').trim().replace(/^var\((--[\w-]+)(?:,[^()]*)?\)$/, (x, n) => VARS[n] || x);
+            if (/^#[0-9a-fA-F]{3,8}$/.test(m)) return hex(m);
+            if (m === 'white') return [255, 255, 255, 1];
+            if (m === 'black') return [0, 0, 0, 1];
+            const p = /^rgba?\(([^)]*)\)$/.exec(m);
+            if (!p) return null;
+            const n = p[1].match(/[\d.]+/g).map(Number);
+            return [n[0], n[1], n[2], n.length > 3 ? n[3] : 1];
+        };
+        const tslRgb = (h, s, l) => {
+            s /= 100; l /= 100;
+            const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+            const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+            return [f(0) * 255, f(8) * 255, f(4) * 255];
+        };
+        const luminance = ([r, g, b]) => {
+            const v = (x) => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); };
+            return .2126 * v(r) + .7152 * v(g) + .0722 * v(b);
+        };
+        const contraste = (a, b) => { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+        const texteLisible = (st) => {
+            const cb = rgbDe(st.getPropertyValue('background-color') || st.getPropertyValue('background')), cf = rgbDe(st.getPropertyValue('color'));
+            if (!cb || !cf || cb[3] < 1 || cf[3] < 1) return null;
+            const fond = tslRgb(...ROLE.fond(...tsl(cb))), conv2 = tslRgb(...ROLE.texte(...tsl(cf)));
+            if (contraste(fond, conv2) >= 4.5) return null;
+            const choix = [cf.slice(0, 3), conv2, [255, 255, 255], [32, 33, 36]].sort((a, b) => contraste(fond, b) - contraste(fond, a))[0];
+            return `rgb(${choix.map(x => Math.round(x)).join(',')})`;
+        };
         const ROLES = {
             color: 'texte', fill: 'texte', 'caret-color': 'texte', 'text-decoration-color': 'texte',
             'background-color': 'fond', 'background-image': 'fond',
@@ -13905,6 +14000,8 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
                     decl.push(`${p}: ${conv(v, ro)} !important`);
                 }
                 if (!decl.length) continue;
+                const lisible = texteLisible(r.style);
+                if (lisible) for (let i = 0; i < decl.length; i++) if (/^color:/.test(decl[i])) decl[i] = `color: ${lisible} !important`;
                 const sels = coupe(r.selectorText);
                 const racine = sels.some(s => /^(:root|html)$/.test(s));
                 const autres = sels.filter(s => !/^(:root|html)\b/.test(s));   // les règles « WME Studio » (html:is…) restent à part
@@ -13931,7 +14028,7 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
             `html.${C} :is(#${P}-ov .${P}-hdr-btn:focus-visible, #${P}-rappel .${P}-rp-tete :focus-visible) { outline-color: var(--${P}-hdr-fg) !important; }`,
             `html.${C} #${P}-ov.detache${PORTEE} { border: 0 !important; }`,
             `html.${C}-wme #${P}-fab-wrap${PORTEE} { background: #3c4043 !important; }`,
-            `html.${C}-wme #${P}-fab-btn.actif${PORTEE} { background: #394457 !important; }`,
+            `html.${C}-wme #${P}-fab-btn.actif${PORTEE} { background: #394457 !important; box-shadow: inset 0 0 0 2px #8ab4f8 !important; }`,
         );
         return lignes.join('\n');
     };
@@ -13983,7 +14080,8 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
             // Un numéro qu'on vient d'enregistrer n'était pas dans la relecture d'avant : relire, pour le voir cerclé. Le serveur
             // peut répondre avant d'avoir pris l'ajout en compte, et la relecture est gardée jusqu'à l'enregistrement suivant :
             // relire tout de suite, puis encore après DIRECT_RELIRE_MS (Glenan56, 16/11).
-            sdk.Events.on({ eventName: 'wme-save-finished', eventHandler: () => {
+            sdk.Events.on({ eventName: 'wme-save-finished', eventHandler: r => {
+                if (r && r.success) posesLocales.clear();
                 hnDirect.clear(); demanderDirect(true);
                 clearTimeout(relireDirect);
                 relireDirect = setTimeout(() => { hnDirect.clear(); demanderDirect(true); }, DIRECT_RELIRE_MS);
@@ -14017,7 +14115,16 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
         };
         const editeurConnu = attendreEditeur();
         editeurConnu.then(lireDroitChamp).then(v => { droitChamp = v; if (v) rendre(); });
-        editeurConnu.then(lireDroits).then(() => {
+        editeurConnu.then(lireDroits).then(async () => {
+            // 0.31.13 — Yopinet (16/12) : « le bouton d'ajout des numéros, en masse ou unitairement, n'est pas présent », revenu en
+            // coupant ses autres scripts. Les droits étaient lus UNE fois, après 60 s d'attente du profil au plus : une WME lente
+            // (beaucoup de scripts) rendait encore un pseudo vide, droits « non », et les « + » ne revenaient jamais. Éditeur encore
+            // inconnu ⇒ relu toutes les 5 s pendant 10 min ; dès qu'il est connu, droits relus et gestes montrés.
+            for (let k = 0; k < 120 && !droitGeste('hn1') && !rangTropBas; k++) {
+                const p = await _hp();
+                if (p.n >= 0 && p.nom) { if (k) { await lireDroits(); log('droits relus, éditeur connu après ' + (k * 5) + ' s de plus'); } break; }
+                await new Promise(r => setTimeout(r, 5000));
+            }
             document.querySelectorAll('#wbc-sidebar [data-rangbas]').forEach(e => { e.hidden = !rangTropBas; });
             if (!droitGeste('hn1')) return;
             document.querySelectorAll('#wbc-sidebar [data-hn]').forEach(e => { e.hidden = false; });
@@ -14068,7 +14175,7 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
                 if (e && e.dataModelName === 'segmentHouseNumbers') for (const id of e.objectIds || []) if (idHnEnAttente(id)) hnVivants.add(String(id));
             } });
             sdk.Events.on({ eventName: 'wme-data-model-objects-removed', eventHandler: e => {
-                if (e && e.dataModelName === 'segmentHouseNumbers') for (const id of e.objectIds || []) hnVivants.delete(String(id));
+                if (e && e.dataModelName === 'segmentHouseNumbers') for (const id of e.objectIds || []) { hnVivants.delete(String(id)); if (posesLocales.delete(String(id)) && pointsDirect.length) demanderDirect(); }
                 if (e && (e.dataModelName === 'segmentHouseNumbers' || e.dataModelName === 'venues' || e.dataModelName === 'segments')) noterSuppressions(e).catch(x => log('suppressions : ' + x.message));
             } });
             for (const ev of ['wme-map-move-end', 'wme-map-zoom-changed']) sdk.Events.on({ eventName: ev, eventHandler: () => { dernierMouvement = Date.now(); } });
