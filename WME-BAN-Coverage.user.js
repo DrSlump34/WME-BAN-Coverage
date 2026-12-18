@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.14
+// @version      0.31.15
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -7895,16 +7895,23 @@
         return !vs.some(v => bbox[0] >= v.bbox[0] - m && bbox[2] <= v.bbox[2] + m && bbox[1] >= v.bbox[1] - m && bbox[3] <= v.bbox[3] + m);
     }
     function refusCarteFigee() { log('carte retenue : correction(s) « ↻ » en attente sur une autre voie'); statut(t('corrCarteFigee'), true); }
+    // 0.31.15 — auteur (02/12) : une voie de une ou deux adresses a une emprise minuscule et le cadrage montait au zoom 21-22 :
+    // trop près, rien à y gagner, et l'imagerie satellite ne s'affiche plus. Tout cadrage de WBC s'arrête au zoom 19, même si
+    // l'éditeur était déjà plus près. Les recentrages qui gardent le zoom choisi (Math.max(17|18, zoom actuel)) ne passent pas ici.
+    const ZOOM_CADRAGE_MAX = 19;
+    async function plafonnerZoom() {
+        try { if (Number(await sdk.Map.getZoomLevel()) > ZOOM_CADRAGE_MAX) await sdk.Map.setZoomLevel({ zoomLevel: ZOOM_CADRAGE_MAX }); } catch (e) { }
+    }
     async function cadrer(bbox) {
         if (horsVoiesEnCorrection(bbox)) { refusCarteFigee(); return false; }
         try {
             const zone = zoneVisible(), ext = await sdk.Map.getMapExtent(), zoom = await sdk.Map.getZoomLevel();
-            if (!zone || !ext) { await sdk.Map.zoomToExtent({ bbox }); return true; }
-            const c = cadrageVisible(bbox, zone, ext, zoom, 3, 22);
+            if (!zone || !ext) { await sdk.Map.zoomToExtent({ bbox }); await plafonnerZoom(); return true; }
+            const c = cadrageVisible(bbox, zone, ext, zoom, 3, ZOOM_CADRAGE_MAX);
             await sdk.Map.setMapCenter({ lonLat: { lon: c.lon, lat: c.lat }, zoomLevel: c.zoom });
         } catch (er) {
             log('cadrage : ' + er.message);
-            try { await sdk.Map.zoomToExtent({ bbox }); } catch (e2) { }
+            try { await sdk.Map.zoomToExtent({ bbox }); await plafonnerZoom(); } catch (e2) { }
         }
         return true;
     }
