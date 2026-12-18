@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.13
+// @version      0.31.14
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -524,6 +524,7 @@
             corrTroncon: n => 'Long street: ' + n + (un1(n) ? ' number is' : ' numbers are') + ' outside this area. Save, then click “↻” again for the rest.',
             corrTronconAttente: 'Corrections “↻” of this street are waiting: save them, then click “↻” again for the rest.',
             corrSegDecharge: l => 'WME unloaded the segment of a pending WBC edit (' + l + '): go back to that area before saving, or save area by area.',
+            corrSaveRetenu: l => 'Save held back by WBC: WME unloaded the segment of pending “↻” corrections (' + l + ') and the save would crash. The map goes back to it: click Save again in a few seconds.',
             tagHnTrouves: n => 'Numbers of this street (' + n + ') — “⇄” to an RPP',
             tagHnGoTip: 'Centre the map on this number.',
             corrNone: l => 'No number corrected' + (l ? ': ' + l : '') + '.',
@@ -1036,6 +1037,7 @@
             corrTroncon: n => 'Voie longue\u00a0: ' + n + (un(n) ? ' numéro est' : ' numéros sont') + ' hors de cette zone. Enregistrez, puis recliquez sur «\u00a0↻\u00a0» pour la suite.',
             corrTronconAttente: 'Des corrections «\u00a0↻\u00a0» de cette voie attendent\u00a0: enregistrez-les, puis recliquez sur «\u00a0↻\u00a0» pour la suite.',
             corrSegDecharge: l => 'WME a déchargé le segment d’une modification WBC en attente (' + l + ')\u00a0: revenez sur cette zone avant d’enregistrer, ou enregistrez zone par zone.',
+            corrSaveRetenu: l => 'Enregistrement retenu par WBC\u00a0: WME a déchargé le segment de corrections «\u00a0↻\u00a0» en attente (' + l + ') et l’enregistrement planterait. La carte y revient\u00a0: recliquez sur Enregistrer dans quelques secondes.',
             tagHnTrouves: n => 'Numéros de cette voie (' + n + ') — «\u00a0⇄\u00a0» en RPP',
             tagHnGoTip: 'Centrer la carte sur ce numéro.',
             corrNone: l => 'Aucun numéro corrigé' + (l ? '\xa0: ' + l : '') + '.',
@@ -1548,6 +1550,7 @@
             corrTroncon: n => 'Lange Straße: ' + n + ' Nummer(n) außerhalb dieses Bereichs. Speichern, dann erneut auf „↻“ klicken für den Rest.',
             corrTronconAttente: 'Korrekturen „↻“ dieser Straße warten: speichern, dann erneut auf „↻“ klicken für den Rest.',
             corrSegDecharge: l => 'WME hat das Segment einer offenen WBC-Änderung entladen (' + l + '): vor dem Speichern zu diesem Bereich zurückkehren oder bereichsweise speichern.',
+            corrSaveRetenu: l => 'Speichern von WBC zurückgehalten: WME hat das Segment offener „↻“-Korrekturen entladen (' + l + '), das Speichern würde abstürzen. Die Karte kehrt dorthin zurück: in einigen Sekunden erneut auf Speichern klicken.',
             tagHnTrouves: n => 'Nummern dieser Straße (' + n + ') — „⇄“ zu RPP',
             tagHnGoTip: 'Karte auf diese Nummer zentrieren.',
             corrNone: l => 'Keine Nummer korrigiert' + (l ? ': ' + l : '') + '.',
@@ -2060,6 +2063,7 @@
             corrTroncon: n => 'Calle larga: ' + n + ' número(s) fuera de esta zona. Guarde y vuelva a pulsar «↻» para el resto.',
             corrTronconAttente: 'Hay correcciones «↻» de esta calle pendientes: guárdelas y vuelva a pulsar «↻» para el resto.',
             corrSegDecharge: l => 'WME descargó el segmento de una edición de WBC pendiente (' + l + '): vuelva a esa zona antes de guardar, o guarde zona por zona.',
+            corrSaveRetenu: l => 'Guardado retenido por WBC: WME descargó el segmento de correcciones «↻» pendientes (' + l + ') y el guardado fallaría. El mapa vuelve allí: haga clic de nuevo en Guardar en unos segundos.',
             tagHnTrouves: n => 'Números de esta calle (' + n + ') — «⇄» a RPP',
             tagHnGoTip: 'Centrar el mapa en este número.',
             corrNone: l => 'Ningún número corregido' + (l ? ': ' + l : '') + '.',
@@ -2572,6 +2576,7 @@
             corrTroncon: n => 'Strada lunga: ' + n + ' numero/i fuori da questa zona. Salva, poi clicca di nuovo «↻» per il resto.',
             corrTronconAttente: 'Correzioni «↻» di questa strada in attesa: salvale, poi clicca di nuovo «↻» per il resto.',
             corrSegDecharge: l => 'WME ha scaricato il segmento di una modifica WBC in attesa (' + l + '): torna su quella zona prima di salvare, o salva zona per zona.',
+            corrSaveRetenu: l => 'Salvataggio trattenuto da WBC: WME ha scaricato il segmento di correzioni «↻» in attesa (' + l + ') e il salvataggio andrebbe in errore. La mappa torna lì: fai di nuovo clic su Salva tra qualche secondo.',
             tagHnTrouves: n => 'Numeri di questa via (' + n + ') — «⇄» in RPP',
             tagHnGoTip: 'Centra la mappa su questo numero.',
             corrNone: l => 'Nessun numero corretto' + (l ? ': ' + l : '') + '.',
@@ -3084,6 +3089,7 @@
             corrTroncon: n => 'Rua longa: ' + n + ' número(s) fora desta área. Salve e clique de novo em “↻” para o resto.',
             corrTronconAttente: 'Há correções “↻” desta rua pendentes: salve-as e clique de novo em “↻” para o resto.',
             corrSegDecharge: l => 'O WME descarregou o segmento de uma edição do WBC pendente (' + l + '): volte a essa área antes de salvar, ou salve área por área.',
+            corrSaveRetenu: l => 'Salvamento retido pelo WBC: o WME descarregou o segmento de correções “↻” pendentes (' + l + ') e o salvamento travaria. O mapa volta para lá: clique em Salvar de novo em alguns segundos.',
             tagHnTrouves: n => 'Números desta rua (' + n + ') — “⇄” para RPP',
             tagHnGoTip: 'Centralizar o mapa neste número.',
             corrNone: l => 'Nenhum número corrigido' + (l ? ': ' + l : '') + '.',
@@ -3596,6 +3602,7 @@
             corrTroncon: n => 'Rua longa: ' + n + ' número(s) fora desta zona. Grave e clique de novo em «↻» para o resto.',
             corrTronconAttente: 'Há correções «↻» desta rua pendentes: grave-as e clique de novo em «↻» para o resto.',
             corrSegDecharge: l => 'O WME descarregou o segmento de uma edição do WBC pendente (' + l + '): volte a essa zona antes de guardar, ou guarde zona a zona.',
+            corrSaveRetenu: l => 'Gravação retida pelo WBC: o WME descarregou o segmento de correções “↻” pendentes (' + l + ') e a gravação falharia. O mapa volta para lá: clique de novo em Guardar dentro de alguns segundos.',
             tagHnTrouves: n => 'Números desta rua (' + n + ') — «⇄» para RPP',
             tagHnGoTip: 'Centrar o mapa neste número.',
             corrNone: l => 'Nenhum número corrigido' + (l ? ': ' + l : '') + '.',
@@ -4108,6 +4115,7 @@
             corrTroncon: n => 'רחוב ארוך: ' + (un1(n) ? 'מספר אחד נמצא' : n + ' מספרים נמצאים') + ' מחוץ לאזור הזה. שמרו, ואז לחצו שוב על ↻ להמשך.',
             corrTronconAttente: 'תיקוני ↻ של רחוב זה ממתינים: שמרו אותם, ואז לחצו שוב על ↻ להמשך.',
             corrSegDecharge: l => 'WME פרק את המקטע של עריכת WBC ממתינה (' + l + '): חזרו לאזור הזה לפני השמירה, או שמרו אזור אחר אזור.',
+            corrSaveRetenu: l => 'WBC עיכב את השמירה: WME פרק את המקטע של תיקוני ↻ ממתינים (' + l + ') והשמירה הייתה קורסת. המפה חוזרת אליו: לחצו שוב על שמירה בעוד כמה שניות.',
             tagHnTrouves: n => 'מספרי הרחוב (' + n + ') — „⇄” ל-RPP',
             tagHnGoTip: 'מרכזו את המפה על מספר זה.',
             corrNone: l => 'לא תוקן אף מספר' + (l ? ': ' + l : '') + '.',
@@ -6784,12 +6792,109 @@
             if (hnEnCours || !resultat || !resultat.voies.some(v => v.adresses.some(x => x.corrPose || x.hnPose))) return;
             const dech = await correctionsDechargees();
             if (!dech.length) return;
+            // 0.31.14 (relecture) : second relevé pour la retenue, au cas où WME ne signalerait pas un segment modifié déchargé.
+            dech.forEach(x => { if (x.a.corrPose && !x.a.corrRpp) segmentsRetires.add(String(x.seg)); });
             log('modifications WBC en attente sur un segment non chargé : ' + [...new Set(dech.map(x => x.seg))].join(', '));
             // 0.30.35 — « ↻ » sur un segment déchargé : l'enregistrement plante (mesuré en lot, 28/11) ⇒ dit dans WBC, pas seulement
             // dans la console. Les poses « + » restent en console (enregistrées malgré tout, mesuré le 27/11).
             const dCorr = dech.filter(x => x.a.corrPose);
             if (dCorr.length) statut(t('corrSegDecharge', [...new Set(dCorr.map(x => x.seg))].join(', ')), true);
         }, 800);
+    }
+    // 0.31.14 — Mike_2985 (17/12, Aizenay, Rue de la Roche, Edge, WBC 0.31.13) : l'avertissement « segment déchargé » était affiché,
+    // l'enregistrement a quand même été lancé ⇒ « missing segment: 396461618 », « Un problème est survenu ». Le clic sur
+    // « Enregistrer » (bouton #save-button ou Ctrl+S) est désormais RETENU tant qu'une correction « ↻ » d'un NUMÉRO attend sur un
+    // segment que WME a déchargé, et la carte revient sur ce segment pour que WME le recharge (survol compris, voir plus bas).
+    // Contrôle SYNCHRONE (un clic ne se retient qu'avant toute attente ; le SDK de WBC, en mode async, rend des promesses) : les
+    // segments déchargés sont relevés par les événements du modèle — MESURÉ le 18/12 (WME v2.385, Aizenay) : carte déplacée de
+    // 11 km ⇒ « wme-data-model-objects-removed » pour les 125 segments déchargés (identifiants numériques), « added » pour les 27
+    // chargés. Un segment rechargé sort du relevé ; un relevé absent (événements indisponibles) ne retient rien.
+    // Les RPP « ↻ » (lieux, sans segment) et les poses « + » ne retiennent rien (poses enregistrées malgré tout, mesuré le 27/11).
+    // Pas de blocage durable (relecture du 18/12 au soir) : 8 s après chaque retenue, un segment relevé est levé s'il est chargé
+    // dans WME, ou s'il reste absent alors que sa correction est à l'écran au zoom 16 ou plus (segment coupé, fusionné ou
+    // supprimé par l'éditeur après le « ↻ » : aucun « added » ne viendra pour lui).
+    const segmentsRetires = new Set();
+    function noterSegmentsModele(e, retires) {
+        if (!e || e.dataModelName !== 'segments' || !e.objectIds) return;
+        if (!retires) { for (const id of e.objectIds) segmentsRetires.delete(String(id)); return; }
+        // Seuls les segments qui portent une correction « ↻ » en attente : sans correction, le relevé reste vide et la
+        // retenue ne coûte rien aux mouvements du pointeur (relecture du 18/12 au soir).
+        if (!resultat) return;
+        const enAttente = new Set();
+        for (const v of resultat.voies) for (const a of v.adresses) if (a.corrPose && !a.corrRpp && a.corrSeg != null) enAttente.add(String(a.corrSeg));
+        if (!enAttente.size) return;
+        for (const id of e.objectIds) if (enAttente.has(String(id))) segmentsRetires.add(String(id));
+    }
+    function corrDechargeesSync() {
+        const l = [];
+        if (!resultat || !segmentsRetires.size) return l;
+        for (const v of resultat.voies) for (const a of v.adresses)
+            if (a.corrPose && !a.corrRpp && a.corrSeg != null && segmentsRetires.has(String(a.corrSeg))) l.push({ a, seg: a.corrSeg });
+        return l;
+    }
+    // ESSAIS RÉELS du 18/12 au soir (Avignon, Impasse des Garriguettes, « ↻ » sur le segment 62479653 déchargé, envoi
+    // au serveur bloqué) : WME plante au seul SURVOL du bouton Enregistrer (« missing segment » 30 ms après pointerover, sans
+    // aucun clic : la bulle qui liste les éditions cherche le segment) ; le clic n'arrive jamais. Survol arrêté en capture ⇒
+    // pas de plantage, et le vrai clic est alors retenu (message, carte revenue, segment rechargé). ⇒ ① le survol du bouton
+    // est retenu comme le clic ; ② plus de laissez-passer après une première retenue : un segment déchargé fait planter à
+    // coup sûr ; contre un relevé faux, chaque retenue revérifie ses segments dans WME et lève ceux qui sont chargés.
+    // Double-clic, Ctrl+S maintenu, mouvements du pointeur : retenus, sans redire le message ni recentrer avant 3 s.
+    const SURVOL_ENREGISTRER = ['pointerover', 'pointerenter', 'mouseover', 'mouseenter', 'pointermove', 'mousemove'];
+    const DELAI_VERIF_SEGMENTS = 8000;
+    let enregistrementRetenu = 0;
+    function retenirEnregistrement(ev) {
+        if (!segmentsRetires.size) return;
+        if (ev.type === 'keydown') {
+            if (!(ev.ctrlKey || ev.metaKey) || ev.altKey || ev.shiftKey) return;
+            if (String(ev.key).toLowerCase() !== 's' && ev.code !== 'KeyS') return;
+            if (trancherEnregistrement(ev)) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+            return;
+        }
+        const chemin = typeof ev.composedPath === 'function' ? ev.composedPath() : [ev.target];
+        const btn = chemin.find(n => n && n.id === 'save-button');
+        if (!btn || btn.disabled || (btn.hasAttribute && btn.hasAttribute('disabled'))) return;
+        if (!trancherEnregistrement(ev)) return;
+        if (!SURVOL_ENREGISTRER.includes(ev.type)) ev.preventDefault();
+        ev.stopImmediatePropagation();
+    }
+    // Vrai ⇒ l'événement est retenu.
+    function trancherEnregistrement(ev) {
+        const dech = corrDechargeesSync();
+        if (!dech.length) return false;
+        if (ev.repeat || Date.now() - enregistrementRetenu < 3000) return true;
+        const segs = [...new Set(dech.map(x => String(x.seg)))].sort();
+        enregistrementRetenu = Date.now();
+        log('enregistrement retenu (' + ev.type + ') : correction(s) « ↻ » en attente sur segment(s) déchargé(s) ' + segs.join(', '));
+        const pt = x => x.a.corr && Number.isFinite(x.a.corr.lon) ? x.a.corr : x.a;
+        const pts = dech.map(pt).filter(p => Number.isFinite(p.lon) && Number.isFinite(p.lat));
+        const bbox = pts.length ? [Math.min(...pts.map(p => p.lon)), Math.min(...pts.map(p => p.lat)), Math.max(...pts.map(p => p.lon)), Math.max(...pts.map(p => p.lat))] : null;
+        // Corrections sur plusieurs voies (garde de la voie figée) : la carte ne bouge pas ⇒ le message dit d'y aller.
+        const fige = !bbox || horsVoiesEnCorrection(bbox);
+        statut(t(fige ? 'corrSegDecharge' : 'corrSaveRetenu', segs.join(', ')), true);
+        (async () => {
+            if (!fige) {
+                const z = Number(await sdk.Map.getZoomLevel()) || 17;
+                const zone = zoneVisible(), ext = await sdk.Map.getMapExtent();
+                // Toutes les corrections déchargées à l'écran, au zoom 16 au moins (segments chargés).
+                const c = zone && ext ? cadrageVisible(bbox, zone, ext, z, 16, Math.max(17, z)) : { lon: (bbox[0] + bbox[2]) / 2, lat: (bbox[1] + bbox[3]) / 2, zoom: Math.max(17, z) };
+                await sdk.Map.setMapCenter({ lonLat: { lon: c.lon, lat: c.lat }, zoomLevel: c.zoom });
+            }
+            await new Promise(r => setTimeout(r, DELAI_VERIF_SEGMENTS));
+            const ext = await sdk.Map.getMapExtent(), z = Number(await sdk.Map.getZoomLevel());
+            for (const x of dech) {
+                const seg = String(x.seg);
+                if (!segmentsRetires.has(seg)) continue;
+                let g = null;
+                try { g = await sdk.DataModel.Segments.getById({ segmentId: Number(seg) }); } catch (e) { g = null; }
+                if (g) { segmentsRetires.delete(seg); log('segment ' + seg + ' pourtant chargé : retenue levée'); continue; }
+                const p = pt(x);
+                if (ext && z >= 16 && p.lon >= ext[0] && p.lon <= ext[2] && p.lat >= ext[1] && p.lat <= ext[3]) {
+                    segmentsRetires.delete(seg);
+                    log('segment ' + seg + ' absent alors que sa correction est à l\'écran (coupé, fusionné ou supprimé ?) : retenue levée');
+                }
+            }
+        })().catch(e => log('retour sur les segments déchargés : ' + e.message));
+        return true;
     }
     // « input » et non « change » : la carte suit le sélecteur de couleur pendant qu'on le règle.
     function brancherCouleurs(racine) {
@@ -11691,6 +11796,8 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         // (marge de 8 %) sont corrigés, sans plus bouger la carte ; les autres attendent l'enregistrement et un nouveau clic.
         // Un numéro qui dépend d'un numéro laissé pour plus tard (il prend sa valeur) attend avec lui.
         let restants = 0;
+        // 0.31.14 — cadrage du tronçon (centre et zoom) : tous ses numéros y sont visibles ; la fin du lot y revient (voir plus bas).
+        let cadre = null;
         if (!seule && ordre.length > 1) {
             const c0 = ordre[0].c;
             let ext = null;
@@ -11702,7 +11809,11 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             rendre();
             try {
                 const av0 = await assurerVue(c0.lon, c0.lat);
-                if (av0 !== 'zoom' && av0 !== 'fige') ext = await sdk.Map.getMapExtent();
+                if (av0 !== 'zoom' && av0 !== 'fige') {
+                    ext = await sdk.Map.getMapExtent();
+                    const c = await sdk.Map.getMapCenter(), z = await sdk.Map.getZoomLevel();
+                    if (c && Number.isFinite(c.lon) && Number.isFinite(c.lat) && Number.isFinite(z)) cadre = { lon: c.lon, lat: c.lat, zoom: z };
+                }
             } catch (e) { log('tronçon : ' + e.message); }
             if (ext) {
                 const mx = (ext[2] - ext[0]) * 0.08, my = (ext[3] - ext[1]) * 0.08;
@@ -11803,10 +11914,21 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             let dechTxt = '';
             if (faits) {
                 const dech = (await correctionsDechargees()).filter(x => v.adresses.includes(x.a));
-                if (dech.length) {
+                if (dech.length && cadre) {
+                    // 0.31.14 — Mike_2985 (17/12, Aizenay, Rue de la Roche, 1,4 km) : ↻ sur 5 numéros, « 2 déchargés pendant le parcours,
+                    // 1 après retour sur la voie », puis Enregistrer ⇒ « missing segment: 396461618 ». Le retour numéro par numéro
+                    // (ci-dessous, zoom 18 hérité des rapprochements) décharge à son tour les segments des autres corrections. Le
+                    // tronçon, lui, les montrait TOUTES à l'écran : on revient sur son cadrage, d'un seul mouvement (NON MESURÉ sur une
+                    // voie réelle : le cas de Mike était déjà enregistré le 18/12 ; le garde d'enregistrement rattrape le reste).
+                    try { await sdk.Map.setMapCenter({ lonLat: { lon: cadre.lon, lat: cadre.lat }, zoomLevel: cadre.zoom }); } catch (e) { log('retour au tronçon : ' + e.message); }
+                    await new Promise(r => setTimeout(r, 2500));
+                    const reste = (await correctionsDechargees()).filter(x => v.adresses.includes(x.a));
+                    log('corrections : ' + dech.length + ' segment(s) déchargé(s) pendant le parcours, ' + reste.length + ' après retour sur le tronçon');
+                    if (reste.length) dechTxt = ' ' + t('corrSegDecharge', [...new Set(reste.map(x => x.seg))].join(', '));
+                } else if (dech.length) {
                     // 0.30.40 — plus de cadrage sur la voie ENTIÈRE (il dézoomait une voie longue sous le zoom de chargement et laissait
                     // ses extrémités déchargées : l'« erreur rouge » de Ju2P0mme, 29/11). Retour au zoom 17 sur chaque correction
-                    // déchargée, 5 au plus (avec les tronçons, il ne devrait plus y en avoir).
+                    // déchargée, 5 au plus (avec les tronçons, il ne devrait plus y en avoir). 0.31.14 : sans cadrage de tronçon seulement.
                     for (const x of dech.slice(0, 5)) {
                         const p = x.a.corr && Number.isFinite(x.a.corr.lon) ? x.a.corr : x.a;
                         if (!Number.isFinite(p.lon) || !Number.isFinite(p.lat)) continue;
@@ -14143,6 +14265,10 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         });
         try { sdk.Events.on({ eventName: 'wme-map-move-end', eventHandler: () => { if (calqueSuitLaVue) majCalque(); verifierDecharges(); noterDeplacementAttente().catch(e => log('déplacement : ' + e.message)); } }); }
         catch (e) { log('événement de déplacement : ' + e.message); }
+        // 0.31.14 — retenue de l'enregistrement (correction « ↻ » sur un segment déchargé) : capture sur window, avant WME.
+        const gardeEnregistrement = ev => { try { retenirEnregistrement(ev); } catch (e) { log('retenue de l\'enregistrement : ' + e.message); } };
+        for (const type of [...SURVOL_ENREGISTRER, 'pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) window.addEventListener(type, gardeEnregistrement, true);
+        window.addEventListener('keydown', gardeEnregistrement, true);
         try { sdk.Events.on({ eventName: 'wme-selection-changed', eventHandler: () => { surSelectionWme().catch(e => log('bulle : ' + e.message)); noterSel(); suivreSelection().catch(e => log('suivi de sélection : ' + e.message)); majBoutonSel().catch(e => log('bouton ⇄ : ' + e.message)); } }); }
         catch (e) { log('événement de sélection : ' + e.message); }
         // La relecture attend après l'enregistrement : WME met son modèle à jour avec la réponse du serveur.
@@ -14157,6 +14283,9 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         // « wme-data-model-objects-added » ne se déclenche qu'avec trackDataModelEvents.
         try {
             await sdk.Events.trackDataModelEvents({ dataModelName: 'segments' });
+            // 0.31.14 — relevé des segments déchargés, pour la retenue de l'enregistrement (retenirEnregistrement).
+            sdk.Events.on({ eventName: 'wme-data-model-objects-removed', eventHandler: e => noterSegmentsModele(e, true) });
+            sdk.Events.on({ eventName: 'wme-data-model-objects-added', eventHandler: e => noterSegmentsModele(e, false) });
             sdk.Events.on({ eventName: 'wme-data-model-objects-added', eventHandler: e => {
                 if (e && e.dataModelName === 'segments' && e.objectIds && e.objectIds.length) releverSignatures(e.objectIds).catch(x => log('renommage : ' + x.message));
                 // BAN de la vue : au chargement, la 1re passe part avant les segments (« dont 0 déjà dans WME ») ; relire quand ils arrivent.
