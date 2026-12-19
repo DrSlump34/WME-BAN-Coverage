@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.16
+// @version      0.31.17
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -7141,7 +7141,10 @@
             catch (e) { if (perime()) return; dessinerDirect([]); afficherEtatDirect({ etat: 'erreur', erreur: e }); return; }
             if (perime()) return;
         }
-        let pts = res.adresses.filter(a => a.lon >= ext[0] && a.lon <= ext[2] && a.lat >= ext[1] && a.lat <= ext[3]);
+        // 0.31.17 — Glenan56 / domoun (19/12, La Réunion) : « Certifiées » ne filtrait que l'analyse ; le calque direct montrait
+        // aussi les adresses non certifiées. Le réglage vaut désormais pour les deux (le cache garde toutes les adresses lues).
+        const certSeules = !!opts.certSeules;
+        let pts = res.adresses.filter(a => a.lon >= ext[0] && a.lon <= ext[2] && a.lat >= ext[1] && a.lat <= ext[3] && (!certSeules || a.cert));
         const dansVue = pts.length;
         if (dansVue > DIRECT_DESSIN_MAX) { const k = Math.ceil(dansVue / DIRECT_DESSIN_MAX); pts = pts.filter((a, i) => i % k === 0); }
         // Lecture de WME en échec : les points restent gris, sans rien affirmer.
@@ -7150,7 +7153,8 @@
         if (pts.length) { try { presents = await marquerPresents(pts, ext); } catch (e) { pts.forEach(a => { a.dansWme = undefined; }); log('BAN de la vue, numéros de WME : ' + e.message); } }
         if (perime()) return;
         dessinerDirect(pts);
-        afficherEtatDirect(res.tronque ? { etat: 'plafond', n: res.adresses.length, total: res.total, p: presents }
+        // 0.31.17 (relecture) : « Certifiées » coché ⇒ le plafond compte les points dessinés, pas toute l'emprise lue.
+        afficherEtatDirect(res.tronque ? { etat: 'plafond', n: certSeules ? pts.length : res.adresses.length, total: res.total, p: presents }
             : pts.length < dansVue ? { etat: 'plafond', n: pts.length, total: dansVue, p: presents }
                 : { etat: dansVue ? 'ok' : 'vide', n: dansVue, p: presents });
     }
@@ -7342,6 +7346,7 @@
             : e.etat === 'plafond' ? t('dirCap', nb(e.n), nb(e.total)) : e.etat === 'erreur' ? t('dirErr', messageErreur(e.erreur)) : t('dirCount', nb(e.n));
         poserSens(badgeDirect);
         badgeDirect.textContent = txt + (typeof e.p === 'number' && (e.etat === 'ok' || e.etat === 'plafond') ? ', ' + t('dirWme', nb(e.p)) : '')
+            + (opts.certSeules && e.etat !== 'erreur' && e.etat !== 'zoom' && e.etat !== 'lecture' ? ' · ' + t('copyCert') : '')
             + (ed && e.etat !== 'erreur' && e.etat !== 'zoom' ? ' · ' + t('dirEdition', ed) : '');
         badgeDirect.title = t('dirSource');
         badgeDirect.classList.toggle('erreur', e.etat === 'erreur' || e.etat === 'plafond');
@@ -13315,7 +13320,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             if (ev.target.id === 'wbc-dep' || ev.target.id === 'wbc-cert') oublierDeja();
             if (ev.target.id === 'wbc-dep') { choixDep = ev.target.value; if (choixDep) cadrerChoix('dep', choixDep); if (choixDep && !jeton) ouvrirMemoDep(choixDep, !!opts.certSeules); }
             else if (ev.target.id === 'wbc-deleguee') { vue.deleguee = ev.target.value; vue.ouverte = null; rendre(); majCalque(); }
-            else if (ev.target.id === 'wbc-cert') { opts.certSeules = ev.target.checked; ecrireOpts(); }
+            else if (ev.target.id === 'wbc-cert') { opts.certSeules = ev.target.checked; ecrireOpts(); demanderDirect(true); }
             else if (ev.target.id === 'wbc-carte') { opts.carte = ev.target.checked; ecrireOpts(); majCalque(); majInterrupteurs(); }
             else if (ev.target.id === 'wbc-trouves') { opts.trouves = ev.target.checked; ecrireOpts(); majCalque(); }
             else if (ev.target.id === 'wbc-carte-dep') { opts.carteDep = ev.target.checked; ecrireOpts(); rendre(); }
