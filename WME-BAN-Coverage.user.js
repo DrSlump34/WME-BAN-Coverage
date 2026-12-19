@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.15
+// @version      0.31.16
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -5821,13 +5821,18 @@
         // l'analyse est un instantané, sans cela le point reste rouge jusqu'au rapprochement suivant (MisterLogik, 19/11).
         // Mêmes règles que l'analyse : même numéro, même nom (ou variante) dans RAYON_M, sinon à PROCHE_M quel que soit le nom ;
         // un RPP ne couvre qu'UNE adresse, et un RPP déjà retenu par l'analyse ne compte pas deux fois. Rend Map adresse → RPP.
-        function rppEnAttente(voies, rpps) {
+        // 0.31.16 — Glenan56 (18/12, Place du Four, Pouilly-lès-Feurs) : un NUMÉRO (HN) posé à la main restait rouge jusqu'à une
+        // analyse neuve après enregistrement, alors que le même numéro posé par WBC passait au vert. Même rapprochement pour les HN
+        // du modèle de WME (type 'HN') : un HN déjà retenu par l'analyse (trouve 'HN', même position) ne compte pas deux fois.
+        function numAdresse(a) { if (a.num) return a.num; const b = String(a.brut || '').trim(), c = /^(\d+)-(\d.*)$/.exec(b); if (c) return normNum(c[1], c[2]); const m = /^(\S+)(?:\s+(.+))?$/.exec(b); return m ? normNum(m[1], m[2]) : null; }
+        function rppEnAttente(voies, rpps, type) {
+            const genre = type === 'HN' ? 'HN' : 'RPP';
             // Forme RENDUE par analyser (celle de la fenêtre) : numéro en texte (« 5 bis », « 5 3 »), nom de voie BAN, nom WME retenu ;
             // un RPP déjà retenu n'y a plus d'identifiant, seulement sa position (wlon, wlat).
             // 0.30.42 : le suffixe chiffré est rendu « 9-1 » (lireBan) ; relu comme avant (« 9 » + « 1 » ⇒ « 9/1 »), l'appariement ne change pas.
-            const numDe = a => { if (a.num) return a.num; const b = String(a.brut || '').trim(), c = /^(\d+)-(\d.*)$/.exec(b); if (c) return normNum(c[1], c[2]); const m = /^(\S+)(?:\s+(.+))?$/.exec(b); return m ? normNum(m[1], m[2]) : null; };
+            const numDe = numAdresse;
             const retenus = [];
-            for (const v of voies || []) for (const a of v.adresses || []) if (a.trouve === 'RPP' && a.wlon != null) retenus.push({ num: numDe(a), lon: a.wlon, lat: a.wlat });
+            for (const v of voies || []) for (const a of v.adresses || []) if (a.trouve === genre && a.wlon != null) retenus.push({ num: numDe(a), lon: a.wlon, lat: a.wlat });
             const dejaRetenu = x => retenus.some(y => y.num === x.num && Math.abs(y.lon - x.lon) < 1e-6 && Math.abs(y.lat - x.lat) < 1e-6);
             const parNum = new Map();
             for (const x of rpps || []) {
@@ -5847,7 +5852,10 @@
                     for (const x of parNum.get(numDe(a)) || []) {
                         const dm = Math.hypot((x.lon - a.lon) * k, (x.lat - a.lat) * 111320);
                         if (dm > RAYON_M) continue;
-                        const regle = x.nom && noms.has(x.nom) ? 1 : dm <= PROCHE_M ? 3 : 0;
+                        // 0.31.16 (relecture) : un HN appartient à la voie de son segment ⇒ nom exigé (principal ou alternatif) ;
+                        // la règle de proximité (3) reste aux RPP, dont l'adresse peut porter une autre voie.
+                        const nomOk = genre === 'HN' ? (x.noms || []).some(n => noms.has(n)) : !!(x.nom && noms.has(x.nom));
+                        const regle = nomOk ? 1 : genre === 'HN' ? 0 : dm <= PROCHE_M ? 3 : 0;
                         if (regle) couples.push({ a, x, regle, dm });
                     }
                 }
@@ -5856,7 +5864,7 @@
             const vus = new Map(), pris = new Set();
             for (const c of couples) {
                 if (vus.has(c.a) || pris.has(c.x)) continue;
-                vus.set(c.a, { id: c.x.id, lon: c.x.lon, lat: c.x.lat, dm: Math.round(c.dm) });
+                vus.set(c.a, { id: c.x.id, lon: c.x.lon, lat: c.x.lat, dm: Math.round(c.dm), genre });
                 pris.add(c.x);
             }
             return vus;
@@ -5893,7 +5901,7 @@
             if (rpp.length && !rpp.some(x => x.residential === true)) return 'residential';
             return '';
         }
-        return { formeWme, ordreNum, rppEnAttente, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, memeNomVoie, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, cloreReservations, rendreAnnulees, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
+        return { formeWme, ordreNum, rppEnAttente, numAdresse, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, memeNomVoie, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, cloreReservations, rendreAnnulees, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
     })();
     // ==/WBC-CORE==
 
@@ -7196,6 +7204,19 @@
         }
         const out = [], locales = new Map();
         for (const x of posesLocales.values()) { const l = locales.get(x.seg); if (l) l.push(x); else locales.set(x.seg, [x]); }
+        // 0.31.16 — numéros posés à la main et pas encore enregistrés (identifiant négatif) : lus dans le modèle de WME, que le SDK
+        // ne rend pas. Ceux de WBC sont déjà dans posesLocales.
+        try {
+            const m = pw.W && pw.W.model && pw.W.model.segmentHouseNumbers;
+            for (const h of (m && m.getObjectArray && m.getObjectArray()) || []) {
+                const at = h && h.attributes, id = String(h && h.getID ? h.getID() : at && at.id);
+                if (!at || !idHnEnAttente(id) || posesLocales.has(id) || at.number == null || at.number === '' || at.segID == null) continue;
+                const pt = at.geoJSONGeometry && at.geoJSONGeometry.coordinates;
+                if (!pt || typeof pt[0] !== 'number') continue;
+                const x = { seg: Number(at.segID), num: Core.normNum(String(at.number)), pt: [pt[0], pt[1]] }, l = locales.get(x.seg);
+                if (l) l.push(x); else locales.set(x.seg, [x]);
+            }
+        } catch (e) { }
         for (const sg of segs) {
             const l = (hnDirect.get(sg.id) || []).concat(locales.get(Number(sg.id)) || []);
             if (!l.length) continue;
@@ -7395,7 +7416,7 @@
             if (a.trouve && arretLoin(a)) lignes.push('<span class="wbc-f-etat arret">' + esc(t('hovArret', nb(a.ea))) + '</span>');
             else if (a.hnPose) lignes.push('<span class="wbc-f-etat pose">' + esc(t('ajHnPoseTip')) + '</span>');
             else if (a.suffixe) lignes.push(etiq('suffixe', t('tipSuf', a.suffixe)));
-            else if (!a.trouve && vuRpp(a)) lignes.push(etiq('present', t('hovFound', 'RPP')) + ' · ' + esc(t('hovDist', nb(rppVus.get(a).dm))));
+            else if (!a.trouve && vuRpp(a)) lignes.push(etiq('present', t('hovFound', rppVus.get(a).genre || 'RPP')) + ' · ' + esc(t('hovDist', nb(rppVus.get(a).dm))));
             else if (!a.trouve) lignes.push(etiq('manquant', t('hovMissing')));
             // 0.30.42 — suffixe chiffré de la BAN (« 9-1 ») : jamais posé par WBC, dit dans la bulle.
             if (!a.trouve && Core.suffixeChiffre(a.brut)) lignes.push(etiq('suffixe', t('tipSufChif', a.brut)));
@@ -9583,7 +9604,9 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         }
         try { await lireRppVus(); } catch (e) { log('RPP posés à la main : ' + e.message); }
         if (resultat !== r || jeton) { sortie('analyse changée pendant la lecture des RPP'); return; }
-        const rv = voiesDesRppVus(r, rppVus);
+        const vusHn = hnVusAvantEnregistrement.r === r ? hnVusAvantEnregistrement.vus : new Map();
+        hnVusAvantEnregistrement = { r: null, vus: new Map() };
+        const rv = voiesDesRppVus(r, vusHn.size ? new Map([...vusHn, ...rppVus]) : rppVus);
         let sup = { segs: new Set(), cles: new Set(), n: 0 };
         try { sup = await suppressionsConfirmees(); } catch (e) { log('suppressions : ' + e.message); }
         if (resultat !== r || jeton) { sortie('analyse changée pendant la lecture des suppressions'); return; }
@@ -9629,14 +9652,18 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 
     // RPP posés à la main dans WME depuis l'analyse : leur adresse passe au vert tout de suite (Core.rppEnAttente), sans attendre
     // le rapprochement d'après l'enregistrement. Recalculé sur chaque ajout, changement ou retrait de lieu, et après un enregistrement.
-    let rppVus = new Map(), majRppVusPrevue = null;
+    let rppVus = new Map(), majRppVusPrevue = null, generationRppVus = 0;
+    // 0.31.16 (2e relecture) : adresses vues par un HN posé à la main, gardées jusqu'à la relance qui suit l'enregistrement. À
+    // l'enregistrement, le HN prend un identifiant serveur et sort de hnsALaMain AVANT verifierRenommages (1,6 s) : sans cette
+    // mémoire, sa voie n'était pas réanalysée et le point repassait au rouge.
+    let hnVusAvantEnregistrement = { r: null, vus: new Map() };
     const vuRpp = a => rppVus.has(a);
     function majRppVus() {
         clearTimeout(majRppVusPrevue);
         majRppVusPrevue = setTimeout(() => { majRppVusPrevue = null; lireRppVus().catch(e => log('RPP posés à la main : ' + e.message)); }, 400);
     }
     async function lireRppVus() {
-        const r = resultat;
+        const r = resultat, moi = ++generationRppVus;   // 0.31.16 : une lecture plus récente l'emporte (annulation pendant une lecture lente)
         if (!r) { rppVus = new Map(); return; }
         const b = empriseResultat(r), marge = 0.002;
         const rpps = [];
@@ -9650,12 +9677,54 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
             if (!ad || !ad.houseNumber) continue;
             rpps.push({ id: v.id, num: Core.normNum(ad.houseNumber), nom: ad.street && ad.street.name ? Core.normNom(ad.street.name) : '', lon: pt[0], lat: pt[1] });
         }
-        if (r !== resultat) return;
+        const hns = await hnsALaMain(r, b, marge);
+        if (r !== resultat || moi !== generationRppVus) return;
         const vus = Core.rppEnAttente(r.voies, rpps);
+        // 0.31.16 — puis les numéros (HN) posés à la main, sur les adresses que les RPP n'ont pas couvertes.
+        for (const [a, x] of Core.rppEnAttente(r.voies, hns, 'HN')) if (!vus.has(a)) vus.set(a, x);
         const cle = m => [...m].map(([a, x]) => a.num + '@' + a.lon + '>' + x.id + '@' + x.lon + ',' + x.lat).sort().join('|');
         if (cle(vus) === cle(rppVus)) return;
         rppVus = vus;
+        if (hnVusAvantEnregistrement.r !== r) hnVusAvantEnregistrement = { r, vus: new Map() };
+        for (const [a, x] of vus) if (x.genre === 'HN') hnVusAvantEnregistrement.vus.set(a, x);
         majCalque();
+    }
+
+    // 0.31.16 — numéros (HN) du modèle de WME posés à la main et NON ENREGISTRÉS (id négatif), autour du résultat. Le SDK ne rend pas un numéro
+    // en attente (mesuré 0.31.13) ; le modèle de WME, si (mesuré 19/12, WME 2.385 : number, segID, geoJSONGeometry sur l'identifiant
+    // négatif). Lecture seule ; sans modèle lisible, rien (comportement d'avant). Les poses de WBC (posesLocales) sont déjà comptées
+    // par hnPose et restent écartées. Seuls les numéros d'adresses encore manquantes sont gardés, puis le nom de leur segment.
+    async function hnsALaMain(r, b, marge) {
+        let liste = [];
+        try { const m = pw.W && pw.W.model && pw.W.model.segmentHouseNumbers; liste = (m && m.getObjectArray && m.getObjectArray()) || []; } catch (e) { return []; }
+        if (!liste.length) return [];
+        const voulus = new Set();
+        for (const v of r.voies || []) for (const a of v.adresses || []) if (!a.trouve && !a.hnPose) voulus.add(Core.numAdresse(a));
+        const out = [], nomsSeg = new Map();
+        for (const h of liste) {
+            const at = h && h.attributes;
+            if (!at || at.number == null || at.number === '' || at.segID == null) continue;
+            const id = String(h.getID ? h.getID() : at.id);
+            // Seulement les numéros NON ENREGISTRÉS (id négatif) : un HN enregistré est déjà lu par l'analyse, avec ses garde-fous.
+            if (!idHnEnAttente(id) || posesLocales.has(id)) continue;
+            const g = at.geoJSONGeometry || null, pt = g && g.coordinates;
+            if (!pt || typeof pt[0] !== 'number') continue;
+            if (b && (pt[0] < b[0] - marge || pt[0] > b[2] + marge || pt[1] < b[1] - marge || pt[1] > b[3] + marge)) continue;
+            const num = Core.normNum(String(at.number));
+            if (!num || !voulus.has(num)) continue;
+            if (!nomsSeg.has(at.segID)) {
+                const noms = [];
+                try {
+                    const ad = await sdk.DataModel.Segments.getAddress({ segmentId: at.segID });
+                    if (ad && ad.street && ad.street.name) noms.push(Core.normNom(ad.street.name));
+                    for (const x of (ad && ad.altStreets) || []) if (x && x.street && x.street.name) noms.push(Core.normNom(x.street.name));
+                } catch (e) { }
+                nomsSeg.set(at.segID, noms);
+            }
+            const noms = nomsSeg.get(at.segID);
+            out.push({ id, num, nom: noms[0] || '', noms, lon: pt[0], lat: pt[1] });
+        }
+        return out;
     }
 
     const MAX_POINTS = 3000;
@@ -14309,9 +14378,11 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             sdk.Events.on({ eventName: 'wme-data-model-objects-added', eventHandler: e => {
                 if (e && e.dataModelName === 'segmentHouseNumbers' && e.objectIds && e.objectIds.length) { hnAjout.n += e.objectIds.length; hnAjout.id = e.objectIds[e.objectIds.length - 1]; }
                 if (e && e.dataModelName === 'segmentHouseNumbers') for (const id of e.objectIds || []) if (idHnEnAttente(id)) hnVivants.add(String(id));
+                if (e && e.dataModelName === 'segmentHouseNumbers' && (e.objectIds || []).some(idHnEnAttente)) { majRppVus(); if (pointsDirect.length) demanderDirect(); }   // 0.31.16 : HN posé à la main ⇒ adresse au vert (un chargement de carte, ids enregistrés, ne relance rien)
             } });
+            sdk.Events.on({ eventName: 'wme-data-model-objects-changed', eventHandler: e => { if (e && e.dataModelName === 'segmentHouseNumbers' && (e.objectIds || []).some(idHnEnAttente)) { majRppVus(); if (pointsDirect.length) demanderDirect(); } } });
             sdk.Events.on({ eventName: 'wme-data-model-objects-removed', eventHandler: e => {
-                if (e && e.dataModelName === 'segmentHouseNumbers') for (const id of e.objectIds || []) { hnVivants.delete(String(id)); if (posesLocales.delete(String(id)) && pointsDirect.length) demanderDirect(); }
+                if (e && e.dataModelName === 'segmentHouseNumbers') { let pose = false; for (const id of e.objectIds || []) { hnVivants.delete(String(id)); if (posesLocales.delete(String(id)) || idHnEnAttente(id)) pose = true; } if (pose) { if (pointsDirect.length) demanderDirect(); majRppVus(); } }   // 0.31.16 : HN en attente retiré (posé par WBC OU à la main, annulé) ⇒ couche directe recalculée ; un déchargement (ids enregistrés) ne la relance pas
                 if (e && (e.dataModelName === 'segmentHouseNumbers' || e.dataModelName === 'venues' || e.dataModelName === 'segments')) noterSuppressions(e).catch(x => log('suppressions : ' + x.message));
             } });
             for (const ev of ['wme-map-move-end', 'wme-map-zoom-changed']) sdk.Events.on({ eventName: ev, eventHandler: () => { dernierMouvement = Date.now(); } });
