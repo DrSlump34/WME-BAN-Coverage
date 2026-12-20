@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.19
+// @version      0.31.21
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -551,6 +551,9 @@
             hovCorr: (o, n) => 'At this spot, WME has number “' + o + '”: “↻” changes it to “' + n + '”.',
             corrTag: n => n + (un1(n) ? ' number to correct in this street (↻)' : ' numbers to correct in this street (↻)'),
             ajHn1Exists: n => 'Number ' + n + ' is already in WME on this street: nothing placed.',
+            ajHn1ExistsAt: (n, d, ou, loin) => 'Number ' + n + ' is already in WME on this street, ' + d + ' m from the BAN address (' + ou + '): nothing placed.' + (loin ? ' If it is misplaced, fix it first.' : ''),
+            ajHn1OuSeg: s => 'segment ' + s,
+            ajHn1OuRpp: 'RPP',
             ajHn1Rights: 'WME has not identified you as an editor (username and rank unreadable): reload WME, then try again.',
             ajHn1Lock: (n, v) => 'Number ' + n + ' will become a suggestion when you save: ' + (v ? 'its segment is locked at level ' + v + ', above your rank' : 'WME does not let you edit the house numbers of its segment directly') + '; an editor of sufficient rank will approve it.',
             ajHn1Bloque: v => (v ? 'Its segment is locked at level ' + v + ', above your rank' : 'Its segment is outside your editable areas') + ': this number will become a suggestion when you save, to be approved by an editor of sufficient rank.',
@@ -1064,6 +1067,9 @@
             hovCorr: (o, n) => 'À cet emplacement, WME porte le numéro «\xa0' + o + '\xa0»\xa0: «\xa0↻\xa0» le change en «\xa0' + n + '\xa0».',
             corrTag: n => n + (un(n) ? ' numéro à corriger dans cette voie (↻)' : ' numéros à corriger dans cette voie (↻)'),
             ajHn1Exists: n => 'Le ' + n + ' est déjà dans WME sur cette voie\xa0: rien n’est posé.',
+            ajHn1ExistsAt: (n, d, ou, loin) => 'Le ' + n + ' est déjà dans WME sur cette voie, à ' + d + '\xa0m de l’adresse BAN (' + ou + ')\xa0: rien n’est posé.' + (loin ? ' S’il est mal placé, corrigez-le d’abord.' : ''),
+            ajHn1OuSeg: s => 'segment ' + s,
+            ajHn1OuRpp: 'RPP',
             ajHn1Rights: 'WME ne vous a pas encore identifié (pseudo et rang illisibles)\u00a0: rechargez WME, puis réessayez.',
             ajHn1Lock: (n, v) => 'Le ' + n + ' deviendra une suggestion à l’enregistrement\u00a0: ' + (v ? 'son segment est verrouillé au niveau ' + v + ', au-dessus de votre rang' : 'WME ne vous laisse pas modifier directement les numéros de son segment') + '\u00a0; un éditeur de rang suffisant la validera.',
             ajHn1Bloque: v => (v ? 'Son segment est verrouillé au niveau ' + v + ', au-dessus de votre rang' : 'Son segment est hors de vos zones d’édition') + '\u00a0: ce numéro deviendra une suggestion à l’enregistrement, à valider par un éditeur de rang suffisant.',
@@ -1577,6 +1583,9 @@
             hovCorr: (o, n) => 'An dieser Stelle trägt WME die Nummer „' + o + '“: „↻“ ändert sie in „' + n + '“.',
             corrTag: n => n + ' zu korrigierende Nummer(n) in dieser Straße (↻)',
             ajHn1Exists: n => 'Nummer ' + n + ' ist auf dieser Straße schon im WME: nichts gesetzt.',
+            ajHn1ExistsAt: (n, d, ou, loin) => 'Nummer ' + n + ' ist auf dieser Straße schon im WME, ' + d + ' m von der BAN-Adresse entfernt (' + ou + '): nichts gesetzt.' + (loin ? ' Falls sie falsch liegt, zuerst korrigieren.' : ''),
+            ajHn1OuSeg: s => 'Segment ' + s,
+            ajHn1OuRpp: 'RPP',
             ajHn1Rights: 'WME hat Sie nicht als Editor erkannt (Name und Rang nicht lesbar): WME neu laden und erneut versuchen.',
             ajHn1Lock: (n, v) => 'Nummer ' + n + ' wird beim Speichern zu einem Vorschlag: ' + (v ? 'das Segment ist auf Stufe ' + v + ' gesperrt, über Ihrem Rang' : 'WME lässt Sie die Hausnummern des Segments nicht direkt bearbeiten') + '; ein Editor mit ausreichendem Rang gibt ihn frei.',
             ajHn1Bloque: v => (v ? 'Das Segment ist auf Stufe ' + v + ' gesperrt, über Ihrem Rang' : 'Das Segment liegt außerhalb Ihrer Bearbeitungsgebiete') + ': diese Nummer wird beim Speichern zu einem Vorschlag, den ein Editor mit ausreichendem Rang freigibt.',
@@ -2090,6 +2099,9 @@
             hovCorr: (o, n) => 'En este lugar, WME tiene el número «' + o + '»: «↻» lo cambia a «' + n + '».',
             corrTag: n => n + ' número(s) que corregir en esta vía (↻)',
             ajHn1Exists: n => 'El número ' + n + ' ya está en WME en esta calle: no se coloca nada.',
+            ajHn1ExistsAt: (n, d, ou, loin) => 'El número ' + n + ' ya está en WME en esta calle, a ' + d + ' m de la dirección BAN (' + ou + '): no se coloca nada.' + (loin ? ' Si está mal ubicado, corríjalo primero.' : ''),
+            ajHn1OuSeg: s => 'segmento ' + s,
+            ajHn1OuRpp: 'RPP',
             ajHn1Rights: 'WME no le ha identificado como editor (nombre y rango ilegibles): recargue WME y vuelva a intentarlo.',
             ajHn1Lock: (n, v) => 'El número ' + n + ' se convertirá en una sugerencia al guardar: ' + (v ? 'su segmento está bloqueado en el nivel ' + v + ', por encima de su rango' : 'WME no le deja modificar directamente los números de su segmento') + '; la validará un editor de rango suficiente.',
             ajHn1Bloque: v => (v ? 'Su segmento está bloqueado en el nivel ' + v + ', por encima de su rango' : 'Su segmento está fuera de sus zonas de edición') + ': este número se convertirá en una sugerencia al guardar, que validará un editor de rango suficiente.',
@@ -2603,6 +2615,9 @@
             hovCorr: (o, n) => 'In questo punto WME ha il numero «' + o + '»: «↻» lo cambia in «' + n + '».',
             corrTag: n => n + ' numero/i da correggere in questa via (↻)',
             ajHn1Exists: n => 'Il numero ' + n + ' è già in WME su questa via: niente inserito.',
+            ajHn1ExistsAt: (n, d, ou, loin) => 'Il numero ' + n + ' è già in WME su questa via, a ' + d + ' m dall’indirizzo BAN (' + ou + '): niente inserito.' + (loin ? ' Se è mal posizionato, correggerlo prima.' : ''),
+            ajHn1OuSeg: s => 'segmento ' + s,
+            ajHn1OuRpp: 'RPP',
             ajHn1Rights: 'WME non ti ha identificato come editor (nome e livello illeggibili): ricarica WME e riprova.',
             ajHn1Lock: (n, v) => 'Il numero ' + n + ' diventerà un suggerimento al salvataggio: ' + (v ? 'il suo segmento è bloccato al livello ' + v + ', sopra il tuo livello' : 'WME non ti lascia modificare direttamente i numeri del suo segmento') + '; lo approverà un editor di livello sufficiente.',
             ajHn1Bloque: v => (v ? 'Il suo segmento è bloccato al livello ' + v + ', sopra il tuo livello' : 'Il suo segmento è fuori dalle tue aree di modifica') + ': questo numero diventerà un suggerimento al salvataggio, da approvare da un editor di livello sufficiente.',
@@ -3116,6 +3131,9 @@
             hovCorr: (o, n) => 'Neste local, o WME tem o número “' + o + '”: “↻” o muda para “' + n + '”.',
             corrTag: n => n + ' número(s) a corrigir nesta via (↻)',
             ajHn1Exists: n => 'O número ' + n + ' já está no WME nesta rua: nada foi colocado.',
+            ajHn1ExistsAt: (n, d, ou, loin) => 'O número ' + n + ' já está no WME nesta rua, a ' + d + ' m do endereço BAN (' + ou + '): nada foi colocado.' + (loin ? ' Se estiver mal colocado, corrija-o primeiro.' : ''),
+            ajHn1OuSeg: s => 'segmento ' + s,
+            ajHn1OuRpp: 'RPP',
             ajHn1Rights: 'O WME não identificou você como editor (nome e nível ilegíveis): recarregue o WME e tente de novo.',
             ajHn1Lock: (n, v) => 'O número ' + n + ' virará uma sugestão ao salvar: ' + (v ? 'o segmento está bloqueado no nível ' + v + ', acima do seu nível' : 'o WME não deixa você editar diretamente os números do segmento') + '; um editor de nível suficiente vai aprová-la.',
             ajHn1Bloque: v => (v ? 'O segmento está bloqueado no nível ' + v + ', acima do seu nível' : 'O segmento está fora das suas áreas de edição') + ': este número virará uma sugestão ao salvar, a ser aprovada por um editor de nível suficiente.',
@@ -3629,6 +3647,9 @@
             hovCorr: (o, n) => 'Neste local, o WME tem o número «' + o + '»: «↻» muda-o para «' + n + '».',
             corrTag: n => n + ' número(s) a corrigir nesta via (↻)',
             ajHn1Exists: n => 'O número ' + n + ' já está no WME nesta rua: nada foi colocado.',
+            ajHn1ExistsAt: (n, d, ou, loin) => 'O número ' + n + ' já está no WME nesta rua, a ' + d + ' m do endereço BAN (' + ou + '): nada foi colocado.' + (loin ? ' Se estiver mal colocado, corrija-o primeiro.' : ''),
+            ajHn1OuSeg: s => 'segmento ' + s,
+            ajHn1OuRpp: 'RPP',
             ajHn1Rights: 'O WME não o identificou como editor (nome e nível ilegíveis): recarregue o WME e tente novamente.',
             ajHn1Lock: (n, v) => 'O número ' + n + ' passará a sugestão ao guardar: ' + (v ? 'o segmento está bloqueado no nível ' + v + ', acima do seu nível' : 'o WME não o deixa editar diretamente os números do segmento') + '; um editor de nível suficiente vai aprová-la.',
             ajHn1Bloque: v => (v ? 'O segmento está bloqueado no nível ' + v + ', acima do seu nível' : 'O segmento está fora das suas áreas de edição') + ': este número passará a sugestão ao guardar, a aprovar por um editor de nível suficiente.',
@@ -4142,6 +4163,9 @@
             hovCorr: (o, n) => 'במקום הזה WME מציג את המספר „' + o + '”: „↻” משנה אותו ל„' + n + '”.',
             corrTag: n => (un1(n) ? 'מספר אחד' : n + ' מספרים') + ' לתיקון ברחוב הזה (↻)',
             ajHn1Exists: n => 'המספר ' + n + ' כבר קיים ב־WME ברחוב הזה: לא הוצב דבר.',
+            ajHn1ExistsAt: (n, d, ou, loin) => 'המספר ' + n + ' כבר קיים ב־WME ברחוב הזה, במרחק ' + d + ' מ׳ מכתובת ה־BAN (' + ou + '): לא הוצב דבר.' + (loin ? ' אם הוא ממוקם שגוי, יש לתקן אותו קודם.' : ''),
+            ajHn1OuSeg: s => 'מקטע ' + s,
+            ajHn1OuRpp: 'RPP',
             ajHn1Rights: 'WME לא זיהה אותך כעורך (שם ודרגה אינם קריאים): טען מחדש את WME ונסה שוב.',
             ajHn1Lock: (n, v) => 'מספר ' + n + ' יהפוך להצעה בשמירה: ' + (v ? 'המקטע שלו נעול ברמה ' + v + ', מעל הדרגה שלך' : 'WME לא מאפשר לך לערוך ישירות את מספרי הבתים של המקטע') + '; עורך בדרגה מספקת יאשר אותה.',
             ajHn1Bloque: v => (v ? 'המקטע שלו נעול ברמה ' + v + ', מעל הדרגה שלך' : 'המקטע שלו מחוץ לאזורי העריכה שלך') + ': המספר הזה יהפוך להצעה בשמירה, לאישור עורך בדרגה מספקת.',
@@ -4569,6 +4593,7 @@
         // Un numéro BAN est « dans WME » si un numéro identique est à moins de RAYON_M et porte le même nom de voie (1), ou est sur
         // un segment rattaché à la voie (2), ou est à moins de PROCHE_M (3). Couples tranchés pour toute la commune, règle 1 d'abord.
         const SEG_MAX_M = 80;     // au-delà, une adresse BAN n'a « aucun segment proche »
+        const EXISTE_PRES_M = 100; // 0.31.20 — au-delà, « déjà dans WME » ajoute « s'il est mal placé, corrigez-le d'abord »
         const RAYON_M = 150;      // un même numéro plus loin est une autre adresse
         const PROCHE_M = 30;
         // Adresse au bout d'une allée : pas de segment de sa voie à SEG_MAX_M, une allée à ALLEE_MAX_M, sa voie à RUE_RPP_M ⇒ RPP à la position BAN.
@@ -5386,7 +5411,28 @@
             // numéros » d'une voie ne pose que des numéros de segment, comme avant ; les RPP restent au « + », un par un.
             const sansRppLot = !!(opt && opt.lot && opt.rppLot === false);
             const poses = [];
-            const vus = new Set((existants || []).map(n => normNum(n)));
+            // 0.31.20 — 70 Route de Lyon, Avignon (20/12) : « déjà dans WME » sans rien autour, le 70 était à 893 m (70 Impasse Favot
+            // rattaché à la Route de Lyon). Le refus reste (un doublon sur la voie se corrige, il ne se reproduit pas ; WME, lui,
+            // l'accepte : mesuré le soir même, deux HN 70 enregistrés), mais le plus proche des existants de ce numéro est retenu (`existeOu` : distance, segment ou RPP) pour que le message dise où il est.
+            const numEx = x => x && typeof x === 'object' ? x.n : x;
+            const vus = new Set((existants || []).map(x => normNum(numEx(x))));
+            // 0.31.21 (relecture indépendante) : un existant du même numéro SANS position (pose WBC en attente lue au journal, lieu
+            // de géométrie illisible) peut être celui qui bloque, tout près ⇒ aucun lieu n'est dit (ancien message) plutôt qu'un faux.
+            // Coordonnées non finies (NaN) = sans position. `loin` : au-delà de EXISTE_PRES_M, le message conseille de le corriger.
+            const existantProche = (cle, a) => {
+                const m = versMetres(a.lat), [px, py] = m(a.lon, a.lat);
+                let b = null, sansLieu = false;
+                for (const x of existants || []) {
+                    if (x == null) continue;
+                    if (typeof x !== 'object') { if (normNum(x) === cle) sansLieu = true; continue; }
+                    if (normNum(x.n) !== cle) continue;
+                    if (!Number.isFinite(x.lon) || !Number.isFinite(x.lat)) { sansLieu = true; continue; }
+                    const [qx, qy] = m(x.lon, x.lat), d = Math.hypot(qx - px, qy - py);
+                    if (!b || d < b.d) b = { n: x.n, d, seg: x.seg != null ? x.seg : null, rpp: !!x.rpp };
+                }
+                if (sansLieu || !b) return null;
+                return Object.assign(b, { d: Math.round(b.d), loin: b.d > EXISTE_PRES_M });
+            };
             // Dans l'ordre des numéros : quand le quota coupe, pas de trou au milieu de la rue.
             const ordre = (voie.adresses || []).slice().sort((x, y) => (parseInt(x.brut, 10) || 0) - (parseInt(y.brut, 10) || 0) || String(x.brut).localeCompare(String(y.brut)));
             for (const a of ordre) {
@@ -5400,7 +5446,7 @@
                 const number = numeroHn(a.brut);
                 if (!number) { ecartes.format++; continue; }
                 const cle = normNum(number);
-                if (vus.has(cle)) { ecartes.existe++; continue; }
+                if (vus.has(cle)) { ecartes.existe++; if (!ecartes.existeOu) ecartes.existeOu = existantProche(cle, a); continue; }
                 const m = versMetres(a.lat), [px, py] = m(a.lon, a.lat);
                 const plusProche = liste => {
                     let b = null, bd = SEG_MAX_M;
@@ -11537,7 +11583,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         const tous = Core.segsDesExistants(v.nom, v.segs, ids, segs, resultat && resultat.voies);
         for (let k = 0; k < tous.length; k += 250) {
             const lot = await sdk.DataModel.HouseNumbers.fetchHouseNumbers({ segmentIds: tous.slice(k, k + 250) });
-            for (const h of lot || []) existants.push(h.number);
+            for (const h of lot || []) { const c = h && h.geometry && h.geometry.coordinates; existants.push(c ? { n: h.number, lon: c[0], lat: c[1], seg: h.segmentId } : h.number); }
         }
         try {
             const dans = new Set(tous);
@@ -11560,9 +11606,22 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             let ad;
             try { ad = (await sdk.DataModel.Venues.getAddress({ venueId: String(p.id) })) || {}; }
             catch (e) { log('adresse du RPP ' + p.id + ' : ' + e.message); throw new Error(t('illisibleRpp')); }
-            if (ad.houseNumber && ad.street && memeNomBan(ad.street.name, v.nom)) existants.push(ad.houseNumber);
+            if (ad.houseNumber && ad.street && memeNomBan(ad.street.name, v.nom)) { const c = centreLieu(p.geometry); existants.push(c ? { n: ad.houseNumber, lon: c[0], lat: c[1], rpp: true } : ad.houseNumber); }
         }
         return { segs, existants, attendus: ids.length, charges: l.length };
+    }
+
+    // Point d'un lieu (RPP) : le point, ou la moyenne des sommets d'un polygone ; null si illisible.
+    // 0.31.21 (relecture indépendante) : coordonnées non finies ⇒ null ; anneau fermé (1er sommet répété) compté une fois.
+    function centreLieu(g) {
+        const fini = c => Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1]);
+        if (!g || !g.coordinates) return null;
+        if (g.type === 'Point') return fini(g.coordinates) ? [g.coordinates[0], g.coordinates[1]] : null;
+        let r = g.type === 'Polygon' && g.coordinates[0];
+        if (!Array.isArray(r) || !r.length || !r.every(fini)) return null;
+        const z = r[r.length - 1];
+        if (r.length > 1 && z[0] === r[0][0] && z[1] === r[0][1]) r = r.slice(0, -1);
+        return [r.reduce((x, c) => x + c[0], 0) / r.length, r.reduce((x, c) => x + c[1], 0) / r.length];
     }
 
     // Échec d'une étape : sdk.Editing.undo jusqu'au nombre de modifications d'avant le geste (filet après les retraits explicites).
@@ -12276,6 +12335,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
                     else if (e.ville) msg = [t('ajHnVille', villesTxt(), v.nom, commune), true];
                     else if (e.horsCom) msg = [t('ajHnHorsCom', nb(e.horsCom)), true];
                     else if (!admisTotal) msg = [t('ajHnNoSeg') + msgAlt(), true];
+                    else if (e.existe && e.existeOu) msg = [t('ajHn1ExistsAt', num, nb(e.existeOu.d), e.existeOu.rpp ? t('ajHn1OuRpp') : t('ajHn1OuSeg', e.existeOu.seg), e.existeOu.loin), true];
                     else if (e.existe) msg = [t('ajHn1Exists', num), true];
                     else if (e.loin) msg = [t('ajHn1Far', num) + msgAlt(), true];
                     else msg = [t('ajHnNone'), true];
