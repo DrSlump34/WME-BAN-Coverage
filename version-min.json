@@ -122,7 +122,9 @@
     "0.31.14": "df27af4357aec3d56fc04a6f7e0c06b641c248164535e95cba8ba5cc0983549a",
     "0.31.15": "b21d3b4b0c212d586e3df355d5dcb4d2eb69f84ba465f8d8855633adf816b93f",
     "0.31.16": "534a638a3b7fccf5b955c42e10bce97a54347775a43db7ee3709b6740bfb3651",
-    "0.31.17": "b0de5f38e413f4212d2843402132dae5b835c47bdfc7167343e8c6482f055bf7"
+    "0.31.17": "b0de5f38e413f4212d2843402132dae5b835c47bdfc7167343e8c6482f055bf7",
+    "0.31.18": "2a3c4fc5127ce96ac088a97245301064b903f35d617a4afd7950b92a7cada726",
+    "0.31.19": "06b1724a0f02c6b99658e30ef521ab944f581ddb570a844e23d477edfa16ad2b"
   },
   "_lisezmoi": "Version minimale autorisée et empreinte SHA-256 du code de chaque version publiée (texte de l’enveloppe _wmeIntegre, fins de ligne LF). Une version plus ancienne, une copie modifiée ou une version absente ne démarre pas."
 }

@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.17
+// @version      0.31.19
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -5897,8 +5897,13 @@
             if (s.length && !(r.streets && Array.isArray(r.streets.objects))) return 'streets.objects';
             const v = r.venues && r.venues.objects;
             if (v != null && !Array.isArray(v)) return 'venues.objects';
+            // 0.31.18 — Porto-Vecchio (19/12) : un lieu ORDINAIRE peut porter la catégorie « Résidence » sans être un RPP
+            // (residential faux ou absent : mesuré, WME n'écrit pas la clé sur tous les lieux). Seule la clé disparue de
+            // TOUS les lieux d'un carreau qui en compte au moins deux de catégorie résidentielle signale un renommage.
+            // quoi === 'rpp' (relecture des doublons AVANT une conversion HN ⇒ RPP, relecture indépendante 20/12) : prudence, un seul
+            // lieu résidentiel sans la clé nulle part suffit à refuser — mieux vaut un « illisible » qu'un RPP posé en double.
             const rpp = (v || []).filter(x => x && Array.isArray(x.categories) && x.categories.some(c => CAT_RPP.includes(c)));
-            if (rpp.length && !rpp.some(x => x.residential === true)) return 'residential';
+            if (rpp.length >= (quoi === 'rpp' ? 1 : 2) && !rpp.some(x => x.residential === true) && !v.some(x => x && 'residential' in x)) return 'residential';
             return '';
         }
         return { formeWme, ordreNum, rppEnAttente, numAdresse, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, memeNomVoie, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, cloreReservations, rendreAnnulees, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
@@ -12696,7 +12701,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         const b = [lon - dLon, lat - dLat, lon + dLon, lat + dLat].map(x => +x.toFixed(6)).join(',');
         try {
             const r = await wmeUneFois(cheminWme('features', '/row-Descartes/app/Features') + '?bbox=' + b + '&language=' + encodeURIComponent(_lang) + '&v=2&apiV2=true&zoomLevel=17&roadTypes=' + ROAD_TYPES + '&venueLevel=4&venueFilter=1,1,1,1');
-            const forme = Core.formeWme(r);
+            const forme = Core.formeWme(r, 'rpp');
             if (forme) { log('RPP publiés autour : forme inattendue (' + forme + ')'); return null; }
             const streets = new Map(((r.streets && r.streets.objects) || []).map(x => [x.id, x]));
             return { rpps: ((r.venues && r.venues.objects) || []).filter(x => x && x.residential && x.geometry), streets };
