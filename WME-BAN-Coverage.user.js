@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.21
+// @version      0.31.22
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -7831,6 +7831,8 @@
         let bas = null, basT = 0;
         vueEl.addEventListener('mousedown', ev => { bas = ev.button === 0 ? [ev.clientX, ev.clientY] : null; basT = Date.now(); }, true);
         vueEl.addEventListener('mousedown', fermerBulle);
+        vueEl.addEventListener('mousedown', laisserPasserBoutonSel, true);
+        vueEl.addEventListener('mousedown', cacherRepere, true);
         // 0.30.42 — l'avis (bilan d'un geste lancé depuis la carte) ne capte plus la souris : il se ferme dès qu'on appuie sur la carte.
         vueEl.addEventListener('mousedown', () => { if (avis) avis.hidden = true; }, true);
         vueEl.addEventListener('mouseup', async ev => {
@@ -7869,7 +7871,7 @@
                 numero: !!(ev.target && ev.target.closest && ev.target.closest('.house-number')) };
             setTimeout(() => { majBoutonSel().catch(e => log('bouton ⇄ : ' + e.message)); }, CLIC_SEL_ATTENTE_MS);
         }, true);
-        try { sdk.Events.on({ eventName: 'wme-map-move', eventHandler: () => { cacherFiche(); bulleBougee(); suivreBoutonSel().catch(e => log('bouton ⇄ : ' + e.message)); } }); } catch (e) { }
+        try { sdk.Events.on({ eventName: 'wme-map-move', eventHandler: () => { cacherFiche(); bulleBougee(); suivreBoutonSel().catch(e => log('bouton ⇄ : ' + e.message)); placerRepere().catch(e => log('repère : ' + e.message)); } }); } catch (e) { }
     }
 
     function dessiner(points) {
@@ -7905,6 +7907,49 @@
         await new Promise(r => setTimeout(r, 2500));
         return true;
     }
+    // 0.31.22 — InstantT (Discord, 23/12) : un numéro cliqué dans la liste était centré, mais rien ne disait lequel c'était « dans le
+    // dédale des numéros de rue ». Un anneau et quatre flèches le montrent REPERE_MS, suivent la carte et laissent passer la souris ;
+    // un appui sur la carte les retire. Repère sur l'objet de WME s'il est visible (ni hors carte, ni sous la fenêtre), sinon sur le
+    // point BAN. Rien n'est montré si la fenêtre s'est fermée ou la commune a changé pendant le centrage (apresCentrage).
+    const REPERE_MS = 5000, REPERE_RECALES_MS = [150, 500, 1200, 2500];
+    let repere = null, repereCible = null, repereJeton = 0;
+    function cacherRepere() { repereJeton++; repereCible = null; if (repere) repere.hidden = true; }
+    async function placerRepere() {
+        const c = repereCible, j = repereJeton;
+        if (!c || !repere) return;
+        const b = bornesCarte(), f = ovEl && ovEl.ownerDocument === document && ovEl.classList.contains('open') ? ovEl.getBoundingClientRect() : null;
+        const vu = q => q[0] >= b.gauche && q[0] <= b.droite && q[1] >= b.haut && q[1] <= b.bas && !(f && q[0] >= f.left && q[0] <= f.right && q[1] >= f.top && q[1] <= f.bottom);
+        let p = null;
+        for (const ll of c) { const q = await pixelDe(ll); if (q && vu(q)) { p = q; break; } }
+        if (j !== repereJeton) return;
+        repere.hidden = !p;
+        if (p) { repere.style.left = Math.round(p[0]) + 'px'; repere.style.top = Math.round(p[1]) + 'px'; }
+    }
+    function montrerRepere(points) {
+        cacherRepere();
+        const c = points.filter(p => p && Number.isFinite(p.lon) && Number.isFinite(p.lat));
+        if (!c.length) return;
+        if (!repere) {
+            repere = document.createElement('div');
+            repere.id = 'wbc-repere';
+            repere.setAttribute('aria-hidden', 'true');
+            const fl = a => '<g transform="rotate(' + a + ')"><g class="fl"><path class="bord" stroke-width="5" stroke-linejoin="round" d="M0 -30 L-9 -43 L-3 -43 L-3 -56 L3 -56 L3 -43 L9 -43 Z"/><path class="trait" d="M0 -30 L-9 -43 L-3 -43 L-3 -56 L3 -56 L3 -43 L9 -43 Z"/></g></g>';
+            repere.innerHTML = '<svg viewBox="-60 -60 120 120"><circle class="bord" r="24" stroke-width="7"/><circle class="trait" r="24" stroke-width="3.5"/>' + [0, 90, 180, 270].map(fl).join('') + '</svg>';
+            repere.hidden = true;
+            document.body.appendChild(repere);
+        }
+        repereCible = c;
+        const j = repereJeton, suivre = () => { if (j === repereJeton) placerRepere().catch(e => log('repère : ' + e.message)); };
+        suivre();
+        for (const ms of REPERE_RECALES_MS) setTimeout(suivre, ms);
+        setTimeout(() => { if (j === repereJeton) cacherRepere(); }, REPERE_MS);
+    }
+    function apresCentrage(centrage, points) {
+        cacherRepere();
+        const j = repereJeton;
+        centrage.then(() => { if (j === repereJeton) montrerRepere(points); }).catch(e => log('repère : ' + e.message));
+    }
+    const pointsRepere = a => [a.wlon != null ? { lon: a.wlon, lat: a.wlat } : null, { lon: a.lon, lat: a.lat }];
     async function centrerLibre(lon, lat, zoomLevel) {
         if (horsVoiesEnCorrection([lon, lat, lon, lat])) { refusCarteFigee(); return; }
         try {
@@ -8450,6 +8495,17 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-bulle-raison { margin-top: 4px; color: #b23c00; }
 #wbc-selbtn { position: fixed; z-index: 10051; max-width: 260px; font: 11px/1.45 'Rubik','Open Sans',sans-serif; color: var(--wbc-text); }
 #wbc-selbtn[hidden] { display: none; }
+#wbc-selbtn.passe { opacity: .35; }
+#wbc-repere { position: fixed; z-index: 10050; width: 0; height: 0; pointer-events: none; }
+#wbc-repere[hidden] { display: none; }
+#wbc-repere svg { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; overflow: visible; }
+#wbc-repere .bord { stroke: #fff; fill: #fff; }
+#wbc-repere .trait { stroke: #d5006d; fill: #d5006d; }
+#wbc-repere circle { fill: none !important; }
+#wbc-repere .fl { animation: wbc-vise .7s ease-in-out infinite alternate; }
+@keyframes wbc-vise { from { transform: scale(1.25); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { #wbc-repere .fl { animation: none; } }
+#wbc-selbtn.passe, #wbc-selbtn.passe * { pointer-events: none; }
 #wbc-selbtn .wbc-bulle-btn { box-shadow: 0 2px 8px rgba(0,0,0,.3); white-space: nowrap; }
 #wbc-selbtn .wbc-bulle-raison { padding: 3px 7px; border: 1px solid var(--wbc-border); border-radius: 6px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
 #wbc-avis { position: fixed; z-index: 10052; max-width: 320px; padding: 8px 10px; border: 1px solid #b23c00; border-radius: 8px; background: #fff3e0;
@@ -9491,6 +9547,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         const autre = !resultat || !r || resultat.commune.code !== r.commune.code;
         resultat = r;
         cacherBoutonSel();
+        cacherRepere();
         rppVus = new Map();
         majRppVus();
         vue.ouverte = null;
@@ -10231,7 +10288,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     }
 
 
-    // >>> DSX-DOCK 1.0.10 — rangement partagé des boutons de carte des scripts de DrSlump34.
+    // >>> DSX-DOCK 1.0.13 — rangement partagé des boutons de carte des scripts de DrSlump34.
     // Copie IDENTIQUE dans chaque script (source : Projets/DSX-Dock/dsx-dock.js ; contrôle :
     // node Projets/DSX-Dock/verifier-copies.js). Ne pas modifier ici : modifier la source, puis recopier.
     //
@@ -10245,7 +10302,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     //  - Le VRAI élément est déplacé, jamais recréé : ses écouteurs suivent.
     //  - Priorité pour rester visible : actif, puis épinglé (📌 dans le panneau), puis ordre fixe (identifiant).
     const dsxDock = (() => {
-        const V = '1.0.10';
+        const V = '1.0.13';
         const cmp = (a, b) => {
             const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
             for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0 ? -1 : 1; }
@@ -10258,14 +10315,14 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         const ecrireEpingles = a => { try { localStorage.setItem(CLE_EPINGLES, JSON.stringify(a)); } catch (e) { } };
         const langue = () => { const l = String(document.documentElement.lang || navigator.language || 'en').toLowerCase(); return l.startsWith('pt') ? (l.includes('br') ? 'pt-BR' : 'pt') : (l.startsWith('iw') ? 'he' : l.slice(0, 2)); };
         const TXT = {
-            en: { plus: n => n + ' more script button' + (n > 1 ? 's' : ''), titre: 'Other script buttons', epingler: 'Keep in the column', desepingler: 'Stop keeping in the column', aide: 'Right-click a button in the column to pin or unpin it.' },
-            fr: { plus: n => n + ' autre' + (n > 1 ? 's' : '') + ' bouton' + (n > 1 ? 's' : '') + ' de script', titre: 'Autres boutons de scripts', epingler: 'Garder dans la colonne', desepingler: 'Ne plus garder dans la colonne', aide: 'Clic droit sur un bouton de la colonne pour l\'épingler ou le désépingler.' },
-            de: { plus: n => n + ' weitere Skript-Schaltfläche' + (n > 1 ? 'n' : ''), titre: 'Weitere Skript-Schaltflächen', epingler: 'In der Leiste behalten', desepingler: 'Nicht mehr in der Leiste behalten', aide: 'Rechtsklick auf eine Schaltfläche der Leiste, um sie anzuheften oder zu lösen.' },
-            es: { plus: n => n + ' botón' + (n > 1 ? 'es' : '') + ' de script más', titre: 'Otros botones de scripts', epingler: 'Mantener en la columna', desepingler: 'Dejar de mantener en la columna', aide: 'Clic derecho en un botón de la columna para anclarlo o desanclarlo.' },
-            it: { plus: n => n > 1 ? 'Altri ' + n + ' pulsanti di script' : 'Un altro pulsante di script', titre: 'Altri pulsanti di script', epingler: 'Tieni nella colonna', desepingler: 'Non tenere più nella colonna', aide: 'Clic destro su un pulsante della colonna per agganciarlo o sganciarlo.' },
-            'pt-BR': { plus: n => 'Mais ' + n + ' botão' + (n > 1 ? 'ões' : '') + ' de script', titre: 'Outros botões de scripts', epingler: 'Manter na coluna', desepingler: 'Deixar de manter na coluna', aide: 'Clique com o botão direito num botão da coluna para fixá-lo ou desafixá-lo.' },
-            pt: { plus: n => 'Mais ' + n + ' botão' + (n > 1 ? 'ões' : '') + ' de script', titre: 'Outros botões de scripts', epingler: 'Manter na coluna', desepingler: 'Deixar de manter na coluna', aide: 'Clique com o botão direito num botão da coluna para o fixar ou desafixar.' },
-            he: { plus: n => n > 1 ? 'עוד ' + n + ' כפתורי סקריפטים' : 'עוד כפתור סקריפט אחד', titre: 'כפתורי סקריפטים נוספים', epingler: 'להשאיר בעמודה', desepingler: 'להפסיק להשאיר בעמודה', aide: 'לחיצה ימנית על כפתור בעמודה מצמידה אותו או מבטלת את ההצמדה.' },
+            en: { plus: n => n + ' more script button' + (n > 1 ? 's' : ''), titre: 'Other script buttons', epingler: 'Keep in the column', desepingler: 'Stop keeping in the column', aide: 'Click 📌 here to keep a button in the column. In the column, right-click a button to pin or unpin it.' },
+            fr: { plus: n => n + ' autre' + (n > 1 ? 's' : '') + ' bouton' + (n > 1 ? 's' : '') + ' de script', titre: 'Autres boutons de scripts', epingler: 'Garder dans la colonne', desepingler: 'Ne plus garder dans la colonne', aide: 'Ici, cliquez sur 📌 pour garder un bouton dans la colonne. Dans la colonne, clic droit sur un bouton pour l\'épingler ou le désépingler.' },
+            de: { plus: n => n + ' weitere Skript-Schaltfläche' + (n > 1 ? 'n' : ''), titre: 'Weitere Skript-Schaltflächen', epingler: 'In der Leiste behalten', desepingler: 'Nicht mehr in der Leiste behalten', aide: 'Hier auf 📌 klicken, um eine Schaltfläche in der Leiste zu behalten. In der Leiste: Rechtsklick auf eine Schaltfläche, um sie anzuheften oder zu lösen.' },
+            es: { plus: n => n + (n > 1 ? ' botones' : ' botón') + ' de script más', titre: 'Otros botones de scripts', epingler: 'Mantener en la columna', desepingler: 'Dejar de mantener en la columna', aide: 'Haz clic en 📌 aquí para mantener un botón en la columna. En la columna: clic derecho en un botón para anclarlo o desanclarlo.' },
+            it: { plus: n => n > 1 ? 'Altri ' + n + ' pulsanti di script' : 'Un altro pulsante di script', titre: 'Altri pulsanti di script', epingler: 'Tieni nella colonna', desepingler: 'Non tenere più nella colonna', aide: 'Clicca su 📌 qui per tenere un pulsante nella colonna. Nella colonna: clic destro su un pulsante per agganciarlo o sganciarlo.' },
+            'pt-BR': { plus: n => 'Mais ' + n + (n > 1 ? ' botões' : ' botão') + ' de script', titre: 'Outros botões de scripts', epingler: 'Manter na coluna', desepingler: 'Deixar de manter na coluna', aide: 'Clique em 📌 aqui para manter um botão na coluna. Na coluna: clique com o botão direito num botão para fixá-lo ou desafixá-lo.' },
+            pt: { plus: n => 'Mais ' + n + (n > 1 ? ' botões' : ' botão') + ' de script', titre: 'Outros botões de scripts', epingler: 'Manter na coluna', desepingler: 'Deixar de manter na coluna', aide: 'Clique em 📌 aqui para manter um botão na coluna. Na coluna: clique com o botão direito num botão para o fixar ou desafixar.' },
+            he: { plus: n => n > 1 ? 'עוד ' + n + ' כפתורי סקריפטים' : 'עוד כפתור סקריפט אחד', titre: 'כפתורי סקריפטים נוספים', epingler: 'להשאיר בעמודה', desepingler: 'להפסיק להשאיר בעמודה', aide: 'לחיצה על 📌 כאן משאירה כפתור בעמודה. בעמודה: לחיצה ימנית על כפתור מצמידה אותו או מבטלת את ההצמדה.' },
         };
         const tx = () => TXT[langue()] || TXT.en;
 
@@ -10292,7 +10349,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 #dsx-panneau .dsx-epingle { width: 26px; height: 26px; min-height: 0; padding: 0; border: none; border-radius: 50%; background: none; cursor: pointer; opacity: .45; font-size: 13px; }
 #dsx-panneau .dsx-epingle[aria-pressed="true"], #dsx-panneau .dsx-epingle:hover { opacity: 1; background: #e3f2fd; }
 #dsx-panneau :focus-visible { outline: 2px solid #1976d2; outline-offset: 1px; }
-#dsx-panneau .dsx-aide { margin: 6px 4px 0; font-size: 11px; color: #566372; }
+#dsx-panneau .dsx-aide { width: 0; min-width: calc(100% - 8px); margin: 6px 4px 0; font-size: 11px; color: #566372; }
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-panneau { background: var(--wme-studio-surface, #2b2f33); color: var(--wme-studio-text, #e8eaed); border-color: var(--wme-studio-border, #4a5056); }
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-panneau .dsx-ligne:hover { background: var(--wme-studio-hover, #454b52); }
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-panneau .dsx-aide { color: var(--wme-studio-text-secondary, #b6c0ca); }
@@ -10981,7 +11038,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             vue.curseur = k;
             const lon = a.wlon != null ? a.wlon : a.lon, lat = a.wlon != null ? a.wlat : a.lat;
             // 0.30.34 : centrer ne gêne pas l'enregistrement (segment déchargé mesuré sans effet, 28/11) ⇒ plus de refus.
-            centrerLibre(lon, lat, 19);
+            apresCentrage(centrerLibre(lon, lat, 19), pointsRepere(a));
             return;
         }
         const rg = ev.target.closest('[data-rppgo]');
@@ -10989,7 +11046,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             const [i, k] = rg.dataset.rppgo.split(':').map(Number), a = resultat.voies[i].adresses[k];
             vue.curseurRpp = i + ':' + k;
             rendre();
-            centrerLibre(a.wlon, a.wlat, 19);
+            apresCentrage(centrerLibre(a.wlon, a.wlat, 19), pointsRepere(a));
             return;
         }
         const bt = ev.target.closest('[data-bantrop]');
@@ -11010,7 +11067,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         if (npp && resultat) {
             const x = (resultat.rppNonPrincipaux || [])[+npp.dataset.npp];
             listesOuvertes.add('npp');
-            if (x && Number.isFinite(x.lon)) centrerLibre(x.lon, x.lat, 18);
+            if (x && Number.isFinite(x.lon)) apresCentrage(centrerLibre(x.lon, x.lat, 18), [x]);
             return;
         }
         const nppOne = ev.target.closest('[data-nppone]');
@@ -11039,7 +11096,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         const sg = ev.target.closest('[data-sig]');
         if (sg && resultat) {
             const x = sigListe(resultat)[+sg.dataset.sig];
-            if (x && Number.isFinite(x.lon)) centrerLibre(x.lon, x.lat, 19);
+            if (x && Number.isFinite(x.lon)) apresCentrage(centrerLibre(x.lon, x.lat, 19), [x]);
             return;
         }
         const bn = ev.target.closest('[data-banadr]');
@@ -11073,7 +11130,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             const x = ex.dataset.trop != null ? resultat.enTrop[+ex.dataset.trop] : resultat.doublons[+ex.dataset.doublon];
             tropMontre = x;
             majCalque();
-            centrerLibre(x.lon, x.lat, 19);
+            apresCentrage(centrerLibre(x.lon, x.lat, 19), [x]);
             return;
         }
         const l = ev.target.closest('tr[data-voie]');
@@ -11093,11 +11150,11 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         rendre();
         // Depuis la LISTE de la fenêtre : la carte se centre toujours sur l'adresse, au zoom 19 au moins (auteur, 21/11 ; la
         // 0.28.07 ne recentrait plus qu'une adresse hors de vue — signalé par Glenan56). Un clic sur la CARTE ne recentre jamais.
-        Promise.resolve().then(async () => {
+        apresCentrage(Promise.resolve().then(async () => {
             let z = 19;
             try { z = Math.max(19, await sdk.Map.getZoomLevel()); } catch (e) { }
             await centrerLibre(a.lon, a.lat, z);
-        }).catch(() => centrerLibre(a.lon, a.lat, 19));
+        }).catch(() => centrerLibre(a.lon, a.lat, 19)), pointsRepere(a));
         const b = ovEl.querySelector('[data-adr="' + i + ':' + k + '"]');
         if (b) b.focus({ preventScroll: false });
     }
@@ -13120,6 +13177,34 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
     const SEL_MARGE_PX = 16, SEL_BOUGE_PX = 200, CLIC_SEL_MS = 2000, CLIC_SEL_ATTENTE_MS = 350, SEL_STABLE_MS = 2500, SEL_RECALES_MS = [400, 1200, 2500];
     let boutonSel = null, selCible = null, selDepart = null, selJeton = 0, dernierClicCarte = null, selDepuis = 0;
     function cacherBoutonSel(raison) { if (raison && boutonSel && !boutonSel.hidden) log('bouton ⇄ caché : ' + raison); selJeton++; selCible = null; selDepart = null; if (boutonSel) boutonSel.hidden = true; }
+    // 0.31.22 — Mike_2985 (Discord, 23/12) : un numéro qu'on glisse sur une maison couverte par le bouton « ⇄ » ne pouvait pas y être
+    // posé : le bouton recevait le relâchement à la place de la carte. Dès qu'on appuie sur la carte et jusqu'au relâchement, le
+    // bouton s'estompe et laisse passer la souris ; il redevient cliquable après, une fois l'événement remis à la carte. Si l'appui
+    // a déplacé l'objet (une modification de plus en attente), le bouton part : il cachait le numéro posé, et la conversion serait refusée.
+    // Appui commencé AVANT l'affichage (clic puis glissé dans les CLIC_SEL_ATTENTE_MS) : le bouton attend le relâchement (selRemis).
+    const SEL_DEPLACE_MS = [60, 500];
+    let appuiCarte = false, selRemis = false;
+    function laisserPasserBoutonSel() {
+        const montre = !!boutonSel && !boutonSel.hidden;
+        appuiCarte = true;
+        selRemis = false;
+        if (montre) boutonSel.classList.add('passe');
+        const j = selJeton, avant = enAttente();
+        const deplace = async () => { const n0 = await avant, n1 = await enAttente(); return n0 != null && n1 != null && n1 > n0; };
+        const siDeplace = async () => {
+            if (await deplace() && j === selJeton) cacherBoutonSel('objet déplacé, modification en attente');
+        };
+        const fin = () => {
+            appuiCarte = false;
+            if (selRemis) { selRemis = false; setTimeout(() => deplace().then(d => d ? null : majBoutonSel()).catch(e => log('bouton ⇄ : ' + e.message)), SEL_DEPLACE_MS[1]); }
+            if (montre) for (const ms of SEL_DEPLACE_MS) setTimeout(() => siDeplace().catch(e => log('bouton ⇄ : ' + e.message)), ms);
+            window.removeEventListener('mouseup', fin, true);
+            window.removeEventListener('blur', fin);
+            setTimeout(() => { if (boutonSel) boutonSel.classList.remove('passe'); }, 0);
+        };
+        window.addEventListener('mouseup', fin, true);
+        window.addEventListener('blur', fin);
+    }
     const llDe = (x, y) => Promise.resolve().then(() => sdk.Map.getLonLatFromPixel({ x, y })).catch(() => null);
     // RPP sélectionné (lieu résidentiel) ⇒ son adresse : RPP trouvé de même numéro, à 10 m au plus (même règle depuis la 0.28).
     async function adresseDuRpp(id) {
@@ -13226,6 +13311,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         // bouton grisé et l'avis « Rien n'est converti… Demandez à un éditeur de rang suffisant » à côté du numéro. Ce refus tient au
         // rang, l'éditeur n'y peut rien : WBC se tait ici aussi ; le motif reste dit si la conversion est lancée depuis la voie.
         if (r.motif === t('suggMixte')) { log('bouton ⇄ non montré : rang insuffisant (suggestion)'); return; }
+        if (appuiCarte) { selRemis = true; return; }
         if (!boutonSel) {
             boutonSel = document.createElement('div');
             boutonSel.id = 'wbc-selbtn';
@@ -13467,6 +13553,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         rattacher();
         ovEl.classList.remove('open');
         cacherBoutonSel();
+        cacherRepere();
         rendreCalquesWme();
         majFab();
         appliquerVisibilite();
@@ -13491,7 +13578,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
     // 1545→1920 par-dessus ; la fenêtre restaurée (x 1336, 520 px) passait dessous. On SONDE la carte de droite à gauche à
     // trois hauteurs : le premier point où l'élément du dessus (hors WBC) appartient à la vue de la carte donne le bord
     // droit réellement visible. Rien trouvé sur 70 % de la largeur : on garde le bord de la carte.
-    const PAS_SONDE = 8, IGNORE_SONDE = '#wbc-ov, #wbc-bulle, #wbc-fiche, #wbc-avis, #wbc-selbtn';
+    const PAS_SONDE = 8, IGNORE_SONDE = '#wbc-ov, #wbc-bulle, #wbc-fiche, #wbc-avis, #wbc-selbtn, #wbc-repere';
     function bordDroitVisible(r, vue) {
         if (!vue || typeof document.elementsFromPoint !== 'function') return r.right;
         let droite = r.right;
