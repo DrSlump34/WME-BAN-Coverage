@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.31.22
+// @version      0.31.23
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -4596,6 +4596,7 @@
         const EXISTE_PRES_M = 100; // 0.31.20 — au-delà, « déjà dans WME » ajoute « s'il est mal placé, corrigez-le d'abord »
         const RAYON_M = 150;      // un même numéro plus loin est une autre adresse
         const PROCHE_M = 30;
+        const SUPERPOSE_M = 3;    // 0.30.29 — un numéro WME à cette distance d'une adresse BAN de même numéro est posé DESSUS
         // Adresse au bout d'une allée : pas de segment de sa voie à SEG_MAX_M, une allée à ALLEE_MAX_M, sa voie à RUE_RPP_M ⇒ RPP à la position BAN.
         const ALLEE_MAX_M = 80, RUE_RPP_M = 250;
         const MARGE_NOM = 0.003;  // ≈ 300 m : un segment du même nom au-delà est un homonyme
@@ -4851,7 +4852,6 @@
             // posés au mètre près sur leurs adresses BAN. Le « 5 » de la place, caché sous le « 5 » de la rue, rendait « trouvé » le
             // 5 place Lamourguier (règle 2) alors qu'aucun numéro n'est visible à son adresse. Un numéro WME posé sur l'adresse BAN
             // d'une AUTRE voie au même numéro (à SUPERPOSE_M) appartient à cette adresse-là : il ne compte pour aucune autre voie.
-            const SUPERPOSE_M = 3;
             // Relevé pendant la boucle des couples, qui mesure déjà ces distances (banc-perf : un index à part coûtait 150 à 2 000 ms
             // sur une commune dense numérotée à 100 %). voiesSous : numéro WME ⇒ voies BAN dont l'adresse au même numéro est dessous.
             const voiesSous = new Map();
@@ -5371,6 +5371,27 @@
         // pour les allées et le hors agglo (branches à part). Sans statut (voie construite à la main), rien ne change.
         const NOM_VOISIN = new Set(['autreArticle', 'autreType', 'orthographe', 'nomPartiel', 'numeroRoute']);
         const voieSousAutreNom = v => !!v && (NOM_VOISIN.has(v.statutNom) || ((v.statutNom === 'different' || v.statutNom === 'sansNom') && !v.nomAbsent));
+        // 0.31.23 — existants d'une voie, sans ceux posés (à SUPERPOSE_M) sur l'adresse BAN d'une AUTRE voie au même numéro : même règle
+        // que l'analyse (0.30.29). Un numéro à PROCHE_M ou moins d'une adresse de la voie, ou sans position, reste compté ; une voie de même
+        // nom (déléguée comprise) n'est jamais une « autre » voie. Relecture indépendante (24/12) : la même maison inscrite deux fois dans la BAN, à
+        // quelques mètres (deux déléguées, rue et résidence), recevait sinon un second numéro.
+        function existantsDeLaVoie(voie, existants, voies) {
+            if (!Array.isArray(voies) || !existants || !existants.length) return existants;
+            const voulus = new Set((voie.adresses || []).map(a => normNum(a.brut)));
+            const cand = existants.filter(x => x && typeof x === 'object' && Number.isFinite(x.lon) && Number.isFinite(x.lat) && voulus.has(normNum(x.n)));
+            if (!cand.length) return existants;
+            const nom = normNom(voie.nom), kx = 111320 * Math.cos(cand[0].lat * Math.PI / 180);
+            const siens = new Set(), autres = new Set();
+            for (const w of voies) {
+                if (!w) continue;
+                const sienne = normNom(w.nom) === nom, rayon = sienne ? PROCHE_M : SUPERPOSE_M, dLat = rayon / 110540;
+                for (const a of w.adresses || []) for (const x of cand) {
+                    if (Math.abs(a.lat - x.lat) > dLat || Math.hypot((a.lon - x.lon) * kx, (a.lat - x.lat) * 110540) > rayon) continue;
+                    if (normNum(a.brut) === normNum(x.n)) (sienne ? siens : autres).add(x);
+                }
+            }
+            return autres.size ? existants.filter(x => !autres.has(x) || siens.has(x)) : existants;
+        }
         function planHn(voie, commune, segs, existants, reste, opt) {
             const voiesBan = opt && opt.voies;
             const bonNom = s => memeNomVoie(s.nom, voie.nom, voiesBan);
@@ -5415,6 +5436,10 @@
             // rattaché à la Route de Lyon). Le refus reste (un doublon sur la voie se corrige, il ne se reproduit pas ; WME, lui,
             // l'accepte : mesuré le soir même, deux HN 70 enregistrés), mais le plus proche des existants de ce numéro est retenu (`existeOu` : distance, segment ou RPP) pour que le message dise où il est.
             const numEx = x => x && typeof x === 'object' ? x.n : x;
+            // 0.31.23 — Rue / Place Lulli, La Roche-sur-Yon (Mike_2985, 23/12) : des « Rue Lulli » 2 à 8 posés sur les adresses BAN de la
+            // PLACE. L'analyse ne les compte pas pour la rue (0.30.29), mais la pose les prenait pour les siens et refusait le « + ».
+            // En lot, l'ancien refus reste : ces cas se décident un par un.
+            if (!(opt && opt.lot)) existants = existantsDeLaVoie(voie, existants, opt && opt.voies);
             const vus = new Set((existants || []).map(x => normNum(numEx(x))));
             // 0.31.21 (relecture indépendante) : un existant du même numéro SANS position (pose WBC en attente lue au journal, lieu
             // de géométrie illisible) peut être celui qui bloque, tout près ⇒ aucun lieu n'est dit (ancien message) plutôt qu'un faux.
@@ -5591,6 +5616,23 @@
                 if (d < bd) { bd = d; best = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]; }
             }
             return best;
+        }
+        // 0.31.23 — sylvain19300, Glenan56 (23/12) : point d'entrée d'un RPP à ENTREE_RECUL_M du segment, côté lieu, et non dessus : si la
+        // route est redessinée, il reste du bon côté. Au plus la moitié de la distance au lieu. Laissé sur le segment si une autre voie
+        // passerait alors aussi près que la sienne (le guidage prend la plus proche). Au carrefour, l'entrée touche plusieurs voies : la
+        // sienne reste à r exactement (l'entrée est son point le plus proche du lieu) ; une voie plus près que r est donc une autre.
+        const ENTREE_RECUL_M = 2;
+        function entreeReculee(entree, lon, lat, traces) {
+            const m = versMetres(entree[1]), [ex, ey] = m(entree[0], entree[1]), [px, py] = m(lon, lat);
+            const d = Math.hypot(px - ex, py - ey);
+            if (!Number.isFinite(d) || d < 1) return entree;
+            const r = Math.min(ENTREE_RECUL_M, d / 2), q = [entree[0] + (lon - entree[0]) * r / d, entree[1] + (lat - entree[1]) * r / d];
+            for (const c of traces || []) {
+                if (!c || c.length < 2) continue;
+                const touche = distTrace(entree[0], entree[1], c) <= 0.5;
+                if (distTrace(q[0], q[1], c) <= (touche ? r - 0.1 : r)) return entree;
+            }
+            return q;
         }
         // 0.29.04 — Bulle d'un point de la carte : du côté OPPOSÉ à son segment (demande de l'auteur, 24/11 : posée en haut à droite,
         // elle masquait la rue et l'endroit où replacer le numéro). 0.29.06 : COLLÉE au point (l'auteur : « à proximité, mais du
@@ -5952,7 +5994,7 @@
             if (rpp.length >= (quoi === 'rpp' ? 1 : 2) && !rpp.some(x => x.residential === true) && !v.some(x => x && 'residential' in x)) return 'residential';
             return '';
         }
-        return { formeWme, ordreNum, rppEnAttente, numAdresse, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, memeNomVoie, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, cloreReservations, rendreAnnulees, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
+        return { entreeReculee, SUPERPOSE_M, NON_ROULABLES, formeWme, ordreNum, rppEnAttente, numAdresse, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, memeNomVoie, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, cloreReservations, rendreAnnulees, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
     })();
     // ==/WBC-CORE==
 
@@ -7201,7 +7243,7 @@
         // Lecture de WME en échec : les points restent gris, sans rien affirmer.
         pts.forEach(a => { a.dansWme = undefined; });
         let presents = null;
-        if (pts.length) { try { presents = await marquerPresents(pts, ext); } catch (e) { pts.forEach(a => { a.dansWme = undefined; }); log('BAN de la vue, numéros de WME : ' + e.message); } }
+        if (pts.length) { try { presents = await marquerPresents(pts, ext, res.adresses); } catch (e) { pts.forEach(a => { a.dansWme = undefined; }); log('BAN de la vue, numéros de WME : ' + e.message); } }
         if (perime()) return;
         dessinerDirect(pts);
         // 0.31.17 (relecture) : « Certifiées » coché ⇒ le plafond compte les points dessinés, pas toute l'emprise lue.
@@ -7295,19 +7337,28 @@
         }
         return out;
     }
-    async function marquerPresents(pts, ext) {
+    async function marquerPresents(pts, ext, toutes) {
         const parNum = new Map();
         for (const w of await numerosWme(ext)) { if (!w.num) continue; const l = parNum.get(w.num); if (l) l.push(w); else parNum.set(w.num, [w]); }
         // Comme l'analyse : couples tranchés règle par règle (nom d'abord), puis au plus près ; un numéro de WME ne sert qu'UNE fois
         // (sinon un « 5 » à l'angle de deux rues cerclerait les deux « 5 » de la BAN).
         const couples = [];
+        // 0.31.23 — comme l'analyse (0.30.29) : un numéro posé sur l'adresse d'une AUTRE voie au même numéro (Rue / Place Lulli) est à elle.
+        // Lu sur toutes les adresses reçues : la vue n'en dessine parfois qu'une partie.
+        const sous = new Map();
+        for (const b of toutes || pts) for (const w of parNum.get(Core.normNum(b.n, b.rep)) || []) {
+            if (!w.pt || Math.hypot((w.pt[0] - b.lon) * Math.cos(b.lat * Math.PI / 180) * 111320, (w.pt[1] - b.lat) * 111320) > Core.SUPERPOSE_M) continue;
+            const l = sous.get(w);
+            if (l) l.add(Core.normNom(b.voie)); else sous.set(w, new Set([Core.normNom(b.voie)]));
+        }
+        const dAutreVoie = (w, nom) => { const l = sous.get(w); return !!l && l.size > (l.has(nom) ? 1 : 0); };
         for (const a of pts) {
             a.dansWme = false;
             const k = Math.cos(a.lat * Math.PI / 180) * 111320, nom = Core.normNom(a.voie);
             for (const w of parNum.get(Core.normNum(a.n, a.rep)) || []) {
                 const dm = w.pt ? Math.hypot((w.pt[0] - a.lon) * k, (w.pt[1] - a.lat) * 111320) : Infinity;
                 const regle = !!nom && w.noms.has(nom) && (!w.pt || dm <= DIRECT_RAYON_M) ? 1 : dm <= DIRECT_PROCHE_M ? 3 : 0;
-                if (regle) couples.push({ a, w, regle, dm });
+                if (regle && !(dm > Core.SUPERPOSE_M && dAutreVoie(w, nom))) couples.push({ a, w, regle, dm });
             }
         }
         couples.sort((p, q) => p.regle - q.regle || p.dm - q.dm);
@@ -11808,8 +11859,14 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             try { await DM.Venues.deleteVenue({ venueId: vid }); okPoi = true; } catch (e2) { okPoi = await defaireJusqua(n0); }
             return { ok: false, erreur: 'adresse du POI refusée (' + e.message + ')', critique: okPoi ? null : t('ajRppCritPoi', p.number), reste: !okPoi };
         }
-        const entree = p.entree || (seg && seg.coords && seg.coords.length > 1 ? Core.pointLePlusProche(p.lon, p.lat, seg.coords) : null);
+        let entree = p.entree || (seg && seg.coords && seg.coords.length > 1 ? Core.pointLePlusProche(p.lon, p.lat, seg.coords) : null);
         if (entree) {
+            // 0.31.23 — reculé vers le lieu, sauf si une autre voie roulable est aussi près ; voies illisibles ⇒ laissé sur le segment.
+            try {
+                const traces = ((await DM.Segments.getAll()) || []).filter(s => s && !Core.NON_ROULABLES.has(s.roadType)).map(s => s.geometry && s.geometry.coordinates)
+                    .filter(c => c && c.some(([x]) => x > entree[0] - 0.001) && c.some(([x]) => x < entree[0] + 0.001) && c.some(([, y]) => y > entree[1] - 0.001) && c.some(([, y]) => y < entree[1] + 0.001));
+                entree = Core.entreeReculee(entree, p.lon, p.lat, traces);
+            } catch (e) { log('RPP ' + p.number + ' : point d\'entrée laissé sur le segment — ' + e.message); }
             // 0.30.43 — OliveStChi (30/11) : flèche d'entrée plus petite qu'à la main. Le SDK attend isEntry / isExit / isPrimary ;
             // « entry / exit » étaient ignorés, et WME posait un point NON principal (mesuré : Landerneau, Val en Vignes). Valeurs
             // d'un RPP posé à la main, relues par le SDK : entrée, pas sortie, principal.
@@ -12941,7 +12998,9 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             }
             const pl = Core.planHn(v, resultat.commune.nom, segs, existants, Infinity, { voies: resultat.voies });
             await noterBlocagesHn1(pl.poses);
-            v.apercuHn = { hn: pl.poses.filter(p => !p.rpp).length, allee: pl.poses.filter(p => p.rpp && p.direct).length, rpp: pl.poses.filter(p => p.rpp && !p.direct).length, loin: pl.ecartes.loin, nomEcart: !pl.admis && pl.nomsVoie.length ? pl.nomsVoie[0] : '' };
+            // 0.31.23 (relecture indépendante) : le bouton compte ce que le LOT posera ; les « + » suivent le plan un par un.
+            const pLot = Core.planHn(v, resultat.commune.nom, segs, existants, Infinity, { voies: resultat.voies, lot: true });
+            v.apercuHn = { hn: pLot.poses.filter(p => !p.rpp).length, allee: pLot.poses.filter(p => p.rpp && p.direct).length, rpp: pLot.poses.filter(p => p.rpp && !p.direct).length, loin: pLot.ecartes.loin, nomEcart: !pl.admis && pl.nomsVoie.length ? pl.nomsVoie[0] : '' };
             if (vue.ouverte === i && !hnEnCours) rendre();
         } catch (e) { log('aperçu ' + v.nom + ' : ' + e.message); }
     }
