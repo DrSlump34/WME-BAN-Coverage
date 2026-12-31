@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.32.00
+// @version      0.32.01
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -100,7 +100,7 @@
             sbOpen: 'Open the window',
             sbHelp: 'Help',
             hWhatT: 'What is compared',
-            hWhatB: "<p>The <b>BAN</b> is the reference: every address it lists should exist in WME, either as a house number on a segment (HN) or as a residential place (RPP).</p><p><b>Sources</b>, read live: the <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, French State; Licence Ouverte Etalab 2.0; the revision date of the commune’s Base Adresse Locale is shown under its name when the BAN publishes one); the commune boundaries and lists of <b>geo.api.gouv.fr</b> (Découpage administratif API, INSEE and IGN data, Licence Ouverte Etalab 2.0); the public <b>BAN reports API</b> (signalement.adresse.data.gouv.fr) for the state of reports; and WME from the same servers as the editor. The area does not need to be displayed or loaded. Since 12/11/2026, Waze accredits the BAN for France (display and assisted creation of house numbers, Map Data Attribution page); adding a whole street stays an L6 gesture; one number at a time is open to all ranks; all under quota.</p><p><b>What leaves the browser</b>: to geo.api.gouv.fr, in “Map centre” mode, the map centre ROUNDED to 3 decimals (about 100 m), and your commune searches — no identity, no cookie; to the BAN and the reports API, the municipality code; at startup, at most once a day, GitHub (version-min.json, the minimum version: a withdrawn version does not start) and GreasyFork (new version) are only read. To data.geopf.fr (IGN Géoplateforme), with the WBC box of the Layers menu ticked: the extent of the view, from zoom 18, without cookie. Nothing else; your user name goes to no third party (only to Waze’s own Discuss, for the Copy button).</p><p><b>Report to the BAN</b>: opens the official tool (signalement.adresse.data.gouv.fr) in a new tab, on the street or the number; WBC sends nothing, you fill in and send the form. For a WME number the BAN lacks, the prefilled comment carries the address read in Waze (“Address present in Waze: …”): check, change or clear it before sending.</p><p><b>BAN of the view</b>: with the WBC box of the Layers menu ticked and no analysis shown there, the BAN addresses of the view appear from zoom 18, in grey (read only); circled in green when WME already has the same number on the same street or within 30 m (saved house numbers, residential places). <b>Ctrl+click</b> (Cmd+click on Mac) on the map button: the commune at the centre is analysed, or its recent scan reopened, and shown on the map without opening the window. While the WBC window is open, the WME layers “House numbers” and “Residential” are shown; closing it puts them back as they were.</p>",
+            hWhatB: "<p>The <b>BAN</b> is the reference: every address it lists should exist in WME, either as a house number on a segment (HN) or as a residential place (RPP).</p><p><b>Sources</b>, read live: the <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, French State; Licence Ouverte Etalab 2.0; the revision date of the commune’s Base Adresse Locale is shown under its name when the BAN publishes one); the commune boundaries and lists of <b>geo.api.gouv.fr</b> (Découpage administratif API, INSEE and IGN data, Licence Ouverte Etalab 2.0); the public <b>BAN reports API</b> (signalement.adresse.data.gouv.fr) for the state of reports; and WME from the same servers as the editor. The area does not need to be displayed or loaded. Since 12/11/2026, Waze accredits the BAN for France (display and assisted creation of house numbers, Map Data Attribution page); adding a whole street stays an L6 gesture; one number at a time is open to all ranks; all under quota.</p><p><b>What leaves the browser</b>: to geo.api.gouv.fr, in “Map centre” mode, the map centre ROUNDED to 3 decimals (about 100 m), your commune searches and, for the city of a number, the municipality code (list of its former communes) — no identity, no cookie; to the BAN and the reports API, the municipality code; at startup, at most once a day, GitHub (version-min.json, the minimum version: a withdrawn version does not start) and GreasyFork (new version) are only read. To data.geopf.fr (IGN Géoplateforme), with the WBC box of the Layers menu ticked: the extent of the view, from zoom 18, without cookie. Nothing else; your user name goes to no third party (only to Waze’s own Discuss, for the Copy button).</p><p><b>Report to the BAN</b>: opens the official tool (signalement.adresse.data.gouv.fr) in a new tab, on the street or the number; WBC sends nothing, you fill in and send the form. For a WME number the BAN lacks, the prefilled comment carries the address read in Waze (“Address present in Waze: …”): check, change or clear it before sending.</p><p><b>BAN of the view</b>: with the WBC box of the Layers menu ticked and no analysis shown there, the BAN addresses of the view appear from zoom 18, in grey (read only); circled in green when WME already has the same number on the same street or within 30 m (saved house numbers, residential places). <b>Ctrl+click</b> (Cmd+click on Mac) on the map button: the commune at the centre is analysed, or its recent scan reopened, and shown on the map without opening the window. While the WBC window is open, the WME layers “House numbers” and “Residential” are shown; closing it puts them back as they were.</p>",
             hMatchT: 'When is a number found',
             hMatchB: '<p>A BAN address is found when WME has the same number (suffixes included: <i>bis</i>, <i>ter</i>, letters) less than 150 m away, and:</p><table class="wbc-help-table"><tr><td>1</td><td>on a street with the same name (main or alternate name), or one that differs only by an article (“Avenue Sembrancher” = “Avenue de Sembrancher”; the name gap is still reported);</td></tr><tr><td>2</td><td>or on a segment that carries this street\'s addresses, <b>named or not</b>;</td></tr><tr><td>3</td><td>or less than 30 m from the address.</td></tr></table><p>Rule 1 is tried first everywhere, then 2, then 3. A WME number is used only once.</p>',
             hNamesT: 'The «\u00a0WME street\u00a0» column',
@@ -179,7 +179,7 @@
             thGap: 'Gap',
             thGapCourt: 'Gap',
             thRep: 'Marks',
-            thRepTip: '↻ numbers to correct · ↔ numbers found off their BAN point · RPP duplicating a number. Hover a mark for details.',
+            thRepTip: '↻ numbers to correct · ↔ numbers found off their BAN point · RPP duplicating a number · ⚑ pending BAN reports. Hover a mark for details.',
             thCommune: 'Commune',
             thMiss: 'Missing',
             nameNone: 'no name',
@@ -369,6 +369,7 @@
             sigT: (n, a) => 'BAN reports (' + n + (a ? ', ' + a + ' pending' : '') + ')',
             sigTip: 'Every report sent to the BAN for this municipality (by anyone), with its outcome. A click centres the map.',
             sigVoieT: n => 'BAN reports on this street (' + n + ')',
+            sigAttente: (n) => n + (n === '1' ? ' BAN report pending' : ' BAN reports pending') + ' on this street',
             sigSt: s => ({ PENDING: 'pending', PROCESSED: 'processed', IGNORED: 'rejected', EXPIRED: 'expired' })[s] || s,
             sigDem: (k, v) => ({ nom: 'name → ' + v, num: 'number → ' + v, voie: 'street → ' + v, del: 'deletion', create: 'creation', missing: 'missing address', autre: 'position or parcels' })[k] || k,
             sigMotif: m => 'reason: ' + m,
@@ -427,6 +428,9 @@
             suggMixte: 'Not converted: one of the two objects would be a suggestion and the other a direct edit, and WME does not save them together. Ask an editor of sufficient rank.',
             rhnCritRpp: n => 'RPP ' + n + ' removed with no number placed: undo (Ctrl+Z) in WME',
             ajHnNonLu: 'Residential place not created: the list of former communes could not be read, so the city is uncertain. Try again in a moment.',
+            ajHnAncNonLu: 'Some segments of this street still follow the old rule: primary name without a city. The list of former communes could not be read, so the right city is unknown. Try again in a moment.',
+            ajHnVilleNue: (v, w) => 'Residential place not created: the city “' + v + '” is not in WME here, but “' + w + '” is. If they are the same place, creating it would make a second city: ask a Country Manager to rename “' + w + '”. If not, create the place by hand.',
+            ajHnVilles: l => 'This street crosses several cities: ' + l + '. Give each segment its own.',
             ajHnAncienne: (r, c) => 'Some segments of this street still follow the old rule: primary name without a city. Give them the primary name “' + r + ' / ' + c + '” (road number as an alternate), save, then try again.',
             ajHnSansAltRoute: (r, c) => 'Some segments have only a road number, without a city: if they are “' + r + '”, give them the primary name “' + r + ' / ' + c + '” and keep the number as an alternate.',
             rhnT: n => 'RPP of this street (' + n + ')',
@@ -573,6 +577,7 @@
             namesCsv: 'Names to check (CSV)',
             namesCsvTip: 'The streets whose WME name differs from the BAN, with their segments and a WME link: to fix or to report.',
             namesNone: 'No name gap to export.',
+            namesPart: n => n + (n === 1 ? ' commune is' : ' communes are') + ' missing from the file: no usable saved detail. Open ' + (n === 1 ? 'it' : 'them') + ', or relaunch the department.',
             hTrackT: 'Following up and reporting',
             hTrackB: '<p><b>Département map</b>: after a département, each commune is coloured by coverage (light = little, dark = much). Hover it for its figures; zoomed out, a click opens it.</p><p><b>Missing number</b>: with its street open, a dotted line goes to the segment that should probably carry it; its id is in the CSV.</p><p><b>Select the segments</b> of a street from its row: its segments are selected in WME.</p><p><b>Progress</b>: the CSV export is also a snapshot. Later, <i>Compare</i> reads it back and gives the change street by street (or commune by commune). Nothing is stored anywhere else.</p><p><b>Names to check (CSV)</b>: the streets to rename, with a WME link each, to fix or to send to the area managers.</p><p><b>Street tools</b>: in the expanded row of a street, icons with a counter — select the segments, add the house numbers, next street, report to the BAN or contact the town hall; the name of each shows on hover.</p><p><b>Commune boundary</b>: the polygon icon next to the exports draws the administrative boundary of the commune on the map; the choice is kept.</p>',
             certOnlyTip: "Certified addresses only",
@@ -617,7 +622,7 @@
             sbOpen: 'Ouvrir la fenêtre',
             sbHelp: 'Aide',
             hWhatT: 'Ce qui est comparé',
-            hWhatB: "<p>La <b>BAN</b> est le référentiel\u00a0: chaque adresse qu’elle recense devrait exister dans WME, en numéro sur un segment (HN) ou en point résidentiel (RPP).</p><p><b>Sources</b>, lues en direct\u00a0: la <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, État français\u00a0; Licence Ouverte Etalab 2.0\u00a0; la date de révision de la Base Adresse Locale de la commune est affichée sous son nom quand la BAN la publie)\u00a0; les contours et listes de communes de <b>geo.api.gouv.fr</b> (API Découpage administratif, données INSEE et IGN, Licence Ouverte Etalab 2.0)\u00a0; l’<b>API publique des signalements BAN</b> (signalement.adresse.data.gouv.fr) pour l’état des signalements\u00a0; et WME sur les mêmes serveurs que l’éditeur. La zone n’a pas besoin d’être affichée ni chargée. Depuis le 12/11/2026, Waze accrédite la BAN pour la France (affichage et création assistée des numéros de rue, page Map Data Attribution)\u00a0; l’ajout d’une voie entière reste un geste de L6\u00a0; un numéro à la fois est ouvert à tous les rangs\u00a0; le tout sous quota.</p><p><b>Ce qui part du navigateur</b>\u00a0: vers geo.api.gouv.fr, en mode «\u00a0Centre de la carte\u00a0», le centre de la carte ARRONDI à 3 décimales (environ 100\u00a0m), et vos recherches de commune — sans identité ni cookie\u00a0; vers la BAN et l’API des signalements, le code INSEE de la commune\u00a0; au démarrage, une fois par jour au plus, GitHub (version-min.json, la version minimale\u00a0: une version retirée ne démarre pas) et GreasyFork (nouvelle version) sont seulement lus. Vers data.geopf.fr (Géoplateforme de l’IGN), case WBC du menu Calques cochée\u00a0: l’emprise de la vue, à partir du zoom 18, sans cookie. Rien d’autre\u00a0; votre pseudo ne part vers aucun tiers (seulement vers le Discuss de Waze, pour le bouton Copier).</p><p><b>Signaler à la BAN</b>\u00a0: ouvre l’outil officiel (signalement.adresse.data.gouv.fr) dans un nouvel onglet, sur la voie ou le numéro\u00a0; WBC n’envoie rien, c’est vous qui remplissez et envoyez le formulaire. Pour un numéro de WME absent de la BAN, le commentaire prérempli porte l’adresse lue dans Waze («\u00a0Adresse présente dans Waze\u00a0: …\u00a0»)\u00a0: relisez-le, modifiez-le ou effacez-le avant d’envoyer.</p><p><b>BAN de la vue</b>\u00a0: case WBC du menu Calques cochée et aucune analyse affichée à cet endroit, les adresses BAN de la vue s’affichent à partir du zoom 18, en gris (lecture seule)\u00a0; cerclées de vert quand WME a déjà le même numéro sur la même voie ou à moins de 30\u00a0m (numéros enregistrés, lieux résidentiels). <b>Ctrl+clic</b> (Cmd+clic sur Mac) sur le bouton de la carte\u00a0: la commune au centre est analysée, ou son balayage récent rouvert, et montrée sur la carte sans ouvrir la fenêtre. Tant que la fenêtre de WBC est ouverte, les calques WME «\u00a0Numéros de rue\u00a0» et «\u00a0Résidentiel\u00a0» sont affichés\u00a0; à sa fermeture, ils reprennent leur état d’avant.</p>",
+            hWhatB: "<p>La <b>BAN</b> est le référentiel\u00a0: chaque adresse qu’elle recense devrait exister dans WME, en numéro sur un segment (HN) ou en point résidentiel (RPP).</p><p><b>Sources</b>, lues en direct\u00a0: la <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, État français\u00a0; Licence Ouverte Etalab 2.0\u00a0; la date de révision de la Base Adresse Locale de la commune est affichée sous son nom quand la BAN la publie)\u00a0; les contours et listes de communes de <b>geo.api.gouv.fr</b> (API Découpage administratif, données INSEE et IGN, Licence Ouverte Etalab 2.0)\u00a0; l’<b>API publique des signalements BAN</b> (signalement.adresse.data.gouv.fr) pour l’état des signalements\u00a0; et WME sur les mêmes serveurs que l’éditeur. La zone n’a pas besoin d’être affichée ni chargée. Depuis le 12/11/2026, Waze accrédite la BAN pour la France (affichage et création assistée des numéros de rue, page Map Data Attribution)\u00a0; l’ajout d’une voie entière reste un geste de L6\u00a0; un numéro à la fois est ouvert à tous les rangs\u00a0; le tout sous quota.</p><p><b>Ce qui part du navigateur</b>\u00a0: vers geo.api.gouv.fr, en mode «\u00a0Centre de la carte\u00a0», le centre de la carte ARRONDI à 3 décimales (environ 100\u00a0m), vos recherches de commune et, pour la ville d’un numéro, le code INSEE de la commune (liste de ses communes déléguées et associées) — sans identité ni cookie\u00a0; vers la BAN et l’API des signalements, le code INSEE de la commune\u00a0; au démarrage, une fois par jour au plus, GitHub (version-min.json, la version minimale\u00a0: une version retirée ne démarre pas) et GreasyFork (nouvelle version) sont seulement lus. Vers data.geopf.fr (Géoplateforme de l’IGN), case WBC du menu Calques cochée\u00a0: l’emprise de la vue, à partir du zoom 18, sans cookie. Rien d’autre\u00a0; votre pseudo ne part vers aucun tiers (seulement vers le Discuss de Waze, pour le bouton Copier).</p><p><b>Signaler à la BAN</b>\u00a0: ouvre l’outil officiel (signalement.adresse.data.gouv.fr) dans un nouvel onglet, sur la voie ou le numéro\u00a0; WBC n’envoie rien, c’est vous qui remplissez et envoyez le formulaire. Pour un numéro de WME absent de la BAN, le commentaire prérempli porte l’adresse lue dans Waze («\u00a0Adresse présente dans Waze\u00a0: …\u00a0»)\u00a0: relisez-le, modifiez-le ou effacez-le avant d’envoyer.</p><p><b>BAN de la vue</b>\u00a0: case WBC du menu Calques cochée et aucune analyse affichée à cet endroit, les adresses BAN de la vue s’affichent à partir du zoom 18, en gris (lecture seule)\u00a0; cerclées de vert quand WME a déjà le même numéro sur la même voie ou à moins de 30\u00a0m (numéros enregistrés, lieux résidentiels). <b>Ctrl+clic</b> (Cmd+clic sur Mac) sur le bouton de la carte\u00a0: la commune au centre est analysée, ou son balayage récent rouvert, et montrée sur la carte sans ouvrir la fenêtre. Tant que la fenêtre de WBC est ouverte, les calques WME «\u00a0Numéros de rue\u00a0» et «\u00a0Résidentiel\u00a0» sont affichés\u00a0; à sa fermeture, ils reprennent leur état d’avant.</p>",
             hMatchT: 'Quand un numéro est trouvé',
             hMatchB: '<p>Une adresse BAN est trouvée quand WME porte le même numéro (suffixes compris\u00a0: <i>bis</i>, <i>ter</i>, lettres) à moins de 150\u00a0m, et\u00a0:</p><table class="wbc-help-table"><tr><td>1</td><td>sur une voie du même nom (nom principal ou alternatif), ou qui n’en diffère que par un article («\u00a0Avenue Sembrancher\u00a0» = «\u00a0Avenue de Sembrancher\u00a0»\u00a0; l’écart de nom reste signalé)\u00a0;</td></tr><tr><td>2</td><td>ou sur un segment qui porte les adresses de cette voie, <b>nommé ou non</b>\u00a0;</td></tr><tr><td>3</td><td>ou à moins de 30\u00a0m de l’adresse.</td></tr></table><p>La règle 1 est essayée partout d’abord, puis la 2, puis la 3. Un numéro WME ne sert qu’une fois.</p>',
             hNamesT: 'La colonne «\u00a0Voie WME\u00a0»',
@@ -696,7 +701,7 @@
             thGap: 'Écart',
             thGapCourt: 'Écart',
             thRep: 'Repères',
-            thRepTip: '↻ numéros à corriger · ↔ numéros trouvés décalés de leur point BAN · RPP en double d’un numéro. Survolez un repère pour le détail.',
+            thRepTip: '↻ numéros à corriger · ↔ numéros trouvés décalés de leur point BAN · RPP en double d’un numéro · ⚑ signalements à la BAN en attente. Survolez un repère pour le détail.',
             thCommune: 'Commune',
             thMiss: 'Manq.',
             nameNone: 'sans nom',
@@ -886,6 +891,7 @@
             sigT: (n, a) => 'Signalements à la BAN (' + n + (a ? ', dont ' + a + ' en attente' : '') + ')',
             sigTip: 'Tous les signalements envoyés à la BAN pour cette commune (par quiconque), avec leur suite. Un clic centre la carte.',
             sigVoieT: n => 'Signalements à la BAN sur cette voie (' + n + ')',
+            sigAttente: (n) => n + (n === '1' ? ' signalement à la BAN en attente' : ' signalements à la BAN en attente') + ' sur cette voie',
             sigSt: s => ({ PENDING: 'en attente', PROCESSED: 'traité', IGNORED: 'refusé', EXPIRED: 'expiré' })[s] || s,
             sigDem: (k, v) => ({ nom: 'nom → ' + v, num: 'numéro → ' + v, voie: 'voie → ' + v, del: 'suppression', create: 'création', missing: 'adresse manquante', autre: 'position ou parcelles' })[k] || k,
             sigMotif: m => 'motif\u00a0: ' + m,
@@ -944,6 +950,9 @@
             suggMixte: 'Rien n’est converti\u00a0: l’un des deux objets passerait en suggestion et l’autre en modification directe, et WME ne les enregistre pas ensemble. Demandez à un éditeur de rang suffisant.',
             rhnCritRpp: n => 'RPP ' + n + ' retiré sans numéro posé\u00a0: annulez (Ctrl+Z) dans WME',
             ajHnNonLu: 'Lieu résidentiel non créé\u00a0: la liste des communes déléguées et associées n’a pas pu être lue, la ville n’est donc pas sûre. Réessayez dans un instant.',
+            ajHnAncNonLu: 'Des segments de cette voie suivent encore l’ancienne règle\u00a0: nom principal sans commune. La liste des communes déléguées et associées n’a pas pu être lue, la ville à mettre n’est donc pas connue. Réessayez dans un instant.',
+            ajHnVilleNue: (v, w) => 'Lieu résidentiel non créé\u00a0: la ville «\u00a0' + v + '\u00a0» n’est pas dans WME ici, mais «\u00a0' + w + '\u00a0» y est. Si c’est le même endroit, l’écrire créerait une seconde ville\u00a0: demandez à un Country Manager de renommer «\u00a0' + w + '\u00a0». Sinon, créez le lieu à la main.',
+            ajHnVilles: l => 'Cette voie traverse plusieurs villes\u00a0: ' + l + '. Mettez à chaque segment la sienne.',
             ajHnAncienne: (r, c) => 'Des segments de cette voie suivent encore l’ancienne règle\u00a0: nom principal sans commune. Mettez «\u00a0' + r + ' / ' + c + '\u00a0» en principal (le numéro de route en alternatif), enregistrez, puis relancez.',
             ajHnSansAltRoute: (r, c) => 'Des segments n’ont qu’un numéro de route, sans commune\u00a0: s’ils sont bien «\u00a0' + r + '\u00a0», mettez «\u00a0' + r + ' / ' + c + '\u00a0» en principal et gardez le numéro en alternatif.',
             rhnT: n => 'RPP de cette voie (' + n + ')',
@@ -1090,6 +1099,7 @@
             namesCsv: 'Noms à vérifier (CSV)',
             namesCsvTip: 'Les voies dont le nom WME diffère de la BAN, avec leurs segments et un lien WME\u00a0: à corriger ou à signaler.',
             namesNone: 'Aucun écart de nom à exporter.',
+            namesPart: n => n + (n === 1 ? ' commune manque' : ' communes manquent') + ' dans le fichier\u00a0: pas de détail utilisable en mémoire. Ouvrez-' + (n === 1 ? 'la' : 'les') + ', ou relancez le département.',
             hTrackT: 'Suivre et signaler',
             hTrackB: '<p><b>Carte du département</b>\u00a0: après un département, chaque commune est colorée selon sa couverture (clair = peu, foncé = beaucoup). Le survol donne ses chiffres\u00a0; carte dézoomée, un clic l’ouvre.</p><p><b>Numéro manquant</b>\u00a0: voie ouverte, un pointillé mène au segment qui devrait probablement le porter\u00a0; son identifiant est dans le CSV.</p><p><b>Sélectionner les segments</b> d’une voie depuis sa ligne\u00a0: ils sont sélectionnés dans WME.</p><p><b>Avancement</b>\u00a0: l’export CSV sert aussi de relevé. Plus tard, <i>Comparer</i> le relit et donne l’écart voie par voie (ou commune par commune). Rien n’est gardé ailleurs.</p><p><b>Noms à vérifier (CSV)</b>\u00a0: les voies à renommer, chacune avec un lien WME, à corriger ou à transmettre aux responsables de la zone.</p><p><b>Outils de la voie</b>\u00a0: dans la ligne dépliée d’une voie, des icônes à compteur — sélectionner les segments, ajouter les numéros, voie suivante, signaler à la BAN ou contacter la mairie\u00a0; le nom de chacune s’affiche au survol.</p><p><b>Contour de la commune</b>\u00a0: l’icône de polygone, à côté des exports, trace sur la carte le contour administratif de la commune\u00a0; le choix est retenu.</p>',
             certOnlyTip: "Adresses certifiées seulement",
@@ -1134,7 +1144,7 @@
             sbOpen: 'Fenster öffnen',
             sbHelp: 'Hilfe',
             hWhatT: 'Was verglichen wird',
-            hWhatB: "<p>Die <b>BAN</b> ist die Referenz: jede Adresse, die sie aufführt, sollte im WME vorhanden sein, als Hausnummer an einem Segment (HN) oder als Wohnort (RPP).</p><p><b>Quellen</b>, live gelesen: die <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, französischer Staat; Licence Ouverte Etalab 2.0; das Revisionsdatum der Base Adresse Locale der Gemeinde steht unter ihrem Namen, wenn die BAN es veröffentlicht); Gemeindegrenzen und -listen von <b>geo.api.gouv.fr</b> (API Découpage administratif, Daten von INSEE und IGN, Licence Ouverte Etalab 2.0); die öffentliche <b>API der BAN-Meldungen</b> (signalement.adresse.data.gouv.fr) für den Stand der Meldungen; und das WME von denselben Servern wie der Editor. Der Bereich muss weder angezeigt noch geladen sein. Seit dem 12.11.2026 erkennt Waze die BAN für Frankreich an (Anzeige und unterstützte Erstellung von Hausnummern, Seite Map Data Attribution); das Hinzufügen einer ganzen Straße bleibt eine Geste von L6; eine Nummer nach der anderen steht allen Rängen offen; alles im Kontingent.</p><p><b>Was den Browser verlässt</b>: an geo.api.gouv.fr im Modus „Kartenmitte“ die auf 3 Dezimalstellen GERUNDETE Kartenmitte (etwa 100 m) und Ihre Gemeindesuchen — ohne Identität, ohne Cookie; an die BAN und die Meldungs-API der Gemeindecode; beim Start, höchstens einmal am Tag, werden GitHub (version-min.json, Mindestversion: eine zurückgezogene Version startet nicht) und GreasyFork (neue Version) nur gelesen. An data.geopf.fr (Géoplateforme des IGN), bei angehakter WBC-Box im Menü Ebenen: der Ausschnitt der Ansicht, ab Zoom 18, ohne Cookie. Sonst nichts; Ihr Benutzername geht an keinen Dritten (nur an das Discuss von Waze, für die Schaltfläche Kopieren).</p><p><b>An die BAN melden</b>: öffnet das offizielle Werkzeug (signalement.adresse.data.gouv.fr) in einem neuen Tab, für die Straße oder die Nummer; WBC sendet nichts, Sie füllen das Formular aus und senden es. Für eine WME-Nummer, die der BAN fehlt, enthält der vorausgefüllte Kommentar die in Waze gelesene Adresse („Adresse présente dans Waze: …“): vor dem Senden prüfen, ändern oder löschen.</p><p><b>BAN der Ansicht</b>: Ist die WBC-Box im Menü Ebenen angehakt und dort keine Analyse angezeigt, erscheinen die BAN-Adressen der Ansicht ab Zoom 18 in Grau (nur lesend); grün umrandet, wenn das WME dieselbe Nummer schon an derselben Straße oder im Umkreis von 30 m hat (gespeicherte Hausnummern, Wohnorte). <b>Strg+Klick</b> (Cmd+Klick auf dem Mac) auf die Kartenschaltfläche: die Gemeinde in der Kartenmitte wird analysiert oder ihr neuer Scan wieder geöffnet und auf der Karte gezeigt, ohne das Fenster zu öffnen. Solange das WBC-Fenster offen ist, werden die WME-Ebenen „Hausnummern“ und „Wohngebäude“ angezeigt; beim Schließen erhalten sie ihren vorherigen Zustand zurück.</p>",
+            hWhatB: "<p>Die <b>BAN</b> ist die Referenz: jede Adresse, die sie aufführt, sollte im WME vorhanden sein, als Hausnummer an einem Segment (HN) oder als Wohnort (RPP).</p><p><b>Quellen</b>, live gelesen: die <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, französischer Staat; Licence Ouverte Etalab 2.0; das Revisionsdatum der Base Adresse Locale der Gemeinde steht unter ihrem Namen, wenn die BAN es veröffentlicht); Gemeindegrenzen und -listen von <b>geo.api.gouv.fr</b> (API Découpage administratif, Daten von INSEE und IGN, Licence Ouverte Etalab 2.0); die öffentliche <b>API der BAN-Meldungen</b> (signalement.adresse.data.gouv.fr) für den Stand der Meldungen; und das WME von denselben Servern wie der Editor. Der Bereich muss weder angezeigt noch geladen sein. Seit dem 12.11.2026 erkennt Waze die BAN für Frankreich an (Anzeige und unterstützte Erstellung von Hausnummern, Seite Map Data Attribution); das Hinzufügen einer ganzen Straße bleibt eine Geste von L6; eine Nummer nach der anderen steht allen Rängen offen; alles im Kontingent.</p><p><b>Was den Browser verlässt</b>: an geo.api.gouv.fr im Modus „Kartenmitte“ die auf 3 Dezimalstellen GERUNDETE Kartenmitte (etwa 100 m), Ihre Gemeindesuchen und für die Stadt einer Nummer den Gemeindecode (Liste ihrer ehemaligen Gemeinden) — ohne Identität, ohne Cookie; an die BAN und die Meldungs-API der Gemeindecode; beim Start, höchstens einmal am Tag, werden GitHub (version-min.json, Mindestversion: eine zurückgezogene Version startet nicht) und GreasyFork (neue Version) nur gelesen. An data.geopf.fr (Géoplateforme des IGN), bei angehakter WBC-Box im Menü Ebenen: der Ausschnitt der Ansicht, ab Zoom 18, ohne Cookie. Sonst nichts; Ihr Benutzername geht an keinen Dritten (nur an das Discuss von Waze, für die Schaltfläche Kopieren).</p><p><b>An die BAN melden</b>: öffnet das offizielle Werkzeug (signalement.adresse.data.gouv.fr) in einem neuen Tab, für die Straße oder die Nummer; WBC sendet nichts, Sie füllen das Formular aus und senden es. Für eine WME-Nummer, die der BAN fehlt, enthält der vorausgefüllte Kommentar die in Waze gelesene Adresse („Adresse présente dans Waze: …“): vor dem Senden prüfen, ändern oder löschen.</p><p><b>BAN der Ansicht</b>: Ist die WBC-Box im Menü Ebenen angehakt und dort keine Analyse angezeigt, erscheinen die BAN-Adressen der Ansicht ab Zoom 18 in Grau (nur lesend); grün umrandet, wenn das WME dieselbe Nummer schon an derselben Straße oder im Umkreis von 30 m hat (gespeicherte Hausnummern, Wohnorte). <b>Strg+Klick</b> (Cmd+Klick auf dem Mac) auf die Kartenschaltfläche: die Gemeinde in der Kartenmitte wird analysiert oder ihr neuer Scan wieder geöffnet und auf der Karte gezeigt, ohne das Fenster zu öffnen. Solange das WBC-Fenster offen ist, werden die WME-Ebenen „Hausnummern“ und „Wohngebäude“ angezeigt; beim Schließen erhalten sie ihren vorherigen Zustand zurück.</p>",
             hMatchT: 'Wann eine Nummer gefunden ist',
             hMatchB: '<p>Eine BAN-Adresse gilt als gefunden, wenn das WME dieselbe Nummer (mit Zusätzen: <i>bis</i>, <i>ter</i>, Buchstaben) in weniger als 150 m trägt, und zwar:</p><table class="wbc-help-table"><tr><td>1</td><td>an einer Straße mit demselben Namen (Haupt- oder Alternativname) oder einem, der sich nur durch einen Artikel unterscheidet („Avenue Sembrancher“ = „Avenue de Sembrancher“; die Namensabweichung wird weiter gemeldet);</td></tr><tr><td>2</td><td>oder an einem Segment, das die Adressen dieser Straße trägt, <b>mit oder ohne Namen</b>;</td></tr><tr><td>3</td><td>oder weniger als 30 m von der Adresse entfernt.</td></tr></table><p>Regel 1 wird überall zuerst versucht, dann 2, dann 3. Eine WME-Nummer zählt nur einmal.</p>',
             hNamesT: 'Die Spalte „WME-Straße“',
@@ -1213,7 +1223,7 @@
             thGap: 'Lücke',
             thGapCourt: 'Lücke',
             thRep: 'Hinweise',
-            thRepTip: '↻ zu korrigierende Nummern · ↔ vom BAN-Punkt versetzte Nummern · RPP doppelt zu einer Nummer. Für Details über einen Hinweis fahren.',
+            thRepTip: '↻ zu korrigierende Nummern · ↔ vom BAN-Punkt versetzte Nummern · RPP doppelt zu einer Nummer · ⚑ offene Meldungen an die BAN. Für Details über einen Hinweis fahren.',
             thCommune: 'Gemeinde',
             thMiss: 'Fehlt',
             nameNone: 'ohne Namen',
@@ -1403,6 +1413,7 @@
             sigT: (n, a) => 'Meldungen an die BAN (' + n + (a ? ', davon ' + a + ' offen' : '') + ')',
             sigTip: 'Alle an die BAN gesendeten Meldungen für diese Gemeinde (von allen), mit ihrem Ergebnis. Ein Klick zentriert die Karte.',
             sigVoieT: n => 'Meldungen an die BAN zu dieser Straße (' + n + ')',
+            sigAttente: (n) => n + (n === '1' ? ' offene Meldung' : ' offene Meldungen') + ' an die BAN zu dieser Straße',
             sigSt: s => ({ PENDING: 'offen', PROCESSED: 'bearbeitet', IGNORED: 'abgelehnt', EXPIRED: 'abgelaufen' })[s] || s,
             sigDem: (k, v) => ({ nom: 'Name → ' + v, num: 'Nummer → ' + v, voie: 'Straße → ' + v, del: 'Löschung', create: 'Anlage', missing: 'fehlende Adresse', autre: 'Position oder Flurstücke' })[k] || k,
             sigMotif: m => 'Begründung: ' + m,
@@ -1461,6 +1472,9 @@
             suggMixte: 'Nichts wird umgewandelt: eines der beiden Objekte wäre ein Vorschlag, das andere eine direkte Änderung, und WME speichert sie nicht zusammen. Fragen Sie einen Editor mit ausreichendem Rang.',
             rhnCritRpp: n => 'RPP ' + n + ' entfernt, ohne gesetzte Nummer: im WME rückgängig machen (Strg+Z)',
             ajHnNonLu: 'Wohnort nicht angelegt: Die Liste der ehemaligen Gemeinden konnte nicht gelesen werden, die Stadt ist daher unsicher. Versuchen Sie es gleich noch einmal.',
+            ajHnAncNonLu: 'Einige Segmente dieser Straße folgen noch der alten Regel: Hauptname ohne Stadt. Die Liste der ehemaligen Gemeinden konnte nicht gelesen werden, die richtige Stadt ist daher unbekannt. Versuchen Sie es gleich noch einmal.',
+            ajHnVilleNue: (v, w) => 'Wohnort nicht angelegt: Die Stadt „' + v + '“ gibt es hier im WME nicht, wohl aber „' + w + '“. Ist es derselbe Ort, entstünde eine zweite Stadt: bitten Sie einen Country Manager, „' + w + '“ umzubenennen. Andernfalls legen Sie den Ort von Hand an.',
+            ajHnVilles: l => 'Diese Straße führt durch mehrere Städte: ' + l + '. Geben Sie jedem Segment die seine.',
             ajHnAncienne: (r, c) => 'Einige Segmente dieser Straße folgen noch der alten Regel: Hauptname ohne Stadt. Setzen Sie „' + r + ' / ' + c + '“ als Hauptnamen (Straßennummer als Alternativname), speichern Sie, dann erneut versuchen.',
             ajHnSansAltRoute: (r, c) => 'Einige Segmente haben nur eine Straßennummer, ohne Stadt: wenn sie „' + r + '“ sind, setzen Sie „' + r + ' / ' + c + '“ als Hauptnamen und behalten Sie die Nummer als Alternativnamen.',
             rhnT: n => 'RPP dieser Straße (' + n + ')',
@@ -1607,6 +1621,7 @@
             namesCsv: 'Namen prüfen (CSV)',
             namesCsvTip: 'Die Straßen, deren WME-Name von der BAN abweicht, mit ihren Segmenten und einem WME-Link: zum Korrigieren oder Melden.',
             namesNone: 'Keine Namensabweichung zu exportieren.',
+            namesPart: n => n + (n === 1 ? ' Gemeinde fehlt' : ' Gemeinden fehlen') + ' in der Datei: keine brauchbaren gespeicherten Details. Einzeln öffnen oder das Département neu starten.',
             hTrackT: 'Verfolgen und melden',
             hTrackB: '<p><b>Département-Karte</b>: nach einem Département ist jede Gemeinde nach ihrer Abdeckung eingefärbt (hell = wenig, dunkel = viel). Beim Überfahren erscheinen ihre Zahlen; herausgezoomt öffnet ein Klick sie.</p><p><b>Fehlende Nummer</b>: bei geöffneter Straße führt eine gepunktete Linie zum Segment, das sie wahrscheinlich tragen sollte; seine ID steht in der CSV.</p><p><b>Segmente auswählen</b> einer Straße aus ihrer Zeile: sie werden im WME ausgewählt.</p><p><b>Fortschritt</b>: der CSV-Export dient auch als Stand. Später liest <i>Vergleichen</i> ihn wieder ein und zeigt die Änderung Straße für Straße (oder Gemeinde für Gemeinde). Nichts wird anderswo gespeichert.</p><p><b>Namen prüfen (CSV)</b>: die umzubenennenden Straßen, jede mit einem WME-Link, zum Korrigieren oder zur Weitergabe an die Gebietsverantwortlichen.</p><p><b>Straßenwerkzeuge</b>: In der aufgeklappten Zeile einer Straße Symbole mit Zähler — Segmente auswählen, Hausnummern hinzufügen, nächste Straße, an die BAN melden oder das Rathaus kontaktieren; der Name erscheint beim Überfahren.</p><p><b>Gemeindegrenze</b>: Das Polygon-Symbol neben den Exporten zeichnet die Verwaltungsgrenze der Gemeinde auf die Karte; die Wahl bleibt gespeichert.</p>',
             certOnlyTip: "Nur zertifizierte Adressen",
@@ -1651,7 +1666,7 @@
             sbOpen: 'Abrir la ventana',
             sbHelp: 'Ayuda',
             hWhatT: 'Qué se compara',
-            hWhatB: "<p>La <b>BAN</b> es la referencia: cada dirección que recoge debería existir en WME, como número en un segmento (HN) o como punto residencial (RPP).</p><p><b>Fuentes</b>, leídas en directo: la <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, Estado francés; Licence Ouverte Etalab 2.0; la fecha de revisión de la Base Adresse Locale del municipio se muestra bajo su nombre cuando la BAN la publica); los límites y listas de municipios de <b>geo.api.gouv.fr</b> (API Découpage administratif, datos del INSEE y del IGN, Licence Ouverte Etalab 2.0); la <b>API pública de señalamientos de la BAN</b> (signalement.adresse.data.gouv.fr) para el estado de los señalamientos; y WME en los mismos servidores que el editor. No hace falta mostrar ni cargar la zona. Desde el 12/11/2026, Waze acredita la BAN para Francia (visualización y creación asistida de números de portal, página Map Data Attribution); añadir una calle entera sigue siendo un gesto de L6; un número cada vez está abierto a todos los rangos; todo con cuota.</p><p><b>Lo que sale del navegador</b>: a geo.api.gouv.fr, en modo «Centro del mapa», el centro del mapa REDONDEADO a 3 decimales (unos 100 m) y sus búsquedas de municipio — sin identidad ni cookie; a la BAN y a la API de señalamientos, el código del municipio; al arrancar, como mucho una vez al día, GitHub (version-min.json, versión mínima: una versión retirada no arranca) y GreasyFork (versión nueva) solo se leen. A data.geopf.fr (Géoplateforme del IGN), con la casilla WBC del menú Capas marcada: la extensión de la vista, a partir del zoom 18, sin cookie. Nada más; su nombre de usuario no va a ningún tercero (solo al Discuss de Waze, para el botón Copiar).</p><p><b>Señalar a la BAN</b>: abre la herramienta oficial (signalement.adresse.data.gouv.fr) en una pestaña nueva, en la calle o el número; WBC no envía nada, usted rellena y envía el formulario. Para un número de WME que falta en la BAN, el comentario prellenado lleva la dirección leída en Waze («Adresse présente dans Waze: …»): revíselo, cámbielo o bórrelo antes de enviar.</p><p><b>BAN de la vista</b>: con la casilla WBC del menú Capas marcada y ningún análisis mostrado en ese lugar, las direcciones BAN de la vista aparecen a partir del zoom 18, en gris (solo lectura); rodeadas de verde cuando WME ya tiene el mismo número en la misma calle o a menos de 30 m (números guardados, puntos residenciales). <b>Ctrl+clic</b> (Cmd+clic en Mac) en el botón del mapa: el municipio del centro se analiza, o se reabre su barrido reciente, y se muestra en el mapa sin abrir la ventana. Mientras la ventana de WBC está abierta, se muestran las capas de WME «Números de portal» y «Residencial»; al cerrarla, vuelven a su estado anterior.</p>",
+            hWhatB: "<p>La <b>BAN</b> es la referencia: cada dirección que recoge debería existir en WME, como número en un segmento (HN) o como punto residencial (RPP).</p><p><b>Fuentes</b>, leídas en directo: la <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, Estado francés; Licence Ouverte Etalab 2.0; la fecha de revisión de la Base Adresse Locale del municipio se muestra bajo su nombre cuando la BAN la publica); los límites y listas de municipios de <b>geo.api.gouv.fr</b> (API Découpage administratif, datos del INSEE y del IGN, Licence Ouverte Etalab 2.0); la <b>API pública de señalamientos de la BAN</b> (signalement.adresse.data.gouv.fr) para el estado de los señalamientos; y WME en los mismos servidores que el editor. No hace falta mostrar ni cargar la zona. Desde el 12/11/2026, Waze acredita la BAN para Francia (visualización y creación asistida de números de portal, página Map Data Attribution); añadir una calle entera sigue siendo un gesto de L6; un número cada vez está abierto a todos los rangos; todo con cuota.</p><p><b>Lo que sale del navegador</b>: a geo.api.gouv.fr, en modo «Centro del mapa», el centro del mapa REDONDEADO a 3 decimales (unos 100 m), sus búsquedas de municipio y, para la ciudad de un número, el código del municipio (lista de sus antiguos municipios) — sin identidad ni cookie; a la BAN y a la API de señalamientos, el código del municipio; al arrancar, como mucho una vez al día, GitHub (version-min.json, versión mínima: una versión retirada no arranca) y GreasyFork (versión nueva) solo se leen. A data.geopf.fr (Géoplateforme del IGN), con la casilla WBC del menú Capas marcada: la extensión de la vista, a partir del zoom 18, sin cookie. Nada más; su nombre de usuario no va a ningún tercero (solo al Discuss de Waze, para el botón Copiar).</p><p><b>Señalar a la BAN</b>: abre la herramienta oficial (signalement.adresse.data.gouv.fr) en una pestaña nueva, en la calle o el número; WBC no envía nada, usted rellena y envía el formulario. Para un número de WME que falta en la BAN, el comentario prellenado lleva la dirección leída en Waze («Adresse présente dans Waze: …»): revíselo, cámbielo o bórrelo antes de enviar.</p><p><b>BAN de la vista</b>: con la casilla WBC del menú Capas marcada y ningún análisis mostrado en ese lugar, las direcciones BAN de la vista aparecen a partir del zoom 18, en gris (solo lectura); rodeadas de verde cuando WME ya tiene el mismo número en la misma calle o a menos de 30 m (números guardados, puntos residenciales). <b>Ctrl+clic</b> (Cmd+clic en Mac) en el botón del mapa: el municipio del centro se analiza, o se reabre su barrido reciente, y se muestra en el mapa sin abrir la ventana. Mientras la ventana de WBC está abierta, se muestran las capas de WME «Números de portal» y «Residencial»; al cerrarla, vuelven a su estado anterior.</p>",
             hMatchT: 'Cuándo se encuentra un número',
             hMatchB: '<p>Una dirección BAN se encuentra cuando WME tiene el mismo número (sufijos incluidos: <i>bis</i>, <i>ter</i>, letras) a menos de 150 m, y:</p><table class="wbc-help-table"><tr><td>1</td><td>en una calle con el mismo nombre (principal o alternativo), o que solo difiere en un artículo («Avenue Sembrancher» = «Avenue de Sembrancher»; la diferencia de nombre se sigue señalando);</td></tr><tr><td>2</td><td>o en un segmento que lleva las direcciones de esa calle, <b>con nombre o sin él</b>;</td></tr><tr><td>3</td><td>o a menos de 30 m de la dirección.</td></tr></table><p>La regla 1 se prueba primero en todas partes, luego la 2, luego la 3. Un número de WME solo sirve una vez.</p>',
             hNamesT: 'La columna «Calle WME»',
@@ -1730,7 +1745,7 @@
             thGap: 'Diferencia',
             thGapCourt: 'Dif.',
             thRep: 'Marcas',
-            thRepTip: '↻ números que corregir · ↔ números desplazados de su punto BAN · RPP duplicado de un número. Pase el ratón sobre una marca para el detalle.',
+            thRepTip: '↻ números que corregir · ↔ números desplazados de su punto BAN · RPP duplicado de un número · ⚑ señalamientos a la BAN pendientes. Pase el ratón sobre una marca para el detalle.',
             thCommune: 'Municipio',
             thMiss: 'Faltan',
             nameNone: 'sin nombre',
@@ -1920,6 +1935,7 @@
             sigT: (n, a) => 'Señalamientos a la BAN (' + n + (a ? ', ' + a + ' pendientes' : '') + ')',
             sigTip: 'Todos los señalamientos enviados a la BAN para este municipio (por cualquiera), con su resultado. Un clic centra el mapa.',
             sigVoieT: n => 'Señalamientos a la BAN en esta calle (' + n + ')',
+            sigAttente: (n) => n + (n === '1' ? ' señalamiento a la BAN pendiente' : ' señalamientos a la BAN pendientes') + ' en esta calle',
             sigSt: s => ({ PENDING: 'pendiente', PROCESSED: 'tratado', IGNORED: 'rechazado', EXPIRED: 'caducado' })[s] || s,
             sigDem: (k, v) => ({ nom: 'nombre → ' + v, num: 'número → ' + v, voie: 'calle → ' + v, del: 'supresión', create: 'creación', missing: 'dirección que falta', autre: 'posición o parcelas' })[k] || k,
             sigMotif: m => 'motivo: ' + m,
@@ -1978,6 +1994,9 @@
             suggMixte: 'No se convierte nada: uno de los dos objetos sería una sugerencia y el otro una edición directa, y WME no los guarda juntos. Pida ayuda a un editor de rango suficiente.',
             rhnCritRpp: n => 'RPP ' + n + ' retirado sin número colocado: deshaga (Ctrl+Z) en WME',
             ajHnNonLu: 'Lugar residencial no creado: no se pudo leer la lista de antiguos municipios, así que la ciudad no es segura. Vuelva a intentarlo en un momento.',
+            ajHnAncNonLu: 'Algunos segmentos de esta calle siguen aún la regla antigua: nombre principal sin ciudad. No se pudo leer la lista de antiguos municipios, así que no se sabe qué ciudad poner. Vuelva a intentarlo en un momento.',
+            ajHnVilleNue: (v, w) => 'Lugar residencial no creado: la ciudad «' + v + '» no está aquí en WME, pero «' + w + '» sí. Si es el mismo sitio, se crearía una segunda ciudad: pida a un Country Manager que renombre «' + w + '». Si no, cree el lugar a mano.',
+            ajHnVilles: l => 'Esta calle cruza varias ciudades: ' + l + '. Ponga a cada segmento la suya.',
             ajHnAncienne: (r, c) => 'Algunos segmentos de esta calle siguen aún la regla antigua: nombre principal sin ciudad. Ponga «' + r + ' / ' + c + '» como nombre principal (el número de carretera como alternativo), guarde y vuelva a intentarlo.',
             ajHnSansAltRoute: (r, c) => 'Algunos segmentos solo tienen un número de carretera, sin ciudad: si son «' + r + '», ponga «' + r + ' / ' + c + '» como principal y conserve el número como alternativo.',
             rhnT: n => 'RPP de esta calle (' + n + ')',
@@ -2124,6 +2143,7 @@
             namesCsv: 'Nombres a revisar (CSV)',
             namesCsvTip: 'Las calles cuyo nombre en WME difiere de la BAN, con sus segmentos y un enlace WME: para corregir o señalar.',
             namesNone: 'Ninguna diferencia de nombre que exportar.',
+            namesPart: n => (n === 1 ? 'Falta ' : 'Faltan ') + n + (n === 1 ? ' municipio' : ' municipios') + ' en el archivo: sin detalle guardado utilizable. Ábral' + (n === 1 ? 'o' : 'os') + ' o reinicie el departamento.',
             hTrackT: 'Seguir y señalar',
             hTrackB: '<p><b>Mapa del departamento</b>: tras un departamento, cada municipio se colorea según su cobertura (claro = poca, oscuro = mucha). Al pasar el ratón se ven sus cifras; con el mapa alejado, un clic lo abre.</p><p><b>Número que falta</b>: con la calle abierta, una línea de puntos lleva al segmento que probablemente debería llevarlo; su identificador está en el CSV.</p><p><b>Seleccionar los segmentos</b> de una calle desde su fila: quedan seleccionados en WME.</p><p><b>Avance</b>: la exportación CSV sirve también de registro. Más tarde, <i>Comparar</i> la vuelve a leer y da el cambio calle por calle (o municipio por municipio). No se guarda nada en otro sitio.</p><p><b>Nombres a revisar (CSV)</b>: las calles que renombrar, cada una con un enlace WME, para corregir o enviar a los responsables de la zona.</p><p><b>Herramientas de la calle</b>: en la fila desplegada de una calle, iconos con contador — seleccionar los segmentos, añadir los números, calle siguiente, señalar a la BAN o contactar con el ayuntamiento; el nombre de cada uno aparece al pasar el ratón.</p><p><b>Límite del municipio</b>: el icono de polígono, junto a las exportaciones, dibuja en el mapa el límite administrativo del municipio; la elección se conserva.</p>',
             certOnlyTip: "Solo direcciones certificadas",
@@ -2168,7 +2188,7 @@
             sbOpen: 'Apri la finestra',
             sbHelp: 'Aiuto',
             hWhatT: 'Cosa viene confrontato',
-            hWhatB: "<p>La <b>BAN</b> è il riferimento: ogni indirizzo che elenca dovrebbe esistere in WME, come numero su un segmento (HN) o come punto residenziale (RPP).</p><p><b>Fonti</b>, lette dal vivo: la <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, Stato francese; Licence Ouverte Etalab 2.0; la data di revisione della Base Adresse Locale del comune è mostrata sotto il suo nome quando la BAN la pubblica); i confini e gli elenchi dei comuni di <b>geo.api.gouv.fr</b> (API Découpage administratif, dati INSEE e IGN, Licence Ouverte Etalab 2.0); l’<b>API pubblica delle segnalazioni BAN</b> (signalement.adresse.data.gouv.fr) per lo stato delle segnalazioni; e WME dagli stessi server dell’editor. La zona non deve essere visualizzata né caricata. Dal 12/11/2026 Waze accredita la BAN per la Francia (visualizzazione e creazione assistita dei numeri civici, pagina Map Data Attribution); l’aggiunta di un’intera via resta un gesto da L6; un numero alla volta è aperto a tutti i livelli; il tutto con quota.</p><p><b>Ciò che esce dal browser</b>: verso geo.api.gouv.fr, in modalità «Centro della mappa», il centro della mappa ARROTONDATO a 3 decimali (circa 100 m) e le tue ricerche di comune — senza identità né cookie; verso la BAN e l’API delle segnalazioni, il codice del comune; all’avvio, al massimo una volta al giorno, GitHub (version-min.json, versione minima: una versione ritirata non si avvia) e GreasyFork (nuova versione) sono solo letti. Verso data.geopf.fr (Géoplateforme dell’IGN), con la casella WBC del menu Livelli spuntata: l’estensione della vista, dallo zoom 18, senza cookie. Nient’altro; il tuo nome utente non va a nessun terzo (solo al Discuss di Waze, per il pulsante Copia).</p><p><b>Segnala alla BAN</b>: apre lo strumento ufficiale (signalement.adresse.data.gouv.fr) in una nuova scheda, sulla via o sul numero; WBC non invia nulla, sei tu a compilare e inviare il modulo. Per un numero di WME assente dalla BAN, il commento precompilato porta l’indirizzo letto in Waze («Adresse présente dans Waze: …»): rileggilo, modificalo o cancellalo prima di inviare.</p><p><b>BAN della vista</b>: con la casella WBC del menu Livelli spuntata e nessuna analisi mostrata in quel punto, gli indirizzi BAN della vista compaiono dallo zoom 18, in grigio (sola lettura); cerchiati di verde quando WME ha già lo stesso numero sulla stessa via o entro 30 m (numeri salvati, punti residenziali). <b>Ctrl+clic</b> (Cmd+clic su Mac) sul pulsante della mappa: il comune al centro viene analizzato, o la sua scansione recente riaperta, e mostrato sulla mappa senza aprire la finestra. Finché la finestra di WBC è aperta, i livelli WME «Numeri civici» e «Residenziale» sono visibili; alla chiusura tornano allo stato precedente.</p>",
+            hWhatB: "<p>La <b>BAN</b> è il riferimento: ogni indirizzo che elenca dovrebbe esistere in WME, come numero su un segmento (HN) o come punto residenziale (RPP).</p><p><b>Fonti</b>, lette dal vivo: la <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, Stato francese; Licence Ouverte Etalab 2.0; la data di revisione della Base Adresse Locale del comune è mostrata sotto il suo nome quando la BAN la pubblica); i confini e gli elenchi dei comuni di <b>geo.api.gouv.fr</b> (API Découpage administratif, dati INSEE e IGN, Licence Ouverte Etalab 2.0); l’<b>API pubblica delle segnalazioni BAN</b> (signalement.adresse.data.gouv.fr) per lo stato delle segnalazioni; e WME dagli stessi server dell’editor. La zona non deve essere visualizzata né caricata. Dal 12/11/2026 Waze accredita la BAN per la Francia (visualizzazione e creazione assistita dei numeri civici, pagina Map Data Attribution); l’aggiunta di un’intera via resta un gesto da L6; un numero alla volta è aperto a tutti i livelli; il tutto con quota.</p><p><b>Ciò che esce dal browser</b>: verso geo.api.gouv.fr, in modalità «Centro della mappa», il centro della mappa ARROTONDATO a 3 decimali (circa 100 m), le tue ricerche di comune e, per la città di un numero, il codice del comune (elenco dei suoi ex comuni) — senza identità né cookie; verso la BAN e l’API delle segnalazioni, il codice del comune; all’avvio, al massimo una volta al giorno, GitHub (version-min.json, versione minima: una versione ritirata non si avvia) e GreasyFork (nuova versione) sono solo letti. Verso data.geopf.fr (Géoplateforme dell’IGN), con la casella WBC del menu Livelli spuntata: l’estensione della vista, dallo zoom 18, senza cookie. Nient’altro; il tuo nome utente non va a nessun terzo (solo al Discuss di Waze, per il pulsante Copia).</p><p><b>Segnala alla BAN</b>: apre lo strumento ufficiale (signalement.adresse.data.gouv.fr) in una nuova scheda, sulla via o sul numero; WBC non invia nulla, sei tu a compilare e inviare il modulo. Per un numero di WME assente dalla BAN, il commento precompilato porta l’indirizzo letto in Waze («Adresse présente dans Waze: …»): rileggilo, modificalo o cancellalo prima di inviare.</p><p><b>BAN della vista</b>: con la casella WBC del menu Livelli spuntata e nessuna analisi mostrata in quel punto, gli indirizzi BAN della vista compaiono dallo zoom 18, in grigio (sola lettura); cerchiati di verde quando WME ha già lo stesso numero sulla stessa via o entro 30 m (numeri salvati, punti residenziali). <b>Ctrl+clic</b> (Cmd+clic su Mac) sul pulsante della mappa: il comune al centro viene analizzato, o la sua scansione recente riaperta, e mostrato sulla mappa senza aprire la finestra. Finché la finestra di WBC è aperta, i livelli WME «Numeri civici» e «Residenziale» sono visibili; alla chiusura tornano allo stato precedente.</p>",
             hMatchT: 'Quando un numero è trovato',
             hMatchB: '<p>Un indirizzo BAN è trovato quando WME ha lo stesso numero (suffissi compresi: <i>bis</i>, <i>ter</i>, lettere) a meno di 150 m, e:</p><table class="wbc-help-table"><tr><td>1</td><td>su una via con lo stesso nome (principale o alternativo), o che ne differisce solo per un articolo («Avenue Sembrancher» = «Avenue de Sembrancher»; la differenza di nome resta segnalata);</td></tr><tr><td>2</td><td>oppure su un segmento che porta gli indirizzi di questa via, <b>con o senza nome</b>;</td></tr><tr><td>3</td><td>oppure a meno di 30 m dall\'indirizzo.</td></tr></table><p>La regola 1 è provata ovunque per prima, poi la 2, poi la 3. Un numero WME serve una sola volta.</p>',
             hNamesT: 'La colonna «Via WME»',
@@ -2247,7 +2267,7 @@
             thGap: 'Scarto',
             thGapCourt: 'Diff.',
             thRep: 'Segni',
-            thRepTip: '↻ numeri da correggere · ↔ numeri spostati dal punto BAN · RPP doppione di un numero. Passa sopra un segno per i dettagli.',
+            thRepTip: '↻ numeri da correggere · ↔ numeri spostati dal punto BAN · RPP doppione di un numero · ⚑ segnalazioni alla BAN in attesa. Passa sopra un segno per i dettagli.',
             thCommune: 'Comune',
             thMiss: 'Manc.',
             nameNone: 'senza nome',
@@ -2437,6 +2457,7 @@
             sigT: (n, a) => 'Segnalazioni alla BAN (' + n + (a ? ', ' + a + ' in attesa' : '') + ')',
             sigTip: 'Tutte le segnalazioni inviate alla BAN per questo comune (da chiunque), con il loro esito. Un clic centra la mappa.',
             sigVoieT: n => 'Segnalazioni alla BAN su questa via (' + n + ')',
+            sigAttente: (n) => n + (n === '1' ? ' segnalazione alla BAN in attesa' : ' segnalazioni alla BAN in attesa') + ' su questa via',
             sigSt: s => ({ PENDING: 'in attesa', PROCESSED: 'trattata', IGNORED: 'respinta', EXPIRED: 'scaduta' })[s] || s,
             sigDem: (k, v) => ({ nom: 'nome → ' + v, num: 'numero → ' + v, voie: 'via → ' + v, del: 'cancellazione', create: 'creazione', missing: 'indirizzo mancante', autre: 'posizione o particelle' })[k] || k,
             sigMotif: m => 'motivo: ' + m,
@@ -2495,6 +2516,9 @@
             suggMixte: 'Non viene convertito nulla: uno dei due oggetti sarebbe un suggerimento e l’altro una modifica diretta, e WME non li salva insieme. Chiedi a un editor di livello sufficiente.',
             rhnCritRpp: n => 'RPP ' + n + ' rimosso senza numero inserito: annulla (Ctrl+Z) in WME',
             ajHnNonLu: 'Luogo residenziale non creato: non è stato possibile leggere l’elenco degli ex comuni, quindi la città non è certa. Riprova tra un momento.',
+            ajHnAncNonLu: 'Alcuni segmenti di questa via seguono ancora la vecchia regola: nome principale senza città. Non è stato possibile leggere l’elenco degli ex comuni, quindi la città da mettere non è nota. Riprova tra un momento.',
+            ajHnVilleNue: (v, w) => 'Luogo residenziale non creato: la città «' + v + '» qui non è in WME, ma «' + w + '» sì. Se è lo stesso posto, si creerebbe una seconda città: chiedi a un Country Manager di rinominare «' + w + '». Altrimenti crea il luogo a mano.',
+            ajHnVilles: l => 'Questa via attraversa più città: ' + l + '. Metti a ogni segmento la sua.',
             ajHnAncienne: (r, c) => 'Alcuni segmenti di questa via seguono ancora la vecchia regola: nome principale senza città. Metti «' + r + ' / ' + c + '» come principale (il numero di strada come alternativo), salva, poi riprova.',
             ajHnSansAltRoute: (r, c) => 'Alcuni segmenti hanno solo un numero di strada, senza città: se sono «' + r + '», metti «' + r + ' / ' + c + '» come principale e tieni il numero come alternativo.',
             rhnT: n => 'RPP di questa via (' + n + ')',
@@ -2641,6 +2665,7 @@
             namesCsv: 'Nomi da verificare (CSV)',
             namesCsvTip: 'Le vie il cui nome in WME differisce dalla BAN, con i loro segmenti e un link WME: da correggere o segnalare.',
             namesNone: 'Nessuna differenza di nome da esportare.',
+            namesPart: n => (n === 1 ? 'Manca ' : 'Mancano ') + n + (n === 1 ? ' comune' : ' comuni') + ' nel file: nessun dettaglio salvato utilizzabile. Aprirl' + (n === 1 ? 'o' : 'i') + ' o rilanciare il dipartimento.',
             hTrackT: 'Seguire e segnalare',
             hTrackB: '<p><b>Mappa del dipartimento</b>: dopo un dipartimento, ogni comune è colorato secondo la copertura (chiaro = poca, scuro = molta). Al passaggio del mouse compaiono le sue cifre; a mappa rimpicciolita, un clic lo apre.</p><p><b>Numero mancante</b>: con la via aperta, una linea tratteggiata porta al segmento che probabilmente dovrebbe portarlo; il suo identificativo è nel CSV.</p><p><b>Seleziona i segmenti</b> di una via dalla sua riga: vengono selezionati in WME.</p><p><b>Avanzamento</b>: l’esportazione CSV fa anche da rilievo. Più tardi, <i>Confronta</i> la rilegge e dà la variazione via per via (o comune per comune). Nulla viene conservato altrove.</p><p><b>Nomi da verificare (CSV)</b>: le vie da rinominare, ciascuna con un link WME, da correggere o inviare ai responsabili della zona.</p><p><b>Strumenti della via</b>: nella riga aperta di una via, icone con contatore — selezionare i segmenti, aggiungere i numeri, via successiva, segnalare alla BAN o contattare il municipio; il nome di ciascuna appare al passaggio del mouse.</p><p><b>Confine del comune</b>: l’icona del poligono, accanto alle esportazioni, traccia sulla mappa il confine amministrativo del comune; la scelta viene ricordata.</p>',
             certOnlyTip: "Solo indirizzi certificati",
@@ -2685,7 +2710,7 @@
             sbOpen: 'Abrir a janela',
             sbHelp: 'Ajuda',
             hWhatT: 'O que é comparado',
-            hWhatB: "<p>A <b>BAN</b> é a referência: cada endereço que ela lista deveria existir no WME, como número em um segmento (HN) ou como ponto residencial (RPP).</p><p><b>Fontes</b>, lidas ao vivo: a <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, Estado francês; Licence Ouverte Etalab 2.0; a data de revisão da Base Adresse Locale do município é exibida sob o seu nome quando a BAN a publica); os limites e listas de municípios do <b>geo.api.gouv.fr</b> (API Découpage administratif, dados do INSEE e do IGN, Licence Ouverte Etalab 2.0); a <b>API pública de reportes da BAN</b> (signalement.adresse.data.gouv.fr) para o estado dos reportes; e o WME nos mesmos servidores do editor. A área não precisa estar exibida nem carregada. Desde 12/11/2026, o Waze credencia a BAN para a França (exibição e criação assistida de números de casa, página Map Data Attribution); adicionar uma rua inteira continua um gesto de L6; um número por vez está aberto a todos os níveis; tudo com cota.</p><p><b>O que sai do navegador</b>: para o geo.api.gouv.fr, no modo “Centro do mapa”, o centro do mapa ARREDONDADO a 3 casas decimais (cerca de 100 m) e as suas buscas de município — sem identidade nem cookie; para a BAN e a API de reportes, o código do município; na inicialização, no máximo uma vez por dia, o GitHub (version-min.json, versão mínima: uma versão retirada não inicia) e o GreasyFork (nova versão) são apenas lidos. Para o data.geopf.fr (Géoplateforme do IGN), com a caixa WBC do menu Camadas marcada: a extensão da vista, a partir do zoom 18, sem cookie. Nada mais; o seu nome de usuário não vai para nenhum terceiro (só para o Discuss do Waze, para o botão Copiar).</p><p><b>Reportar à BAN</b>: abre a ferramenta oficial (signalement.adresse.data.gouv.fr) em uma nova aba, na rua ou no número; o WBC não envia nada, é você quem preenche e envia o formulário. Para um número do WME ausente da BAN, o comentário pré-preenchido traz o endereço lido no Waze (“Adresse présente dans Waze: …”): revise, altere ou apague antes de enviar.</p><p><b>BAN da vista</b>: com a caixa WBC do menu Camadas marcada e nenhuma análise exibida nesse lugar, os endereços BAN da vista aparecem a partir do zoom 18, em cinza (somente leitura); circulados de verde quando o WME já tem o mesmo número na mesma rua ou a menos de 30 m (números salvos, pontos residenciais). <b>Ctrl+clique</b> (Cmd+clique no Mac) no botão do mapa: o município no centro é analisado, ou a sua varredura recente reaberta, e mostrado no mapa sem abrir a janela. Enquanto a janela do WBC está aberta, as camadas do WME “Números de casa” e “Residencial” ficam visíveis; ao fechá-la, voltam ao estado anterior.</p>",
+            hWhatB: "<p>A <b>BAN</b> é a referência: cada endereço que ela lista deveria existir no WME, como número em um segmento (HN) ou como ponto residencial (RPP).</p><p><b>Fontes</b>, lidas ao vivo: a <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, Estado francês; Licence Ouverte Etalab 2.0; a data de revisão da Base Adresse Locale do município é exibida sob o seu nome quando a BAN a publica); os limites e listas de municípios do <b>geo.api.gouv.fr</b> (API Découpage administratif, dados do INSEE e do IGN, Licence Ouverte Etalab 2.0); a <b>API pública de reportes da BAN</b> (signalement.adresse.data.gouv.fr) para o estado dos reportes; e o WME nos mesmos servidores do editor. A área não precisa estar exibida nem carregada. Desde 12/11/2026, o Waze credencia a BAN para a França (exibição e criação assistida de números de casa, página Map Data Attribution); adicionar uma rua inteira continua um gesto de L6; um número por vez está aberto a todos os níveis; tudo com cota.</p><p><b>O que sai do navegador</b>: para o geo.api.gouv.fr, no modo “Centro do mapa”, o centro do mapa ARREDONDADO a 3 casas decimais (cerca de 100 m), as suas buscas de município e, para a cidade de um número, o código do município (lista dos seus antigos municípios) — sem identidade nem cookie; para a BAN e a API de reportes, o código do município; na inicialização, no máximo uma vez por dia, o GitHub (version-min.json, versão mínima: uma versão retirada não inicia) e o GreasyFork (nova versão) são apenas lidos. Para o data.geopf.fr (Géoplateforme do IGN), com a caixa WBC do menu Camadas marcada: a extensão da vista, a partir do zoom 18, sem cookie. Nada mais; o seu nome de usuário não vai para nenhum terceiro (só para o Discuss do Waze, para o botão Copiar).</p><p><b>Reportar à BAN</b>: abre a ferramenta oficial (signalement.adresse.data.gouv.fr) em uma nova aba, na rua ou no número; o WBC não envia nada, é você quem preenche e envia o formulário. Para um número do WME ausente da BAN, o comentário pré-preenchido traz o endereço lido no Waze (“Adresse présente dans Waze: …”): revise, altere ou apague antes de enviar.</p><p><b>BAN da vista</b>: com a caixa WBC do menu Camadas marcada e nenhuma análise exibida nesse lugar, os endereços BAN da vista aparecem a partir do zoom 18, em cinza (somente leitura); circulados de verde quando o WME já tem o mesmo número na mesma rua ou a menos de 30 m (números salvos, pontos residenciais). <b>Ctrl+clique</b> (Cmd+clique no Mac) no botão do mapa: o município no centro é analisado, ou a sua varredura recente reaberta, e mostrado no mapa sem abrir a janela. Enquanto a janela do WBC está aberta, as camadas do WME “Números de casa” e “Residencial” ficam visíveis; ao fechá-la, voltam ao estado anterior.</p>",
             hMatchT: 'Quando um número é encontrado',
             hMatchB: '<p>Um endereço da BAN é encontrado quando o WME tem o mesmo número (sufixos incluídos: <i>bis</i>, <i>ter</i>, letras) a menos de 150 m, e:</p><table class="wbc-help-table"><tr><td>1</td><td>em uma rua com o mesmo nome (principal ou alternativo), ou que só difere por um artigo (“Avenue Sembrancher” = “Avenue de Sembrancher”; a diferença de nome continua sinalizada);</td></tr><tr><td>2</td><td>ou em um segmento que leva os endereços dessa rua, <b>com ou sem nome</b>;</td></tr><tr><td>3</td><td>ou a menos de 30 m do endereço.</td></tr></table><p>A regra 1 é tentada primeiro em todo lugar, depois a 2, depois a 3. Um número do WME só serve uma vez.</p>',
             hNamesT: 'A coluna «Rua WME»',
@@ -2764,7 +2789,7 @@
             thGap: 'Diferença',
             thGapCourt: 'Dif.',
             thRep: 'Marcas',
-            thRepTip: '↻ números a corrigir · ↔ números deslocados do ponto BAN · RPP duplicando um número. Passe o mouse numa marca para o detalhe.',
+            thRepTip: '↻ números a corrigir · ↔ números deslocados do ponto BAN · RPP duplicando um número · ⚑ reportes à BAN pendentes. Passe o mouse numa marca para o detalhe.',
             thCommune: 'Município',
             thMiss: 'Faltam',
             nameNone: 'sem nome',
@@ -2954,6 +2979,7 @@
             sigT: (n, a) => 'Reportes à BAN (' + n + (a ? ', ' + a + ' pendentes' : '') + ')',
             sigTip: 'Todos os reportes enviados à BAN para este município (por qualquer pessoa), com o resultado. Um clique centraliza o mapa.',
             sigVoieT: n => 'Reportes à BAN nesta rua (' + n + ')',
+            sigAttente: (n) => n + (n === '1' ? ' reporte à BAN pendente' : ' reportes à BAN pendentes') + ' nesta rua',
             sigSt: s => ({ PENDING: 'pendente', PROCESSED: 'processado', IGNORED: 'recusado', EXPIRED: 'expirado' })[s] || s,
             sigDem: (k, v) => ({ nom: 'nome → ' + v, num: 'número → ' + v, voie: 'rua → ' + v, del: 'exclusão', create: 'criação', missing: 'endereço faltante', autre: 'posição ou lotes' })[k] || k,
             sigMotif: m => 'motivo: ' + m,
@@ -3012,6 +3038,9 @@
             suggMixte: 'Nada é convertido: um dos dois objetos viraria sugestão e o outro edição direta, e o WME não os salva juntos. Peça a um editor de nível suficiente.',
             rhnCritRpp: n => 'RPP ' + n + ' removido sem número colocado: desfaça (Ctrl+Z) no WME',
             ajHnNonLu: 'Local residencial não criado: não foi possível ler a lista de antigos municípios, então a cidade não é segura. Tente de novo em instantes.',
+            ajHnAncNonLu: 'Alguns segmentos desta rua ainda seguem a regra antiga: nome principal sem cidade. Não foi possível ler a lista de antigos municípios, então a cidade certa não é conhecida. Tente de novo em instantes.',
+            ajHnVilleNue: (v, w) => 'Local residencial não criado: a cidade “' + v + '” não está no WME aqui, mas “' + w + '” está. Se for o mesmo lugar, isso criaria uma segunda cidade: peça a um Country Manager para renomear “' + w + '”. Se não, crie o local à mão.',
+            ajHnVilles: l => 'Esta rua passa por várias cidades: ' + l + '. Coloque em cada segmento a sua.',
             ajHnAncienne: (r, c) => 'Alguns segmentos desta rua ainda seguem a regra antiga: nome principal sem cidade. Coloque “' + r + ' / ' + c + '” como principal (o número da rodovia como alternativo), salve e tente de novo.',
             ajHnSansAltRoute: (r, c) => 'Alguns segmentos têm só um número de rodovia, sem cidade: se forem “' + r + '”, coloque “' + r + ' / ' + c + '” como principal e mantenha o número como alternativo.',
             rhnT: n => 'RPP desta rua (' + n + ')',
@@ -3158,6 +3187,7 @@
             namesCsv: 'Nomes a verificar (CSV)',
             namesCsvTip: 'As ruas cujo nome no WME difere da BAN, com seus segmentos e um link WME: para corrigir ou relatar.',
             namesNone: 'Nenhuma diferença de nome para exportar.',
+            namesPart: n => (n === 1 ? 'Falta ' : 'Faltam ') + n + (n === 1 ? ' município' : ' municípios') + ' no arquivo: sem detalhe salvo utilizável. Abra-' + (n === 1 ? 'o' : 'os') + ' ou reinicie o departamento.',
             hTrackT: 'Acompanhar e relatar',
             hTrackB: '<p><b>Mapa do departamento</b>: depois de um departamento, cada município é colorido pela cobertura (claro = pouca, escuro = muita). Passando o mouse aparecem seus números; com o mapa afastado, um clique o abre.</p><p><b>Número faltando</b>: com a rua aberta, uma linha pontilhada leva ao segmento que provavelmente deveria levá-lo; seu identificador está no CSV.</p><p><b>Selecionar os segmentos</b> de uma rua pela sua linha: eles ficam selecionados no WME.</p><p><b>Avanço</b>: a exportação CSV serve também de registro. Mais tarde, <i>Comparar</i> a relê e dá a mudança rua por rua (ou município por município). Nada é guardado em outro lugar.</p><p><b>Nomes a verificar (CSV)</b>: as ruas a renomear, cada uma com um link WME, para corrigir ou enviar aos responsáveis da área.</p><p><b>Ferramentas da rua</b>: na linha aberta de uma rua, ícones com contador — selecionar os segmentos, adicionar os números, próxima rua, reportar à BAN ou contatar a prefeitura; o nome de cada um aparece ao passar o mouse.</p><p><b>Limite do município</b>: o ícone de polígono, ao lado das exportações, desenha no mapa o limite administrativo do município; a escolha é lembrada.</p>',
             certOnlyTip: "Somente endereços certificados",
@@ -3202,7 +3232,7 @@
             sbOpen: 'Abrir a janela',
             sbHelp: 'Ajuda',
             hWhatT: 'O que é comparado',
-            hWhatB: "<p>A <b>BAN</b> é a referência: cada morada que lista deveria existir no WME, como número num segmento (HN) ou como ponto residencial (RPP).</p><p><b>Fontes</b>, lidas em direto: a <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, Estado francês; Licence Ouverte Etalab 2.0; a data de revisão da Base Adresse Locale do município é mostrada sob o seu nome quando a BAN a publica); os limites e listas de municípios do <b>geo.api.gouv.fr</b> (API Découpage administratif, dados do INSEE e do IGN, Licence Ouverte Etalab 2.0); a <b>API pública de comunicações da BAN</b> (signalement.adresse.data.gouv.fr) para o estado das comunicações; e o WME nos mesmos servidores do editor. A zona não precisa de estar visível nem carregada. Desde 12/11/2026, o Waze acredita a BAN para França (apresentação e criação assistida de números de porta, página Map Data Attribution); adicionar uma rua inteira continua a ser um gesto de L6; um número de cada vez está aberto a todos os níveis; tudo com quota.</p><p><b>O que sai do navegador</b>: para o geo.api.gouv.fr, no modo «Centro do mapa», o centro do mapa ARREDONDADO a 3 casas decimais (cerca de 100 m) e as suas pesquisas de município — sem identidade nem cookie; para a BAN e a API de comunicações, o código do município; no arranque, no máximo uma vez por dia, o GitHub (version-min.json, versão mínima: uma versão retirada não arranca) e o GreasyFork (nova versão) são apenas lidos. Para o data.geopf.fr (Géoplateforme do IGN), com a caixa WBC do menu Camadas assinalada: a extensão da vista, a partir do zoom 18, sem cookie. Mais nada; o seu nome de utilizador não vai para nenhum terceiro (só para o Discuss do Waze, para o botão Copiar).</p><p><b>Comunicar à BAN</b>: abre a ferramenta oficial (signalement.adresse.data.gouv.fr) num novo separador, na rua ou no número; o WBC não envia nada, é o próprio que preenche e envia o formulário. Para um número do WME ausente da BAN, o comentário pré-preenchido leva a morada lida no Waze («Adresse présente dans Waze: …»): reveja, altere ou apague antes de enviar.</p><p><b>BAN da vista</b>: com a caixa WBC do menu Camadas assinalada e nenhuma análise mostrada nesse sítio, as moradas BAN da vista aparecem a partir do zoom 18, a cinzento (só leitura); rodeadas de verde quando o WME já tem o mesmo número na mesma rua ou a menos de 30 m (números guardados, pontos residenciais). <b>Ctrl+clique</b> (Cmd+clique no Mac) no botão do mapa: o município ao centro é analisado, ou o seu varrimento recente reaberto, e mostrado no mapa sem abrir a janela. Enquanto a janela do WBC está aberta, as camadas do WME «Números de porta» e «Residencial» ficam visíveis; ao fechá-la, voltam ao estado anterior.</p>",
+            hWhatB: "<p>A <b>BAN</b> é a referência: cada morada que lista deveria existir no WME, como número num segmento (HN) ou como ponto residencial (RPP).</p><p><b>Fontes</b>, lidas em direto: a <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, Estado francês; Licence Ouverte Etalab 2.0; a data de revisão da Base Adresse Locale do município é mostrada sob o seu nome quando a BAN a publica); os limites e listas de municípios do <b>geo.api.gouv.fr</b> (API Découpage administratif, dados do INSEE e do IGN, Licence Ouverte Etalab 2.0); a <b>API pública de comunicações da BAN</b> (signalement.adresse.data.gouv.fr) para o estado das comunicações; e o WME nos mesmos servidores do editor. A zona não precisa de estar visível nem carregada. Desde 12/11/2026, o Waze acredita a BAN para França (apresentação e criação assistida de números de porta, página Map Data Attribution); adicionar uma rua inteira continua a ser um gesto de L6; um número de cada vez está aberto a todos os níveis; tudo com quota.</p><p><b>O que sai do navegador</b>: para o geo.api.gouv.fr, no modo «Centro do mapa», o centro do mapa ARREDONDADO a 3 casas decimais (cerca de 100 m), as suas pesquisas de município e, para a cidade de um número, o código do município (lista dos seus antigos municípios) — sem identidade nem cookie; para a BAN e a API de comunicações, o código do município; no arranque, no máximo uma vez por dia, o GitHub (version-min.json, versão mínima: uma versão retirada não arranca) e o GreasyFork (nova versão) são apenas lidos. Para o data.geopf.fr (Géoplateforme do IGN), com a caixa WBC do menu Camadas assinalada: a extensão da vista, a partir do zoom 18, sem cookie. Mais nada; o seu nome de utilizador não vai para nenhum terceiro (só para o Discuss do Waze, para o botão Copiar).</p><p><b>Comunicar à BAN</b>: abre a ferramenta oficial (signalement.adresse.data.gouv.fr) num novo separador, na rua ou no número; o WBC não envia nada, é o próprio que preenche e envia o formulário. Para um número do WME ausente da BAN, o comentário pré-preenchido leva a morada lida no Waze («Adresse présente dans Waze: …»): reveja, altere ou apague antes de enviar.</p><p><b>BAN da vista</b>: com a caixa WBC do menu Camadas assinalada e nenhuma análise mostrada nesse sítio, as moradas BAN da vista aparecem a partir do zoom 18, a cinzento (só leitura); rodeadas de verde quando o WME já tem o mesmo número na mesma rua ou a menos de 30 m (números guardados, pontos residenciais). <b>Ctrl+clique</b> (Cmd+clique no Mac) no botão do mapa: o município ao centro é analisado, ou o seu varrimento recente reaberto, e mostrado no mapa sem abrir a janela. Enquanto a janela do WBC está aberta, as camadas do WME «Números de porta» e «Residencial» ficam visíveis; ao fechá-la, voltam ao estado anterior.</p>",
             hMatchT: 'Quando um número é encontrado',
             hMatchB: '<p>Uma morada da BAN é encontrada quando o WME tem o mesmo número (sufixos incluídos: <i>bis</i>, <i>ter</i>, letras) a menos de 150 m, e:</p><table class="wbc-help-table"><tr><td>1</td><td>numa rua com o mesmo nome (principal ou alternativo), ou que só difere por um artigo («Avenue Sembrancher» = «Avenue de Sembrancher»; a diferença de nome continua assinalada);</td></tr><tr><td>2</td><td>ou num segmento que tem as moradas dessa rua, <b>com ou sem nome</b>;</td></tr><tr><td>3</td><td>ou a menos de 30 m da morada.</td></tr></table><p>A regra 1 é tentada primeiro em todo o lado, depois a 2, depois a 3. Um número do WME só serve uma vez.</p>',
             hNamesT: 'A coluna «Rua WME»',
@@ -3281,7 +3311,7 @@
             thGap: 'Diferença',
             thGapCourt: 'Dif.',
             thRep: 'Marcas',
-            thRepTip: '↻ números a corrigir · ↔ números deslocados do ponto BAN · RPP em duplicado de um número. Passe o rato numa marca para o detalhe.',
+            thRepTip: '↻ números a corrigir · ↔ números deslocados do ponto BAN · RPP em duplicado de um número · ⚑ comunicações à BAN pendentes. Passe o rato numa marca para o detalhe.',
             thCommune: 'Município',
             thMiss: 'Falta',
             nameNone: 'sem nome',
@@ -3471,6 +3501,7 @@
             sigT: (n, a) => 'Comunicações à BAN (' + n + (a ? ', ' + a + ' pendentes' : '') + ')',
             sigTip: 'Todas as comunicações enviadas à BAN para este município (por qualquer pessoa), com o resultado. Um clique centra o mapa.',
             sigVoieT: n => 'Comunicações à BAN nesta rua (' + n + ')',
+            sigAttente: (n) => n + (n === '1' ? ' comunicação à BAN pendente' : ' comunicações à BAN pendentes') + ' nesta rua',
             sigSt: s => ({ PENDING: 'pendente', PROCESSED: 'tratada', IGNORED: 'recusada', EXPIRED: 'expirada' })[s] || s,
             sigDem: (k, v) => ({ nom: 'nome → ' + v, num: 'número → ' + v, voie: 'rua → ' + v, del: 'eliminação', create: 'criação', missing: 'morada em falta', autre: 'posição ou parcelas' })[k] || k,
             sigMotif: m => 'motivo: ' + m,
@@ -3529,6 +3560,9 @@
             suggMixte: 'Nada é convertido: um dos dois objetos passaria a sugestão e o outro a edição direta, e o WME não os guarda juntos. Peça a um editor de nível suficiente.',
             rhnCritRpp: n => 'RPP ' + n + ' retirado sem número colocado: anule (Ctrl+Z) no WME',
             ajHnNonLu: 'Local residencial não criado: não foi possível ler a lista de antigos municípios, por isso a localidade não é certa. Volte a tentar dentro de momentos.',
+            ajHnAncNonLu: 'Alguns segmentos desta rua ainda seguem a regra antiga: nome principal sem localidade. Não foi possível ler a lista de antigos municípios, por isso a localidade certa não é conhecida. Volte a tentar dentro de momentos.',
+            ajHnVilleNue: (v, w) => 'Local residencial não criado: a localidade «' + v + '» não está no WME aqui, mas «' + w + '» está. Se for o mesmo sítio, isso criaria uma segunda localidade: peça a um Country Manager que renomeie «' + w + '». Se não, crie o local à mão.',
+            ajHnVilles: l => 'Esta rua atravessa várias localidades: ' + l + '. Coloque em cada segmento a sua.',
             ajHnAncienne: (r, c) => 'Alguns segmentos desta rua ainda seguem a regra antiga: nome principal sem localidade. Coloque «' + r + ' / ' + c + '» como principal (o número da estrada como alternativo), guarde e volte a tentar.',
             ajHnSansAltRoute: (r, c) => 'Alguns segmentos têm apenas um número de estrada, sem localidade: se forem «' + r + '», coloque «' + r + ' / ' + c + '» como principal e mantenha o número como alternativo.',
             rhnT: n => 'RPP desta rua (' + n + ')',
@@ -3675,6 +3709,7 @@
             namesCsv: 'Nomes a verificar (CSV)',
             namesCsvTip: 'As ruas cujo nome no WME difere da BAN, com os seus segmentos e uma ligação WME: para corrigir ou assinalar.',
             namesNone: 'Nenhuma diferença de nome para exportar.',
+            namesPart: n => (n === 1 ? 'Falta ' : 'Faltam ') + n + (n === 1 ? ' município' : ' municípios') + ' no ficheiro: sem detalhe guardado utilizável. Abra-' + (n === 1 ? 'o' : 'os') + ' ou reinicie o departamento.',
             hTrackT: 'Acompanhar e assinalar',
             hTrackB: '<p><b>Mapa do departamento</b>: depois de um departamento, cada município é colorido pela cobertura (claro = pouca, escuro = muita). Ao passar o rato surgem os seus números; com o mapa afastado, um clique abre-o.</p><p><b>Número em falta</b>: com a rua aberta, uma linha pontilhada leva ao segmento que provavelmente o deveria levar; o seu identificador está no CSV.</p><p><b>Selecionar os segmentos</b> de uma rua a partir da sua linha: ficam selecionados no WME.</p><p><b>Avanço</b>: a exportação CSV serve também de registo. Mais tarde, <i>Comparar</i> relê-a e dá a alteração rua a rua (ou município a município). Nada é guardado noutro sítio.</p><p><b>Nomes a verificar (CSV)</b>: as ruas a renomear, cada uma com uma ligação WME, para corrigir ou enviar aos responsáveis da área.</p><p><b>Ferramentas da rua</b>: na linha aberta de uma rua, ícones com contador — selecionar os segmentos, adicionar os números, rua seguinte, comunicar à BAN ou contactar a câmara municipal; o nome de cada um aparece ao passar o rato.</p><p><b>Limite do município</b>: o ícone de polígono, ao lado das exportações, desenha no mapa o limite administrativo do município; a escolha é guardada.</p>',
             certOnlyTip: "Só moradas certificadas",
@@ -3719,7 +3754,7 @@
             sbOpen: 'פתיחת החלון',
             sbHelp: 'עזרה',
             hWhatT: 'מה משווים',
-            hWhatB: "<p>ה-<b>BAN</b> הוא המקור הקובע: כל כתובת שהוא מונה אמורה להופיע ב-WME, כמספר בית על מקטע (HN) או כנקודת מגורים (RPP).</p><p><b>מקורות</b>, נקראים בזמן אמת: <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, מדינת צרפת; Licence Ouverte Etalab 2.0; תאריך העדכון של ה-Base Adresse Locale של הרשות מוצג מתחת לשמה כאשר ה-BAN מפרסם אותו); גבולות ורשימות הרשויות של <b>geo.api.gouv.fr</b> (API Découpage administratif, נתוני INSEE ו-IGN, Licence Ouverte Etalab 2.0); <b>ה-API הציבורי של דיווחי ה-BAN</b> (signalement.adresse.data.gouv.fr) למצב הדיווחים; ו-WME מאותם שרתים של העורך. אין צורך להציג או לטעון את האזור. מאז 12/11/2026 Waze מאשר את ה-BAN עבור צרפת (הצגה ויצירה בסיוע של מספרי בתים, דף Map Data Attribution); הוספת רחוב שלם נשארת פעולה של L6; מספר אחד בכל פעם פתוח לכל הדרגות; הכול במסגרת המכסה.</p><p><b>מה יוצא מהדפדפן</b>: אל geo.api.gouv.fr, במצב «מרכז המפה», מרכז המפה מעוגל ל-3 ספרות אחרי הנקודה (כ-100 מ') ואת חיפושי הרשויות — בלי זהות ובלי עוגייה; אל ה-BAN ואל API הדיווחים, קוד הרשות; בהפעלה, לכל היותר פעם ביום, GitHub (version-min.json, הגרסה המינימלית: גרסה שהוסרה אינה עולה) ו-GreasyFork (גרסה חדשה) נקראים בלבד. אל data.geopf.fr (Géoplateforme של IGN), כשתיבת WBC בתפריט השכבות מסומנת: גבולות התצוגה, מזום 18, בלי עוגייה. שום דבר אחר; שם המשתמש שלך אינו נשלח לשום צד שלישי (רק ל-Discuss של Waze, עבור כפתור ההעתקה).</p><p><b>דיווח ל-BAN</b>: פותח את הכלי הרשמי (signalement.adresse.data.gouv.fr) בלשונית חדשה, על הרחוב או המספר; WBC אינו שולח דבר, אתה ממלא ושולח את הטופס. למספר ב-WME שחסר ב-BAN, ההערה הממולאת מראש כוללת את הכתובת שנקראה ב-Waze («Adresse présente dans Waze: …»): יש לבדוק, לשנות או למחוק אותה לפני השליחה.</p><p><b>BAN של התצוגה</b>: כשתיבת WBC בתפריט השכבות מסומנת ואין ניתוח מוצג במקום, כתובות ה-BAN של התצוגה מופיעות מזום 18, באפור (קריאה בלבד); מוקפות בירוק כאשר ב-WME כבר יש אותו מספר באותו רחוב או בטווח 30 מ׳ (מספרי בתים שמורים, נקודות מגורים). <b>Ctrl+לחיצה</b> (Cmd+לחיצה ב-Mac) על כפתור המפה: הרשות שבמרכז מנותחת, או שהסריקה האחרונה שלה נפתחת מחדש, ומוצגת במפה בלי לפתוח את החלון. כל עוד חלון WBC פתוח, שכבות WME «מספרי בתים» ו«מגורים» מוצגות; בסגירתו הן חוזרות למצבן הקודם.</p>",
+            hWhatB: "<p>ה-<b>BAN</b> הוא המקור הקובע: כל כתובת שהוא מונה אמורה להופיע ב-WME, כמספר בית על מקטע (HN) או כנקודת מגורים (RPP).</p><p><b>מקורות</b>, נקראים בזמן אמת: <b>Base Adresse Nationale</b> (adresse.data.gouv.fr, מדינת צרפת; Licence Ouverte Etalab 2.0; תאריך העדכון של ה-Base Adresse Locale של הרשות מוצג מתחת לשמה כאשר ה-BAN מפרסם אותו); גבולות ורשימות הרשויות של <b>geo.api.gouv.fr</b> (API Découpage administratif, נתוני INSEE ו-IGN, Licence Ouverte Etalab 2.0); <b>ה-API הציבורי של דיווחי ה-BAN</b> (signalement.adresse.data.gouv.fr) למצב הדיווחים; ו-WME מאותם שרתים של העורך. אין צורך להציג או לטעון את האזור. מאז 12/11/2026 Waze מאשר את ה-BAN עבור צרפת (הצגה ויצירה בסיוע של מספרי בתים, דף Map Data Attribution); הוספת רחוב שלם נשארת פעולה של L6; מספר אחד בכל פעם פתוח לכל הדרגות; הכול במסגרת המכסה.</p><p><b>מה יוצא מהדפדפן</b>: אל geo.api.gouv.fr, במצב «מרכז המפה», מרכז המפה מעוגל ל-3 ספרות אחרי הנקודה (כ-100 מ'), את חיפושי הרשויות, ולעיר של מספר את קוד הרשות (רשימת הרשויות לשעבר שלה) — בלי זהות ובלי עוגייה; אל ה-BAN ואל API הדיווחים, קוד הרשות; בהפעלה, לכל היותר פעם ביום, GitHub (version-min.json, הגרסה המינימלית: גרסה שהוסרה אינה עולה) ו-GreasyFork (גרסה חדשה) נקראים בלבד. אל data.geopf.fr (Géoplateforme של IGN), כשתיבת WBC בתפריט השכבות מסומנת: גבולות התצוגה, מזום 18, בלי עוגייה. שום דבר אחר; שם המשתמש שלך אינו נשלח לשום צד שלישי (רק ל-Discuss של Waze, עבור כפתור ההעתקה).</p><p><b>דיווח ל-BAN</b>: פותח את הכלי הרשמי (signalement.adresse.data.gouv.fr) בלשונית חדשה, על הרחוב או המספר; WBC אינו שולח דבר, אתה ממלא ושולח את הטופס. למספר ב-WME שחסר ב-BAN, ההערה הממולאת מראש כוללת את הכתובת שנקראה ב-Waze («Adresse présente dans Waze: …»): יש לבדוק, לשנות או למחוק אותה לפני השליחה.</p><p><b>BAN של התצוגה</b>: כשתיבת WBC בתפריט השכבות מסומנת ואין ניתוח מוצג במקום, כתובות ה-BAN של התצוגה מופיעות מזום 18, באפור (קריאה בלבד); מוקפות בירוק כאשר ב-WME כבר יש אותו מספר באותו רחוב או בטווח 30 מ׳ (מספרי בתים שמורים, נקודות מגורים). <b>Ctrl+לחיצה</b> (Cmd+לחיצה ב-Mac) על כפתור המפה: הרשות שבמרכז מנותחת, או שהסריקה האחרונה שלה נפתחת מחדש, ומוצגת במפה בלי לפתוח את החלון. כל עוד חלון WBC פתוח, שכבות WME «מספרי בתים» ו«מגורים» מוצגות; בסגירתו הן חוזרות למצבן הקודם.</p>",
             hMatchT: 'מתי מספר נמצא',
             hMatchB: '<p>כתובת BAN נמצאת כאשר ב-WME יש אותו מספר (כולל סיומות: <i>bis</i>, <i>ter</i>, אותיות) במרחק של פחות מ-150 מ\', ו:</p><table class="wbc-help-table"><tr><td>1</td><td>על רחוב באותו שם (שם ראשי או חלופי), או ששונה ממנו רק במילית יידוע (\u2066«Avenue Sembrancher» = «Avenue de Sembrancher»\u2069; הפער בשם עדיין מדווח);</td></tr><tr><td>2</td><td>או על מקטע שנושא את הכתובות של הרחוב הזה, <b>עם שם או בלי</b>;</td></tr><tr><td>3</td><td>או במרחק של פחות מ-30 מ\' מהכתובת.</td></tr></table><p>כלל 1 נבדק ראשון בכל מקום, אחריו 2, אחריו 3. מספר ב-WME משמש פעם אחת בלבד.</p>',
             hNamesT: 'העמודה «רחוב WME»',
@@ -3798,7 +3833,7 @@
             thGap: 'פער',
             thGapCourt: 'פער',
             thRep: 'סימונים',
-            thRepTip: '↻ מספרים לתיקון · ↔ מספרים מוזזים מנקודת ה-BAN · RPP כפול למספר. רחפו מעל סימון לפרטים.',
+            thRepTip: '↻ מספרים לתיקון · ↔ מספרים מוזזים מנקודת ה-BAN · RPP כפול למספר · ⚑ דיווחים ל-BAN ממתינים. רחפו מעל סימון לפרטים.',
             thCommune: 'רשות',
             thMiss: 'חסר',
             nameNone: 'ללא שם',
@@ -3988,6 +4023,7 @@
             sigT: (n, a) => 'דיווחים ל-BAN (' + n + (a ? ', מתוכם ' + a + ' ממתינים' : '') + ')',
             sigTip: 'כל הדיווחים שנשלחו ל-BAN עבור רשות זו (מכל אחד), עם תוצאתם. לחיצה ממרכזת את המפה.',
             sigVoieT: n => 'דיווחים ל-BAN על רחוב זה (' + n + ')',
+            sigAttente: (n) => n + (n === '1' ? ' דיווח ל-BAN ממתין' : ' דיווחים ל-BAN ממתינים') + ' ברחוב זה',
             sigSt: s => ({ PENDING: 'ממתין', PROCESSED: 'טופל', IGNORED: 'נדחה', EXPIRED: 'פג תוקף' })[s] || s,
             sigDem: (k, v) => ({ nom: 'שם ← ' + v, num: 'מספר ← ' + v, voie: 'רחוב ← ' + v, del: 'מחיקה', create: 'יצירה', missing: 'כתובת חסרה', autre: 'מיקום או חלקות' })[k] || k,
             sigMotif: m => 'סיבה: ' + m,
@@ -4046,6 +4082,9 @@
             suggMixte: 'לא הומר דבר: אחד משני האובייקטים היה הופך להצעה והשני לעריכה ישירה, ו־WME לא שומר אותם יחד. בקש מעורך בדרגה מספקת.',
             rhnCritRpp: n => 'RPP ' + n + ' הוסר בלי שהוצב מספר: יש לבטל (Ctrl+Z) ב-WME',
             ajHnNonLu: 'המקום לא נוצר: לא ניתן היה לקרוא את רשימת הרשויות לשעבר, ולכן העיר אינה ודאית. נסו שוב בעוד רגע.',
+            ajHnAncNonLu: 'חלק ממקטעי הרחוב עדיין לפי הכלל הישן: שם ראשי ללא עיר. לא ניתן היה לקרוא את רשימת הרשויות לשעבר, ולכן העיר הנכונה אינה ידועה. נסו שוב בעוד רגע.',
+            ajHnVilleNue: (v, w) => 'המקום לא נוצר: העיר „' + v + '” אינה קיימת כאן ב-WME, אך „' + w + '” קיימת. אם זה אותו מקום, הייתה נוצרת עיר שנייה: בקשו מ-Country Manager לשנות את השם „' + w + '”. אם לא, צרו את המקום ידנית.',
+            ajHnVilles: l => 'הרחוב עובר בכמה ערים: ' + l + '. קבעו לכל מקטע את העיר שלו.',
             ajHnAncienne: (r, c) => 'חלק ממקטעי הרחוב עדיין לפי הכלל הישן: שם ראשי ללא עיר. קבעו „' + r + ' / ' + c + '” כשם ראשי (מספר הכביש כשם חלופי), שמרו ונסו שוב.',
             ajHnSansAltRoute: (r, c) => 'לחלק מהמקטעים יש רק מספר כביש, ללא עיר: אם הם „' + r + '”, קבעו „' + r + ' / ' + c + '” כשם ראשי ושמרו את המספר כשם חלופי.',
             rhnT: n => 'RPP ברחוב הזה (' + n + ')',
@@ -4192,6 +4231,7 @@
             namesCsv: 'שמות לבדיקה (CSV)',
             namesCsvTip: 'הרחובות ששמם ב-WME שונה מה-BAN, עם המקטעים שלהם וקישור WME: לתיקון או לדיווח.',
             namesNone: 'אין פערי שמות לייצוא.',
+            namesPart: n => (n === 1 ? 'רשות אחת חסרה' : n + ' רשויות חסרות') + ' בקובץ: אין פירוט שמור שניתן להשתמש בו. יש לפתוח אותן אחת אחת או להפעיל מחדש את המחוז.',
             hTrackT: 'מעקב ודיווח',
             hTrackB: '<p><b>מפת המחוז</b>: אחרי מחוז, כל רשות צבועה לפי הכיסוי (בהיר = מעט, כהה = הרבה). ריחוף מציג את המספרים; במפה מוקטנת, לחיצה פותחת אותה.</p><p><b>מספר חסר</b>: כשהרחוב פתוח, קו מנוקד מוביל למקטע שכנראה אמור לשאת אותו; המזהה שלו מופיע ב-CSV.</p><p><b>בחירת המקטעים</b> של רחוב מהשורה שלו: הם נבחרים ב-WME.</p><p><b>התקדמות</b>: ייצוא ה-CSV משמש גם כתיעוד. מאוחר יותר, <i>השוואה</i> קורא אותו שוב ומציג את השינוי רחוב אחר רחוב (או רשות אחר רשות). דבר אינו נשמר במקום אחר.</p><p><b>שמות לבדיקה (CSV)</b>: הרחובות לשינוי שם, כל אחד עם קישור WME, לתיקון או לשליחה לאחראי האזור.</p><p><b>כלי הרחוב</b>: בשורה הפתוחה של רחוב, סמלים עם מונה — בחירת המקטעים, הוספת המספרים, הרחוב הבא, דיווח ל-BAN או פנייה לעירייה; שם כל סמל מופיע במעבר העכבר.</p><p><b>גבול הרשות</b>: סמל המצולע, ליד הייצואים, משרטט במפה את הגבול המנהלי של הרשות; הבחירה נשמרת.</p>',
             certOnlyTip: "כתובות מאושרות בלבד",
@@ -4335,6 +4375,26 @@
             return mots.join(' ');
         }
         const PROCHES = new Set(['autreType', 'autreArticle', 'orthographe', 'nomPartiel']);
+        // 0.32.01 — la différence en gras (MisterLogik, 30/12) : découpe `nom` en morceaux [texte, diffère], comparés mot à mot à
+        // `autre` (plus longue suite commune, dans l'ordre), avec les tolérances de normNom : accents, casse, abréviations et
+        // nombres en lettres ne sont pas une différence. Aucun mot plein en commun ⇒ rien en gras : tout le nom diffère.
+        function morceauxDiff(nom, autre) {
+            const brut = String(nom || ''), M = [];
+            const mots = s => [...String(s || '').matchAll(/[\p{L}\p{N}\p{M}°º]+/gu)];
+            const A = mots(brut), a = A.map(m => normNom(m[0])), b = mots(autre).map(m => normNom(m[0]));
+            const n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+            for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+            const commun = new Array(n).fill(false);
+            for (let i = 0, j = 0; i < n && j < m;) {
+                if (a[i] === b[j]) { commun[i] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+            }
+            if (!a.some((x, i) => commun[i] && !ARTICLES.has(x) && !TYPES.has(x))) return [[brut, false]];
+            let fin = 0;
+            const pousser = (t, d) => { if (!t) return; const z = M[M.length - 1]; if (z && z[1] === d) z[0] += t; else M.push([t, d]); };
+            A.forEach((x, i) => { pousser(brut.slice(fin, x.index), false); pousser(x[0], !commun[i]); fin = x.index + x[0].length; });
+            pousser(brut.slice(fin), false);
+            return M;
+        }
         const typeDe = norm => { const m = String(norm || '').split(' ')[0]; return TYPES.has(m) ? m : ''; };
 
         // Distance d'édition entre deux cœurs de nom, bornée à `max`.
@@ -5266,7 +5326,7 @@
         }
         // Ville d'un RPP : « Village (Commune) » devient « Commune » (même règle que getRppStreetId d'Ajout Num/RPP).
         // 0.32.00 — sauf une commune déléguée ou associée, qui reste une ville : « Lomme (Lille) » (décision du 29/12/2026).
-        // Liste illisible (null) : la ville du segment est gardée telle quelle, on ne déplace pas une adresse sans savoir.
+        // Liste illisible (null) : null, l'appelant refuse (`nonLu`) ; jamais une ville devinée.
         const anciennes = new Map();
         function fixerAnciennes(commune, liste) {
             anciennes.set(nomSouple(commune), liste && liste.map(x => ({ contour: x.contour,
@@ -5276,7 +5336,8 @@
             const m = /^.*?\(\s*([^()]+?)\s*\)\s*$/.exec(String(ville || ''));
             if (!m) return String(ville || '');
             const l = anciennes.get(nomSouple(m[1]));
-            return l === null || (l && l.some(x => nomSouple(x.ville) === nomSouple(ville))) ? String(ville) : m[1];
+            if (l === null) return null;          // 0.32.01 : « X (Commune) » est-elle une ancienne commune ou un village ? Inconnu ⇒ pas de RPP
+            return l && l.some(x => nomSouple(x.ville) === nomSouple(ville)) ? String(ville) : m[1];
         }
         // Ville attendue à une adresse : celle de l'ancienne commune qui la contient, sinon la commune.
         function villeIci(a, commune) {
@@ -5434,7 +5495,14 @@
             // un numéro y prendrait une adresse sans commune, un RPP serait l'objet de l'ancienne règle. Même réponse qu'au 25/11
             // pour une voie mal nommée : on le nomme d'abord, rien n'est posé. Restent en RPP : bout d'allée, voie à cheval sur deux
             // communes (`voisine`), voie absente de WME.
-            const ancienne = s => !nomSouple(s.ville) && (bonNom(s) || !!altBan(s));
+            // 0.32.01 — l'homonyme sans ville de la commune VOISINE (tout son tracé hors du contour, à plus de HORS_COM_M) n'est pas la voie.
+            const chezLeVoisin = s => {
+                const g = opt && opt.contour;
+                if (!g || !s.coords || !s.coords.length) return false;
+                const m = versMetres(s.coords[0][1]);
+                return s.coords.every(([x, y]) => !dansContour(x, y, g) && distContour(x, y, g, m) > HORS_COM_M);
+            };
+            const ancienne = s => !nomSouple(s.ville) && (!!altBan(s) || (bonNom(s) && !chezLeVoisin(s)));
             const horsA = segs.filter(s => (horsAgglo(s) || ancienne(s)) && traceOk(s));
             const admis = enAgglo.concat(horsA);
             const probables = new Set((voie.adresses || []).filter(a => !a.trouve && a.seg != null).map(a => a.seg));
@@ -5525,11 +5593,12 @@
                     // alors que rien d'autre n'est roulable entre la maison et sa voie. Les 80 m servent à ne pas poser sur la mauvaise
                     // rue ; quand la voie est la plus proche des voies roulables, elle se prend jusqu'à SEUL_MAX_M.
                     const seule = r ? null : voieSeuleLoin(a, admis, segs);
-                    if (chezVoisin(seule) || (r && chezVoisin(r.rue))) { ecartes.horsCom++; continue; }
+                    if (chezVoisin(seule) || (r && (chezVoisin(r.rue) || (a.horsCom != null && ancienne(r.rue))))) { ecartes.horsCom++; continue; }
                     if (seule && ancienne(seule)) { ecartes.ancienne++; continue; }
                     if (seule) {
                         const altS = enAgglo.indexOf(seule) < 0 ? altBan(seule) : null;
                         if (altS && sansRppLot) { ecartes.rppLot++; continue; }
+                        if (altS && villeRpp(altS.ville) === null) { ecartes.nonLu++; continue; }
                         if (poses.length >= reste) { ecartes.quota++; continue; }
                         vus.add(cle);
                         poses.push({ number, lon: a.lon, lat: a.lat, segmentId: seule.id, adresse: a, rpp: altS ? { rue: altS.nom, ville: villeRpp(altS.ville) } : null });
@@ -5553,6 +5622,7 @@
                             if (!un) { ecartes.loin++; continue; }
                             if (ancienne(un)) { ecartes.ancienne++; continue; }
                             const altU = enAgglo.indexOf(un) < 0 ? altBan(un) : null;
+                            if (altU && villeRpp(altU.ville) === null) { ecartes.nonLu++; continue; }
                             if (poses.length >= reste) { ecartes.quota++; continue; }
                             vus.add(cle);
                             poses.push({ number, lon: a.lon, lat: a.lat, segmentId: un.id, adresse: a, rpp: altU ? { rue: altU.nom, ville: villeRpp(altU.ville) } : null });
@@ -5567,17 +5637,18 @@
                         continue;
                     }
                     if (sansRppLot) { ecartes.rppLot++; continue; }
-                    if (enAgglo.indexOf(r.rue) < 0 && !altBan(r.rue) && villeIci(a, commune) === null) { ecartes.nonLu++; continue; }
+                    const altR = enAgglo.indexOf(r.rue) < 0 ? altBan(r.rue) || { nom: voie.nom, ville: villeIci(a, commune) } : null;
+                    const rppR = altR ? { rue: altR.nom, ville: altR.ville === null ? null : villeRpp(altR.ville) } : { rue: r.rue.nom, ville: villeRpp(r.rue.ville) };
+                    if (rppR.ville === null) { ecartes.nonLu++; continue; }
                     if (poses.length >= reste) { ecartes.quota++; continue; }
                     vus.add(cle);
-                    const altR = enAgglo.indexOf(r.rue) < 0 ? altBan(r.rue) || { nom: voie.nom, ville: villeIci(a, commune) } : null;
-                    poses.push({ number, lon: a.lon, lat: a.lat, segmentId: r.rue.id, adresse: a, direct: true, entree: r.entree, allee: r.allee.id,
-                        rpp: altR ? { rue: altR.nom, ville: villeRpp(altR.ville) } : { rue: r.rue.nom, ville: villeRpp(r.rue.ville) } });
+                    poses.push({ number, lon: a.lon, lat: a.lat, segmentId: r.rue.id, adresse: a, direct: true, entree: r.entree, allee: r.allee.id, rpp: rppR });
                     continue;
                 }
                 if (ancienne(best)) { ecartes.ancienne++; continue; }
                 const alt = enAgglo.indexOf(best) < 0 ? altBan(best) : null;
                 if (alt && sansRppLot) { ecartes.rppLot++; continue; }
+                if (alt && villeRpp(alt.ville) === null) { ecartes.nonLu++; continue; }
                 if (poses.length >= reste) { ecartes.quota++; continue; }
                 vus.add(cle);
                 poses.push({ number, lon: a.lon, lat: a.lat, segmentId: best.id, adresse: a, rpp: alt ? { rue: alt.nom, ville: villeRpp(alt.ville) } : null });
@@ -5585,8 +5656,8 @@
             return { poses, ecartes, admis: admis.length, hors: horsA.length, refus, nomsVoie, villesWme: [...villesWme], aRenommer };
         }
         // Segment où le « + » d'UN numéro poserait (même choix que planHn, doublons non comptés) ; rpp : la pose deviendrait un RPP.
-        function segmentProbableHn(voie, a, commune, segs, voies) {
-            const p = planHn(Object.assign({}, voie, { adresses: [a] }), commune, segs, [], 1, { voies }).poses[0];
+        function segmentProbableHn(voie, a, commune, segs, voies, contour) {
+            const p = planHn(Object.assign({}, voie, { adresses: [a] }), commune, segs, [], 1, { voies, contour }).poses[0];
             return p ? { segmentId: p.segmentId, rpp: !!p.rpp } : null;
         }
         // Numéros existants : segments rattachés à la voie et ceux qui portent le nom BAN — pas le plus proche (`a.seg`), qui peut être d'une rue voisine.
@@ -6029,7 +6100,7 @@
             if (rpp.length >= (quoi === 'rpp' ? 1 : 2) && !rpp.some(x => x.residential === true) && !v.some(x => x && 'residential' in x)) return 'residential';
             return '';
         }
-        return { fixerAnciennes, villeIci, entreeReculee, SUPERPOSE_M, NON_ROULABLES, formeWme, ordreNum, rppEnAttente, numAdresse, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, memeNomVoie, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, cloreReservations, rendreAnnulees, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
+        return { fixerAnciennes, villeIci, entreeReculee, SUPERPOSE_M, NON_ROULABLES, formeWme, ordreNum, rppEnAttente, numAdresse, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, morceauxDiff, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, memeNomVoie, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, cloreReservations, rendreAnnulees, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
     })();
     // ==/WBC-CORE==
 
@@ -7731,7 +7802,7 @@
         const b = bulle && !bulle.hidden ? bulle.querySelector(sel) : null;
         if (!b) return;
         if (nomSeul) {
-            const pr = resultat ? Core.segmentProbableHn(v, a, resultat.commune.nom, segs, resultat.voies) : null;
+            const pr = resultat ? Core.segmentProbableHn(v, a, resultat.commune.nom, segs, resultat.voies, resultat.commune.contour) : null;
             if (!pr || !pr.rpp || hnEnCours) return;
             b.disabled = false;
             b.title = t('ajHn1Tip');
@@ -8421,6 +8492,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-table td.ecart.ok { color: #1b5e20; font-weight: 700; }
 .wbc-nom-ok { color: #2e7d32; font-weight: 700; }
 .wbc-nom-diff { color: #b23c00; }
+.wbc-mot-diff { font-weight: 700; }
 .wbc-nom-vide { color: #b23c00; font-style: italic; }
 .wbc-nom-aucun { color: #c62828; font-style: italic; }
 .wbc-absent { color: #b23c00; cursor: help; }
@@ -8443,6 +8515,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 #wbc-bulle .wbc-bulle-btn.corr:hover { background: #283593; }
 .wbc-num-plus.corr:hover { background: #283593; }
 .wbc-tag.wbc-tag-corr { background: #e8eaf6; color: #283593; }
+.wbc-tag.wbc-tag-sig { background: #fff3e0; color: #8a4b00; }
 .wbc-table th.rep, .wbc-table td.rep { padding-inline: 4px; }
 /* Nom WME et statut lisibles : retour à la ligne permis, sans ellipse ; une seule ligne quand la colonne n'a que des ✓. */
 .wbc-hn-trouves { margin: 6px 0 0; }
@@ -8456,6 +8529,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 .wbc-slot.corr { width: 40px; }
 .wbc-slot.dec { width: 40px; }
 .wbc-slot.rpp { width: 46px; }
+.wbc-slot.sig { width: 40px; }
 .wbc-table.avec-rep th.num, .wbc-table.avec-rep td.num { width: 44px; padding-inline: 3px; }
 .wbc-slot > .wbc-tag { padding: 0 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .wbc-tag.wbc-tag-decale { background: #fffde7; color: #5d4a00; box-shadow: inset 0 0 0 1px var(--wbc-c-decale, #c8a800); }
@@ -9169,6 +9243,9 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         return l;
     }
 
+    // 0.32.01 — mots qui diffèrent entre le nom BAN et le nom WME, en gras des deux côtés ; seulement là où les deux noms se comparent.
+    const htmlDiff = (nom, autre) => Core.morceauxDiff(nom, autre).map(([x, d]) => d ? '<b class="wbc-mot-diff">' + esc(x) + '</b>' : esc(x)).join('');
+    const nomsComparables = v => !!v.nomWme && (['autreType', 'autreArticle', 'orthographe', 'nomPartiel'].includes(v.statutNom) || (v.statutNom === 'different' && !v.nomAbsent));
     function celluleNom(v) {
         let h;
         const tag = (txt, tip) => ' <span class="wbc-tag" title="' + esc(tip) + '">' + esc(txt) + '</span>';
@@ -9176,16 +9253,16 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         else if (v.statutNom === 'identique') h = '<span class="wbc-nom-ok" title="' + esc(t('tipSame')) + '">&#x2713;</span>';
         else if (v.statutNom === 'alternatif') h = '<span class="wbc-nom-ok">&#x2713;</span>' + tag(t('altTag'), t('tipAlt', v.nomPrincipal)) + ' <bdi class="wbc-principal">' + esc(v.nomPrincipal) + '</bdi>';
         else if (v.statutNom === 'numeroRoute') h = '<span class="wbc-nom-diff"><bdi>' + esc(v.nomWme) + '</bdi></span>' + tag(t('routeTag'), t('tipRoute'));
-        else if (v.statutNom === 'autreType') h = '<span class="wbc-nom-diff"><bdi>' + esc(v.nomWme) + '</bdi></span>' + tag(t('typeTag'), t('tipType'));
-        else if (v.statutNom === 'autreArticle') h = '<span class="wbc-nom-diff"><bdi>' + esc(v.nomWme) + '</bdi></span>' + tag(t('articleTag'), t('tipArticle'));
-        else if (v.statutNom === 'orthographe') h = '<span class="wbc-nom-diff"><bdi>' + esc(v.nomWme) + '</bdi></span>' + tag(t('orthoTag'), t('tipOrtho'));
-        else if (v.statutNom === 'nomPartiel') h = '<span class="wbc-nom-diff"><bdi>' + esc(v.nomWme) + '</bdi></span>' + tag(t('partielTag'), t('tipPartiel'));
+        else if (v.statutNom === 'autreType') h = '<span class="wbc-nom-diff"><bdi>' + htmlDiff(v.nomWme, v.nom) + '</bdi></span>' + tag(t('typeTag'), t('tipType'));
+        else if (v.statutNom === 'autreArticle') h = '<span class="wbc-nom-diff"><bdi>' + htmlDiff(v.nomWme, v.nom) + '</bdi></span>' + tag(t('articleTag'), t('tipArticle'));
+        else if (v.statutNom === 'orthographe') h = '<span class="wbc-nom-diff"><bdi>' + htmlDiff(v.nomWme, v.nom) + '</bdi></span>' + tag(t('orthoTag'), t('tipOrtho'));
+        else if (v.statutNom === 'nomPartiel') h = '<span class="wbc-nom-diff"><bdi>' + htmlDiff(v.nomWme, v.nom) + '</bdi></span>' + tag(t('partielTag'), t('tipPartiel'));
         // Autre nom ET nom BAN absent de la commune : la voie manque dans WME ; le nom montré est celui de la rue voisine.
         else if (v.statutNom === 'different' && v.nomAbsent) h = tag(t('absentTag'), t('tipAbsent')) + ' <bdi class="wbc-principal" title="' + esc(t('tipOther')) + '">' + esc(v.nomWme) + '</bdi>';
         else if (v.statutNom === 'parking') h = '<span class="wbc-nom-ok">&#x2713;</span>' + tag(t('parkTag'), t('tipPark'));
         else if (v.statutNom === 'sansNom') h = '<span class="wbc-nom-vide">' + esc(t('nameNone')) + '</span>';
         else if (v.statutNom === 'aucun') h = '<span class="wbc-nom-aucun">' + esc(t('nameNoSeg')) + '</span>';
-        else h = '<span class="wbc-nom-diff" title="' + esc(t('tipOther')) + '"><bdi>' + esc(v.nomWme) + '</bdi></span>';
+        else h = '<span class="wbc-nom-diff" title="' + esc(t('tipOther')) + '"><bdi>' + htmlDiff(v.nomWme, v.nom) + '</bdi></span>';
         if (v.nomAbsent && !(v.statutNom === 'different')) h += ' <span class="wbc-absent" role="img" title="' + esc(t('tipAbsent')) + '" aria-label="' + esc(t('tipAbsent')) + '">&#x26A0;</span>';
         return h;
     }
@@ -9412,7 +9489,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
             for (const v of voies) {
                 const i = r.voies.indexOf(v), gap = v.ban - v.presents, ouvert = vue.ouverte === i;
                 h += '<tr class="wbc-l' + (ouvert ? ' ouvert' : '') + '" data-voie="' + i + '" tabindex="0" aria-expanded="' + ouvert + '" title="' + esc(t('tipVoie')) + '">' +
-                    '<td><bdi>' + esc(v.nom) + '</bdi>' + (v.deleguee ? '<span class="wbc-del">' + esc(v.deleguee) + '</span>' : '') + '</td>' +
+                    '<td><bdi>' + (nomsComparables(v) ? htmlDiff(v.nom, v.nomWme) : esc(v.nom)) + '</bdi>' + (v.deleguee ? '<span class="wbc-del">' + esc(v.deleguee) + '</span>' : '') + '</td>' +
                     '<td class="wme" title="' + esc(texteCelluleNom(v)) + '">' + celluleNom(v) + '</td>' + (rep.largeur ? '<td class="rep">' + reperesVoie(v, rep) + '</td>' : '') + '<td class="num">' + nb(v.ban) + '</td>' +
                     '<td class="num" title="' + esc(t('kHnRpp', v.hn, v.rpp)) + '">' + nb(v.presents) + '</td>' +
                     '<td class="num ecart ' + (gap ? 'ko' : 'ok') + '">' + (gap ? ltr('−' + nb(gap)) : '0') + '</td>' +
@@ -9453,7 +9530,19 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     // s'alignent d'une ligne à l'autre ; un type absent de toute la liste ne prend pas de place, et la colonne disparaît
     // s'il n'y a aucun repère (fenêtre de 520 px). Dans la cellule du nom, les emplacements écrasaient le nom (capture
     // locale du 25/11 : « Rue Victor-Hugo » réduit à rien). Libellés courts, texte complet en infobulle.
-    const LARGEUR_REPERE = { corr: 40, dec: 40, rpp: 46 };
+    const LARGEUR_REPERE = { corr: 40, dec: 40, rpp: 46, sig: 40 };
+    // 0.32.01 — signalements BAN en attente, visibles sans ouvrir la voie (Mike_2985, 30/12). Liste vide (lecture en cours, aucun
+    // signalement) : zéro sans parcourir la voie ; sinon compté une fois par voie et par liste lue.
+    const sigParListe = new WeakMap();
+    function nSigAttente(v) {
+        const l = resultat ? sigListe(resultat) : [];
+        if (!l.length) return 0;
+        let m = sigParListe.get(l);
+        if (!m) sigParListe.set(l, m = { pend: l.filter(x => x.statut === 'PENDING'), n: new WeakMap() });
+        if (!m.pend.length) return 0;
+        if (!m.n.has(v)) m.n.set(v, Core.signalementsVoie(m.pend, v).length);
+        return m.n.get(v);
+    }
     // Répartition des colonnes du tableau des voies.
     // 0.30.04 — l'auteur (25/11, Tours, 520 px) : « Réduis la colonne Voie WME » (le plus souvent un seul ✓, noms BAN sur
     // 2 lignes). 0.30.06 — RÉGRESSION constatée à Narbonne : « Impasse des Roches Grises · article ⚠ » affiché « Imp… » dans
@@ -9499,7 +9588,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     // En-tête « Repères » en capitales grasses : jamais plus étroit que son libellé (8 langues), empilé ou non.
     const largeurLibelleRep = () => Math.ceil(String(t('thRep')).length * 7.6) + 8;
     function colonnesReperes(voies) {
-        const c = { corr: voies.some(v => nCorr(v) > 0), dec: voies.some(v => nDecale(v) > 0), rpp: voies.some(v => (v.rppDoubles || []).length > 0) };
+        const c = { corr: voies.some(v => nCorr(v) > 0), dec: voies.some(v => nDecale(v) > 0), rpp: voies.some(v => (v.rppDoubles || []).length > 0), sig: voies.some(v => nSigAttente(v) > 0) };
         const l = Object.keys(LARGEUR_REPERE).filter(k => c[k]).map(k => LARGEUR_REPERE[k]);
         // 0.30.18 — au moins la largeur du libellé « Repères » en capitales grasses (« RÉPÈR… » tronqué, l'auteur 26/11).
         c.largeur = l.length ? Math.max(56, largeurLibelleRep(), l.reduce((x, y) => x + y, 0) + 2 * (l.length - 1) + 8) : 0;
@@ -9508,10 +9597,11 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     function reperesVoie(v, rep) {
         const slot = (cle, on, cls, txt, tip) => !rep[cle] ? '' : '<span class="wbc-slot ' + cle + '">' +
             (on ? '<span class="wbc-tag ' + cls + '" role="img" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + txt + '</span>' : '') + '</span>';
-        const c = nCorr(v), d = nDecale(v), r = v.rppDoubles || [];
+        const c = nCorr(v), d = nDecale(v), r = v.rppDoubles || [], s = nSigAttente(v);
         const h = slot('corr', c, 'wbc-tag-corr', '&#x21BB;\u00a0' + esc(nb(c)), t('corrTag', nb(c))) +
             slot('dec', d, 'wbc-tag-decale', '&#x2194;\u00a0' + esc(nb(d)), t('tagDecale', nb(d)) + ' — ' + t('tagDecaleTip', nb(d), nb(seuilDecale()))) +
-            slot('rpp', r.length, 'wbc-tag-rppdbl', 'RPP\u00a0' + esc(nb(r.length)), t('tagRppDbl', nb(r.length)) + ' — ' + t('tagRppDblTip', r.join(', ')));
+            slot('rpp', r.length, 'wbc-tag-rppdbl', 'RPP\u00a0' + esc(nb(r.length)), t('tagRppDbl', nb(r.length)) + ' — ' + t('tagRppDblTip', r.join(', '))) +
+            slot('sig', s, 'wbc-tag-sig', '&#x2691;\u00a0' + esc(nb(s)), t('sigAttente', nb(s)));
         return h ? '<span class="wbc-reperes' + (rep.empile ? ' empile' : '') + '">' + h + '</span>' : '';
     }
     // 0.30.50 — listes repliées du bas : chacune a sa clé (data-liste) ; ouverture et défilement survivent à la reconstruction du
@@ -9594,7 +9684,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         let h = '<div class="wbc-titre-l"><h3 class="wbc-titre"><bdi>' + esc(d.dep.nom) + '</bdi> <small>' + esc(d.dep.code) + ' · ' + nb(ok.length) + '/' + nb(d.communes.length) + '</small></h3><span class="wbc-actions">' +
             (!jeton && d.communes.some(c => c.etat === 'erreur') ? '<button type="button" class="wbc-btn wbc-btn-neutral" data-act="reprise" title="' + esc(t('tipRetry')) + '">' + esc(t('retryFailed', nb(d.communes.filter(c => c.etat === 'erreur').length))) + '</button>' : '') +
             boutonCopier() + '<button type="button" class="wbc-btn wbc-btn-neutral" data-act="csvdep" title="' + esc(t('tipCsvDep')) + '">' + esc(t('exportCsv')) + '</button>' +
-            (!jeton && resCommunes.size ? '<button type="button" class="wbc-btn wbc-btn-neutral" data-act="nomsdep" title="' + esc(t('namesCsvTip')) + '">' + esc(t('namesCsv')) + '</button>' : '') +
+            (!jeton && (resCommunes.size || d.communes.some(c => c.memo)) ? '<button type="button" class="wbc-btn wbc-btn-neutral" data-act="nomsdep" title="' + esc(t('namesCsvTip')) + '">' + esc(t('namesCsv')) + '</button>' : '') +
             (!jeton ? boutonCmp() : '') + '</span></div>' + htmlMemoDep(d) +
             htmlKpis(T) + (cd ? ligneCmp(cd, Object.assign({ certSeules: d.certSeules }, T)) : '') +
             (opts.carteDep ? '<p class="wbc-legende wbc-legende-dep">' + teintesCouv().map((c, i) => '<span><span class="wbc-pt carre" style="background:' + c + '"></span>' + libelleClasse(i) + '</span>').join('') +
@@ -10047,6 +10137,32 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         }
         if (l.length < 2) { statut(t('namesNone')); return; }
         telecharger(nomFichier + '_' + new Date().toISOString().slice(0, 10) + '.csv', l);
+    }
+
+    // 0.32.01 — l'export des noms d'un département ROUVERT ne sortait que les communes ouvertes depuis (MisterLogik, 30/12) : le
+    // détail des autres est dans IndexedDB. Lu commune par commune, réduit à ses voies en écart. Une commune sans détail
+    // utilisable (échec, mémoire effacée, ancien format) est COMPTÉE et annoncée : jamais un fichier incomplet sans le dire.
+    let exportNoms = false;
+    const exporterEcartsDep = d => exportNoms ? Promise.resolve() : attendre(exporterEcartsDepBrut(d));
+    async function exporterEcartsDepBrut(d) {
+        exportNoms = true;
+        try {
+            const l = [];
+            let manque = 0;
+            for (const x of d.communes) {
+                if (x.etat === 'vide') continue;
+                const code = x.commune.code, garde = resCommunes.get(code);
+                let r = garde && garde.memo && !!garde.memo.cert === !!d.certSeules ? garde : null;
+                if (!r && x.memo) {
+                    try { r = await Memo.lire('communes', cleMemo(code, d.certSeules)); } catch (e) { log('mémoire : ' + e.message); }
+                    if (!memoAJour(r)) r = null;
+                }
+                if (resDep !== d) return;
+                if (r) l.push(r.leger ? r : resumeResultat(r)); else manque++;
+            }
+            exporterEcarts(l, 'ban-wme_noms_dep' + d.dep.code);
+            if (manque) statut(t('namesPart', manque), true);
+        } finally { exportNoms = false; }
     }
 
     function exporterDepartement(d) {
@@ -11094,7 +11210,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             else if (a === 'contour') { opts.contour = !opts.contour; ecrireOpts(); rendre(); }
             else if (a === 'hnstop' && hnEnCours) { hnStop = true; act.disabled = true; statut(t('ajHnStopping')); }
             else if (a === 'noms' && resultat) exporterEcarts([resultat], 'ban-wme_noms_' + resultat.commune.code);
-            else if (a === 'nomsdep' && resDep) exporterEcarts([...resCommunes.values()], 'ban-wme_noms_dep' + resDep.dep.code);
+            else if (a === 'nomsdep' && resDep) exporterEcartsDep(resDep);
             else if (a === 'cmp') { const f = $('#wbc-cmp-fichier'); f.value = ''; f.click(); }
             else if (a === 'cmpx') { cmp = null; rendre(); }
             else if (a === 'filtrex') { vue.texte = ''; rendre(); const f = $('#wbc-filtre-txt'); if (f) f.focus(); }
@@ -11648,7 +11764,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         // Option « RPP en lot » coupée : le bouton ne compte que les numéros de segment, les RPP restent au « + ».
         const rppAu1 = ap && opts.rppLot === false ? (ap.allee || 0) + (ap.rpp || 0) : 0;
         const k = ap ? Math.min(ap.hn + (ap.allee || 0) + (ap.rpp || 0) - rppAu1, q.reste) : Math.min(n, q.reste);
-        const tip = (!nomOk ? motifNomHn(v) : !q.reste ? t('ajHnQuota', heureCourte(q.libre)) : !k && !rppAu1 ? (ap && ap.nomEcart ? t('ajHnNomEcart', ap.nomEcart, v.nom) : ap && ap.loin ? t('ajHnLoin', nb(ap.loin)) : t('ajHnNone')) : k ? t('ajHnAddTip', nb(q.reste)) : '')
+        const tip = (!nomOk ? motifNomHn(v) : !q.reste ? t('ajHnQuota', heureCourte(q.libre)) : !k && !rppAu1 ? (ap && ap.nomEcart ? t('ajHnNomEcart', ap.nomEcart, v.nom) : ap && ap.ancienne ? ap.ancienne : ap && ap.loin ? t('ajHnLoin', nb(ap.loin)) : t('ajHnNone')) : k ? t('ajHnAddTip', nb(q.reste)) : '')
             + (rppAu1 ? (k ? ' ' : '') + t('ajHnRppLot', nb(rppAu1)) : '');
         const lib = t('ajHnAdd', nb(k));
         return boutonOutil('hnvoie', 'add', lib, tip, k, !(nomOk && k && !hnEnCours)) +
@@ -11883,9 +11999,20 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         fond.querySelector('.wbc-rp').focus();
     }
 
+    // 0.32.01 — « Lomme (Lille) » attendue alors que WME n'a chargé que « Lomme » : écrire la première créerait une seconde ville.
+    async function villeNue(ville) {
+        const m = /^(.+?)\s*\([^()]+\)$/.exec(ville || '');
+        if (!m) return '';
+        let noms = [];
+        try { noms = ((await sdk.DataModel.Cities.getAll()) || []).map(c => (c && c.name) || ''); } catch (e) { log('villes de WME non lues : ' + e.message); }
+        return noms.some(n => Core.nomSouple(n) === Core.nomSouple(ville)) ? '' : noms.find(n => n && Core.nomSouple(n) === Core.nomSouple(m[1])) || '';
+    }
+
     // RPP créé d'emblée (POI résidentiel à la position BAN, entrée sur le segment ou l'allée) ; verrou laissé à WME (aucun lockRank).
     async function creerRppDirect(p, seg) {
         const DM = sdk.DataModel;
+        const nue = await villeNue(p.rpp.ville);
+        if (nue) return { ok: false, erreur: t('ajHnVilleNue', p.rpp.ville, nue) };
         const n0 = await enAttente();
         let vid;
         try { vid = String(await DM.Venues.addVenue({ category: 'RESIDENTIAL', geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })); }
@@ -11948,7 +12075,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
     // Blocage du « + » d'une adresse : seul le segment probable compte ; une pose qui deviendrait un RPP n'est pas grisée.
     async function blocageHn1(v, a, segs) {
         if (!resultat) return null;
-        const p = Core.segmentProbableHn(v, a, resultat.commune.nom, segs, resultat && resultat.voies);
+        const p = Core.segmentProbableHn(v, a, resultat.commune.nom, segs, resultat.voies, resultat.commune.contour);
         return p && !p.rpp ? blocageSegHn(p.segmentId) : null;
     }
     const motifHn1 = b => t('ajHn1Bloque', b.niveau);
@@ -12386,7 +12513,8 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         let msg = null;
         try {
             await assurerAnciennes(res.commune);
-            const villeV = Core.villeIci(seule || v.adresses[0], commune) || commune;
+            // 0.32.01 — ville conseillée : celle de chaque adresse (une voie peut traverser Lille et Lomme) ; liste illisible ⇒ aucune.
+            const nommer = cle => conseilNommer(cle, v.nom, vPlan.adresses, commune);
             let n = 0, nRpp = 0, nEchec = 0, err = null, admisTotal = 0, nVerrou = 0, niveauVerrou = null, sugg = null, suggRetiree = false;
             const critiques = [];
             // 0.30.22 (audit, rang 35) : un autre onglet peut écrire au quota pendant le lot. Le quota est relu (copies fusionnées)
@@ -12404,10 +12532,10 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             const villesVues = new Set(), villesTxt = () => [...villesVues].join(', ') || '—';
             // Rappel de responsabilité fermé sans l'accepter, à la première écriture : rien n'a été écrit, le geste s'arrête sans bilan.
             let refusRappel = false;
-            const msgAlt =() => (nAncienne ? ' ' + t('ajHnAncienne', v.nom, villeV) : '') + (sansAltR ? ' ' + t('ajHnSansAltRoute', v.nom, villeV) : '');
+            const msgAlt = () => (nAncienne ? ' ' + nommer('ajHnAncienne') : '') + (sansAltR && !(nAncienne && nommer('ajHnAncienne') === t('ajHnAncNonLu')) ? ' ' + nommer('ajHnSansAltRoute') : '');
             const passe = async (cadrerSiBesoin, zone) => {
                 const { segs, existants } = await lireVoieHn(v, cadrerSiBesoin, zone);
-                const plan = Core.planHn(vPlan, commune, segs, existants, quotaFrais().reste, { lot: !seule, rppLot: opts.rppLot !== false, voies: resultat && resultat.voies });
+                const plan = Core.planHn(vPlan, commune, segs, existants, quotaFrais().reste, { lot: !seule, rppLot: opts.rppLot !== false, voies: resultat && resultat.voies, contour: res.commune.contour });
                 log('numéros ' + v.nom + ' : ' + plan.poses.length + ' à poser, segments admis ' + plan.admis + '/' + segs.length +
                     ' (sans commune ou à cheval ' + plan.hors + ', autre nom ' + plan.refus.nom + ', autre ville ' + plan.refus.ville + '), écartés ' + JSON.stringify(plan.ecartes));
                 admisTotal += plan.admis;
@@ -12490,7 +12618,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
                     else if (quotaVide) msg = [t('ajHnQuota', heureCourte(quotaFrais().libre)), true];
                     else if (e.renommer) msg = [t('ajHnRenommer', nomARenommer(v, plan), v.nom), true];
                     else if (nNonLu) msg = [t('ajHnNonLu'), true];
-                    else if (e.ancienne) msg = [t('ajHnAncienne', v.nom, villeV), true];
+                    else if (e.ancienne) msg = [nommer('ajHnAncienne'), true];
                     else if (e.ville) msg = [t('ajHnVille', villesTxt(), v.nom, commune), true];
                     else if (e.horsCom) msg = [t('ajHnHorsCom', nb(e.horsCom)), true];
                     else if (!admisTotal) msg = [t('ajHnNoSeg') + msgAlt(), true];
@@ -12538,6 +12666,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             // hnEnCours retombe AVANT le rendu : sinon le bouton resterait grisé.
             hnEnCours = false;
             hnStop = false;
+            oublierPanneAnciennes(res.commune);
             majArrierePlan();
             v.apercuHn = null;
             // Aperçu et bilan vont à la voie du geste, pas à la voie de même rang d'une autre commune ouverte entre-temps.
@@ -12991,6 +13120,8 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             const kxe = Math.cos(hn.pos[1] * Math.PI / 180) * 111320;
             const dEntree = entree ? Math.round(choix ? choix.d : Math.hypot((entree[0] - hn.pos[0]) * kxe, (entree[1] - hn.pos[1]) * 110540)) : null;
             const voieEntree = choix ? choix.seg.noms.join(' / ') : segNum ? (segNum.noms || []).join(' / ') : '';
+            const nue = await villeNue(ville);          // vérifié AVANT de retirer le numéro
+            if (nue) { msg = [t('ajHnVilleNue', ville, nue), true]; return; }
             if (!await rappelAccepte()) { statut(''); return; }
             const DM = sdk.DataModel;
             await DM.HouseNumbers.deleteHouseNumber({ houseNumberId: hn.id });
@@ -13023,6 +13154,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         finally {
             hnEnCours = false;
             majArrierePlan();
+            oublierPanneAnciennes(res.commune);
             if (msg && resultat === res) vue.hnMsg = { i, txt: msg[0], err: msg[1] };
             rendre();
             appliquerVisibilite();
@@ -13033,6 +13165,12 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
     // Communes déléguées et associées de la commune, lues avant la première pose. La liste est gardée par CODE et remise au cœur à
     // chaque geste : deux communes du même nom ne se mélangent pas. Une panne est retentée au geste suivant.
     const ancLues = new Map();
+    // Ville à mettre sur une voie sans commune : celle de chaque adresse (une voie peut traverser Lille et Lomme) ; liste illisible ⇒ aucune.
+    function conseilNommer(cle, nom, adresses, commune) {
+        const l = [...new Set(adresses.filter(a => a.horsCom == null).map(a => Core.villeIci(a, commune)))];
+        if (l.includes(null)) return t('ajHnAncNonLu');
+        return l.length > 1 ? t(cle, nom, '…') + ' ' + t('ajHnVilles', l.join(', ')) : t(cle, nom, l[0] || commune);
+    }
     async function assurerAnciennes(com) {
         let l = null;
         try {
@@ -13041,6 +13179,9 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         } catch (e) { ancLues.delete(com.code); log('communes déléguées et associées de ' + com.nom + ' non lues : ' + e.message); }
         Core.fixerAnciennes(com.nom, l);
     }
+    // 0.32.01 — après une panne, le refus ne vaut que pour ce geste : l'aperçu repart comme avant toute lecture. Sinon plus aucun
+    // RPP n'était prévu, le « + » restait grisé, et aucun geste ne pouvait relire la liste.
+    function oublierPanneAnciennes(com) { if (!hnEnCours && !ancLues.has(com.code)) Core.fixerAnciennes(com.nom); }
 
     // 🔴 L'aperçu suit le cadrage de 1,2 s : voie pas entièrement chargée ⇒ pas d'aperçu (il vaudrait 0), nouvel essai plus tard.
     async function apercuHn(i, essai) {
@@ -13055,11 +13196,20 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
                 if (vue.ouverte === i && !hnEnCours) rendre();
                 return;
             }
-            const pl = Core.planHn(v, resultat.commune.nom, segs, existants, Infinity, { voies: resultat.voies });
+            const pl = Core.planHn(v, resultat.commune.nom, segs, existants, Infinity, { voies: resultat.voies, contour: resultat.commune.contour });
             await noterBlocagesHn1(pl.poses);
             // 0.31.23 (relecture indépendante) : le bouton compte ce que le LOT posera ; les « + » suivent le plan un par un.
-            const pLot = Core.planHn(v, resultat.commune.nom, segs, existants, Infinity, { voies: resultat.voies, lot: true });
-            v.apercuHn = { hn: pLot.poses.filter(p => !p.rpp).length, allee: pLot.poses.filter(p => p.rpp && p.direct).length, rpp: pLot.poses.filter(p => p.rpp && !p.direct).length, loin: pLot.ecartes.loin, nomEcart: !pl.admis && pl.nomsVoie.length ? pl.nomsVoie[0] : '' };
+            const pLot = Core.planHn(v, resultat.commune.nom, segs, existants, Infinity, { voies: resultat.voies, contour: resultat.commune.contour, lot: true });
+            // La ville conseillée par l'infobulle demande la liste des anciennes communes : lue ici, une fois par commune.
+            let ancienne = '';
+            if (pLot.ecartes.ancienne && !hnEnCours) {
+                const com = resultat.commune;
+                await assurerAnciennes(com);
+                ancienne = conseilNommer('ajHnAncienne', v.nom, v.adresses, com.nom);
+                oublierPanneAnciennes(com);
+                if (!resultat || resultat.commune !== com) return;
+            }
+            v.apercuHn = { hn: pLot.poses.filter(p => !p.rpp).length, allee: pLot.poses.filter(p => p.rpp && p.direct).length, rpp: pLot.poses.filter(p => p.rpp && !p.direct).length, loin: pLot.ecartes.loin, nomEcart: !pl.admis && pl.nomsVoie.length ? pl.nomsVoie[0] : '', ancienne };
             if (vue.ouverte === i && !hnEnCours) rendre();
         } catch (e) { log('aperçu ' + v.nom + ' : ' + e.message); }
     }

@@ -27,7 +27,7 @@ rue). La date de révision de la base adresse de la commune est affichée sous s
 
 | Vers | Ce qui part |
 |---|---|
-| `geo.api.gouv.fr` | le centre de la carte arrondi à 3 décimales (≈ 100 m), en mode « Centre de la carte » ; vos recherches de commune |
+| `geo.api.gouv.fr` | le centre de la carte arrondi à 3 décimales (≈ 100 m), en mode « Centre de la carte » ; vos recherches de commune ; pour la ville d’un numéro, le code INSEE de la commune (liste de ses communes déléguées et associées) |
 | `plateforme.adresse.data.gouv.fr`, API des signalements | le code INSEE de la commune |
 | `data.geopf.fr` | l'emprise de la vue, arrondie, quand la BAN de la vue est affichée (zoom ≥ 18) |
 | `raw.githubusercontent.com`, `update.greasyfork.org` | rien : lecture de la version minimale et de la dernière version, une fois par jour au plus |
