@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.32.02
+// @version      0.33.00
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -236,6 +236,7 @@
             hovWmeStreet: r => 'WME street: ' + r,
             sizeTip: "Enlarge / restore the window",
             smallTip: "Small window (original size)",
+            swNum: "Numbers", swNom: "Names", swNomTip: "Open WME Naming Auditor (street names) in the same place", swNumTip: "WME BAN Coverage (house numbers), window shown",
             detachTip: "Detach into its own window (e.g. a second screen). WME shortcuts (Ctrl+Z…) do not work from that window.",
             attachTip: "Put the window back into WME",
             searching: "Searching…",
@@ -759,6 +760,7 @@
             hovWmeStreet: r => 'Voie WME\u00a0: ' + r,
             sizeTip: "Agrandir / rétablir la fenêtre",
             smallTip: "Petite fenêtre (taille d’origine)",
+            swNum: "Numéros", swNom: "Noms", swNomTip: "Ouvrir WME Naming Auditor (les noms) à la même place", swNumTip: "WME BAN Coverage (les numéros), fenêtre affichée",
             detachTip: "Détacher dans une fenêtre à part (second écran). Les raccourcis de WME (Ctrl+Z…) n’y répondent pas.",
             attachTip: "Remettre la fenêtre dans WME",
             searching: "Recherche…",
@@ -1282,6 +1284,7 @@
             hovWmeStreet: r => 'WME-Straße: ' + r,
             sizeTip: "Fenster vergrößern / wiederherstellen",
             smallTip: "Kleines Fenster (ursprüngliche Größe)",
+            swNum: "Nummern", swNom: "Namen", swNomTip: "WME Naming Auditor (Straßennamen) an derselben Stelle öffnen", swNumTip: "WME BAN Coverage (Hausnummern), angezeigtes Fenster",
             detachTip: "In ein eigenes Fenster lösen (z. B. zweiter Bildschirm). WME-Tastenkürzel (Strg+Z …) wirken dort nicht.",
             attachTip: "Fenster zurück in WME holen",
             searching: "Suche…",
@@ -1805,6 +1808,7 @@
             hovWmeStreet: r => 'Calle WME: ' + r,
             sizeTip: "Ampliar / restaurar la ventana",
             smallTip: "Ventana pequeña (tamaño original)",
+            swNum: "Números", swNom: "Nombres", swNomTip: "Abrir WME Naming Auditor (los nombres) en el mismo lugar", swNumTip: "WME BAN Coverage (los números), ventana mostrada",
             detachTip: "Separar en una ventana propia (p. ej. segunda pantalla). Los atajos de WME (Ctrl+Z…) no funcionan en ella.",
             attachTip: "Devolver la ventana a WME",
             searching: "Buscando…",
@@ -2328,6 +2332,7 @@
             hovWmeStreet: r => 'Via WME: ' + r,
             sizeTip: "Ingrandisci / ripristina la finestra",
             smallTip: "Finestra piccola (dimensione originale)",
+            swNum: "Numeri", swNom: "Nomi", swNomTip: "Apri WME Naming Auditor (i nomi) nello stesso posto", swNumTip: "WME BAN Coverage (i numeri), finestra visualizzata",
             detachTip: "Staccare in una finestra separata (es. secondo schermo). Le scorciatoie di WME (Ctrl+Z…) lì non funzionano.",
             attachTip: "Riportare la finestra in WME",
             searching: "Ricerca…",
@@ -2851,6 +2856,7 @@
             hovWmeStreet: r => 'Rua WME: ' + r,
             sizeTip: "Ampliar / restaurar a janela",
             smallTip: "Janela pequena (tamanho original)",
+            swNum: "Números", swNom: "Nomes", swNomTip: "Abrir o WME Naming Auditor (os nomes) no mesmo lugar", swNumTip: "WME BAN Coverage (os números), janela exibida",
             detachTip: "Destacar em uma janela própria (ex.: segunda tela). Os atalhos do WME (Ctrl+Z…) não funcionam nela.",
             attachTip: "Devolver a janela ao WME",
             searching: "Buscando…",
@@ -3374,6 +3380,7 @@
             hovWmeStreet: r => 'Rua WME: ' + r,
             sizeTip: "Ampliar / repor a janela",
             smallTip: "Janela pequena (tamanho original)",
+            swNum: "Números", swNom: "Nomes", swNomTip: "Abrir o WME Naming Auditor (os nomes) no mesmo lugar", swNumTip: "WME BAN Coverage (os números), janela exibida",
             detachTip: "Destacar numa janela própria (ex.: segundo ecrã). Os atalhos do WME (Ctrl+Z…) não funcionam nela.",
             attachTip: "Repor a janela no WME",
             searching: "A procurar…",
@@ -3897,6 +3904,7 @@
             hovWmeStreet: r => 'רחוב ב-WME: ' + r,
             sizeTip: "הגדלה / שחזור של החלון",
             smallTip: "חלון קטן (גודל מקורי)",
+            swNum: "מספרים", swNom: "שמות", swNomTip: "פתיחת WME Naming Auditor (שמות הרחובות) באותו מקום", swNumTip: "WME BAN Coverage (מספרי הבתים), החלון המוצג",
             detachTip: "ניתוק לחלון נפרד (למשל מסך שני). קיצורי המקשים של WME (Ctrl+Z…) אינם פועלים בו.",
             attachTip: "החזרת החלון ל-WME",
             searching: "מחפש…",
@@ -8360,6 +8368,18 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 #wbc-hdr { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px;
     background: var(--wbc-hdr-bg); color: var(--wbc-hdr-fg); cursor: move; user-select: none; }
 .wbc-hdr-title { display: flex; align-items: center; min-width: 0; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 0.33.00 — « Numéros | Noms » : passe de WBC à WME Naming Auditor, à la place du titre (maquette du 31/12/2026). */
+.wbc-sw { display: inline-flex; flex-shrink: 0; border: 1px solid #fff; border-radius: 12px; overflow: hidden; }
+.wbc-sw[hidden], #wbc-hdr.avec-sw .wbc-hdr-nom { display: none; }
+/* Étroite : la version, puis le quota s'effacent, jamais « Noms ». */
+#wbc-hdr { container: wbc-hdr / inline-size; }
+@container wbc-hdr (max-width: 419px) { .avec-sw .wbc-hdr-v { display: none; } }
+@container wbc-hdr (max-width: 359px) { .avec-sw .wbc-hdr-quota { display: none; } }
+@container wbc-hdr (max-width: 319px) { .avec-sw .wbc-hdr-ico { display: none; } }
+#wbc-ov .wbc-sw button { height: 20px; min-height: 0; margin: 0; padding: 0 8px; border: 0; border-radius: 0; background: transparent; color: var(--wbc-hdr-fg); font: 600 11px/20px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
+#wbc-ov .wbc-sw button:hover { background: rgba(0,0,0,.2); }
+#wbc-ov .wbc-sw button[aria-pressed="true"] { background: #fff; color: #0d47a1; cursor: default; }
+#wbc-ov .wbc-sw button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
 .wbc-hdr-v { font-size: 11px; font-weight: 400; margin-inline-start: 5px; }
 .wbc-hdr-ico { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-inline-end: 7px; border-radius: 50%; background: #fff; flex-shrink: 0; }
 .wbc-hdr-btn { flex-shrink: 0; width: 24px; height: 24px; min-height: 0; padding: 0; margin: 0; border: none; border-radius: 50%;
@@ -11080,7 +11100,9 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
     function htmlFenetre() {
         const mode = (k, lbl, tip) => '<button type="button" class="wbc-mode" role="radio" data-mode="' + k + '" aria-checked="' + (opts.mode === k) + '" tabindex="' + (opts.mode === k ? 0 : -1) + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + esc(lbl) + '</button>';
         return '<div id="wbc-hdr" title="' + esc(t('dragTip')) + '"><span class="wbc-hdr-title"><span class="wbc-hdr-ico">' + icone(16) + '</span>' +
-            SCRIPT_NAME + ' <span class="wbc-hdr-v">v' + esc(VERSION) + '</span></span>' +
+            '<span class="wbc-hdr-nom">' + SCRIPT_NAME + '</span><span id="wbc-sw" class="wbc-sw" role="group" aria-label="' + esc(t('swNum') + ' / ' + t('swNom')) + '" hidden>' +
+            '<button type="button" aria-pressed="true" title="' + esc(t('swNumTip')) + '">' + esc(t('swNum')) + '</button><button type="button" data-act="noms" aria-pressed="false" title="' + esc(t('swNomTip')) + '">' + esc(t('swNom')) + '</button></span>' +
+            ' <span class="wbc-hdr-v">v' + esc(VERSION) + '</span></span>' +
             '<span class="wbc-hdr-btns"><span id="wbc-hdr-quota" class="wbc-hdr-quota" hidden></span><button type="button" class="wbc-hdr-btn" data-act="replier"></button>' +
             '<button type="button" class="wbc-hdr-btn" data-act="petite" title="' + esc(t('smallTip')) + '" aria-label="' + esc(t('smallTip')) + '"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 1v3.5H1M7.5 1v3.5H11M4.5 11V7.5H1M7.5 11V7.5H11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
             (pipDispo() ? '<button type="button" class="wbc-hdr-btn" data-act="detacher" title="' + esc(t('detachTip')) + '" aria-label="' + esc(t('detachTip')) + '" aria-pressed="false">' + ICO_DETACHER + '</button>' : '') +
@@ -11250,6 +11272,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         if (act) {
             const a = act.dataset.act;
             if (a === 'close') fermerFenetre();
+            else if (a === 'noms') passerAuxNoms();
             else if (a === 'go') demanderAnalyse();
             else if (a === 'dejaouvrir' || a === 'dejarelancer') repondreDeja(a === 'dejaouvrir');
             else if (a === 'reprise') lancer(true);
@@ -14131,6 +14154,46 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         try { if (!w.closed) w.close(); } catch (e) { }
         rendreFocusDetacher();
     }
+    // 0.33.00 — « Numéros | Noms » : WBC et WNA prennent la même place. Les deux scripts ne partagent que le DOM : la présence
+    // se lit sur <html> (data-dsl-noms), l'événement porte du TEXTE, et l'autre répond par preventDefault. Sans réponse, WBC reste ouvert.
+    function majSelecteur() {
+        const sw = ovEl && ovEl.querySelector('#wbc-sw');
+        if (!sw) return;
+        const avec = document.documentElement.hasAttribute('data-dsl-noms');
+        if (sw.hidden !== avec) return;
+        sw.hidden = !avec;
+        ovEl.querySelector('#wbc-hdr').classList.toggle('avec-sw', avec);
+    }
+    function passerAuxNoms() {
+        const g = Object.assign({}, fenPip ? null : geomCourante());
+        const c = resultat ? resultat.commune : opts.mode === 'commune' ? choixCommune : null;
+        if (c) g.commune = { code: String(c.code), nom: c.nom };
+        const pris = !document.dispatchEvent(new CustomEvent('dsl-fenetre', { cancelable: true, detail: JSON.stringify(Object.assign({ ouvrir: 'noms' }, g)) }));
+        if (pris) fermerFenetre(); else log('WNA ne répond pas : la fenêtre reste ouverte');
+    }
+    // La commune de WNA, préparée sans lancer l'analyse. Rien si un balayage est affiché, en cours ou en attente de réponse.
+    function suivreCommune(c) {
+        if (!c || !/^\d[\dAB]\d{3}$/.test(c.code) || typeof c.nom !== 'string') return;
+        if (jeton || deja || demande || resultat || resDep || gesteEnCours()) return;
+        opts.mode = 'commune';
+        choixCommune = { code: c.code, nom: c.nom };
+        const ch = $('#wbc-cherche');
+        if (ch) ch.value = c.nom + ' (' + c.code + ')';
+        majModes();
+    }
+    function recevoirFenetre(ev) {
+        let d = null;
+        try { d = JSON.parse(ev.detail); } catch (e) { return; }
+        if (!d || d.ouvrir !== 'numeros' || !ovEl) return;
+        ev.preventDefault();
+        ouvrirFenetre(true);
+        basculerRepli(false);                 // APRÈS l'ouverture : masquée, elle se mesurerait à 0 × 0 et perdrait sa taille
+        majSelecteur();
+        suivreCommune(d.commune);
+        if (fenPip || ![d.x, d.y, d.w, d.h].every(Number.isFinite)) return;
+        placerFenetre({ x: d.x, y: d.y, w: d.w, h: d.h, ancre: modeApresGlisser({ right: d.x + d.w }, bornesCarte()) });
+        memoriserGeometrie();
+    }
     function basculerDetache() { if (fenPip) rattacher(); else detacher(); }
     function deplacable(el, poignee) {
         poignee.addEventListener('mousedown', e => {
@@ -14791,6 +14854,10 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         await poserCaseCalque();
         await brancherSurvol();
         construireFenetre();
+        document.documentElement.setAttribute('data-dsl-numeros', VERSION);
+        document.addEventListener('dsl-fenetre', recevoirFenetre);
+        majSelecteur();
+        setInterval(majSelecteur, 2000);
         poserOnglet();
         poserFab();
         setInterval(poserFab, 2000);
