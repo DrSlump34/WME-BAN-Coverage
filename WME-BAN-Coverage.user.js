@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.33.00
+// @version      0.34.00
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -428,7 +428,7 @@
             rhnSegLock: n => (n ? 'The segment is locked at level ' + n + ', above your rank' : 'WME does not let you edit the house numbers of this segment directly') + ': the conversion will become a suggestion when you save.',
             suggAttente: 'WME did not keep this edit as a suggestion: save (or undo) your pending direct edits first — WME never saves suggestions and direct edits together.',
             suggMixte: 'Not converted: one of the two objects would be a suggestion and the other a direct edit, and WME does not save them together. Ask an editor of sufficient rank.',
-            rhnCritRpp: n => 'RPP ' + n + ' removed with no number placed: undo (Ctrl+Z) in WME',
+            rhnCritRecharge: n => 'Number ' + n + ' is removed and WME cannot undo it: do not save, reload the page',
             ajHnNonLu: 'Residential place not created: the list of former communes could not be read, so the city is uncertain. Try again in a moment.',
             ajHnAncNonLu: 'Some segments of this street still follow the old rule: primary name without a city. The list of former communes could not be read, so the right city is unknown. Try again in a moment.',
             ajHnVilleNue: (v, w) => 'Residential place not created: the city “' + v + '” is not in WME here, but “' + w + '” is. If they are the same place, creating it would make a second city: ask a Country Manager to rename “' + w + '”. If not, create the place by hand.',
@@ -439,6 +439,7 @@
             rhnTip: 'Show the RPP on the map. On hover, “⇄” replaces it with a segment number when it is a clear-cut case.',
             rhnConv: 'Replace this RPP with a number',
             rhnConvTip: 'Replaces this RPP with a number on the nearest segment of its own street (street and city of the RPP = BAN name and commune, segment within 80 m); a duplicate of a number already on the street is simply removed. Refused if the RPP has a name or a photo. Counts in the quota; nothing is saved.',
+            rhnEntry: 'The RPP entry point could not be carried over: place it by hand.',
             rhnDone: (n, q) => 'RPP no. ' + n + ' replaced with a number on the segment — check it, then save in WME. Left in the quota: ' + q + '.',
             rhnDoneDbl: (n, q) => 'No. ' + n + ' was already on the street: the duplicate RPP is removed — check, then save in WME. Left in the quota: ' + q + '.',
             rhnNotFound: 'RPP not found in WME at this spot (moved, changed or deleted since the analysis?): run the analysis again.',
@@ -952,7 +953,7 @@
             rhnSegLock: n => (n ? 'Le segment est verrouillé au niveau ' + n + ', au-dessus de votre rang' : 'WME ne vous laisse pas modifier directement les numéros de ce segment') + '\u00a0: la conversion deviendra une suggestion à l’enregistrement.',
             suggAttente: 'WME n’a pas gardé cette modification en suggestion\u00a0: enregistrez (ou annulez) d’abord vos modifications directes en attente — WME n’enregistre jamais suggestions et modifications directes ensemble.',
             suggMixte: 'Rien n’est converti\u00a0: l’un des deux objets passerait en suggestion et l’autre en modification directe, et WME ne les enregistre pas ensemble. Demandez à un éditeur de rang suffisant.',
-            rhnCritRpp: n => 'RPP ' + n + ' retiré sans numéro posé\u00a0: annulez (Ctrl+Z) dans WME',
+            rhnCritRecharge: n => 'N° ' + n + ' retiré, et WME ne peut pas l’annuler\u00a0: n’enregistrez pas, rechargez la page',
             ajHnNonLu: 'Lieu résidentiel non créé\u00a0: la liste des communes déléguées et associées n’a pas pu être lue, la ville n’est donc pas sûre. Réessayez dans un instant.',
             ajHnAncNonLu: 'Des segments de cette voie suivent encore l’ancienne règle\u00a0: nom principal sans commune. La liste des communes déléguées et associées n’a pas pu être lue, la ville à mettre n’est donc pas connue. Réessayez dans un instant.',
             ajHnVilleNue: (v, w) => 'Lieu résidentiel non créé\u00a0: la ville «\u00a0' + v + '\u00a0» n’est pas dans WME ici, mais «\u00a0' + w + '\u00a0» y est. Si c’est le même endroit, l’écrire créerait une seconde ville\u00a0: demandez à un Country Manager de renommer «\u00a0' + w + '\u00a0». Sinon, créez le lieu à la main.',
@@ -963,6 +964,7 @@
             rhnTip: 'Montrer le RPP sur la carte. Au survol, «\xa0⇄\xa0» le remplace par un numéro du segment quand l’écart est franc.',
             rhnConv: 'Remplacer ce RPP par un numéro',
             rhnConvTip: 'Remplace ce RPP par un numéro sur le segment le plus proche de sa propre rue (rue et ville du RPP = nom BAN et commune, segment à 80\xa0m au plus)\xa0; un doublon d’un numéro déjà posé sur la rue est simplement retiré. Refusé si le RPP a un nom ou une photo. Compte au quota\xa0; rien n’est enregistré.',
+            rhnEntry: 'Le point d’entrée du RPP n’a pas pu être repris\u00a0: placez-le à la main.',
             rhnDone: (n, q) => 'RPP n°\xa0' + n + ' remplacé par un numéro sur le segment — vérifiez-le, puis enregistrez dans WME. Reste au quota\xa0: ' + q + '.',
             rhnDoneDbl: (n, q) => 'Le n°\xa0' + n + ' était déjà posé sur la rue\xa0: le RPP en doublon est retiré — vérifiez, puis enregistrez dans WME. Reste au quota\xa0: ' + q + '.',
             rhnNotFound: 'RPP introuvable dans WME à cet endroit (déplacé, modifié ou supprimé depuis l’analyse\xa0?)\xa0: relancez l’analyse.',
@@ -1476,7 +1478,7 @@
             rhnSegLock: n => (n ? 'Das Segment ist auf Stufe ' + n + ' gesperrt, über Ihrem Rang' : 'WME lässt Sie die Hausnummern dieses Segments nicht direkt bearbeiten') + ': die Umwandlung wird beim Speichern zu einem Vorschlag.',
             suggAttente: 'WME hat diese Änderung nicht als Vorschlag behalten: speichern (oder verwerfen) Sie zuerst Ihre offenen direkten Änderungen — WME speichert Vorschläge und direkte Änderungen nie zusammen.',
             suggMixte: 'Nichts wird umgewandelt: eines der beiden Objekte wäre ein Vorschlag, das andere eine direkte Änderung, und WME speichert sie nicht zusammen. Fragen Sie einen Editor mit ausreichendem Rang.',
-            rhnCritRpp: n => 'RPP ' + n + ' entfernt, ohne gesetzte Nummer: im WME rückgängig machen (Strg+Z)',
+            rhnCritRecharge: n => 'Nr. ' + n + ' ist entfernt und WME kann es nicht rückgängig machen: nicht speichern, Seite neu laden',
             ajHnNonLu: 'Wohnort nicht angelegt: Die Liste der ehemaligen Gemeinden konnte nicht gelesen werden, die Stadt ist daher unsicher. Versuchen Sie es gleich noch einmal.',
             ajHnAncNonLu: 'Einige Segmente dieser Straße folgen noch der alten Regel: Hauptname ohne Stadt. Die Liste der ehemaligen Gemeinden konnte nicht gelesen werden, die richtige Stadt ist daher unbekannt. Versuchen Sie es gleich noch einmal.',
             ajHnVilleNue: (v, w) => 'Wohnort nicht angelegt: Die Stadt „' + v + '“ gibt es hier im WME nicht, wohl aber „' + w + '“. Ist es derselbe Ort, entstünde eine zweite Stadt: bitten Sie einen Country Manager, „' + w + '“ umzubenennen. Andernfalls legen Sie den Ort von Hand an.',
@@ -1487,6 +1489,7 @@
             rhnTip: 'RPP auf der Karte zeigen. Beim Überfahren ersetzt „⇄“ ihn durch eine Segmentnummer, wenn der Fall eindeutig ist.',
             rhnConv: 'Diesen RPP durch eine Nummer ersetzen',
             rhnConvTip: 'Ersetzt diesen RPP durch eine Nummer am nächsten Segment seiner eigenen Straße (Straße und Ort des RPP = BAN-Name und Gemeinde, Segment höchstens 80 m entfernt); ein Duplikat einer schon vorhandenen Nummer wird einfach entfernt. Abgelehnt, wenn der RPP einen Namen oder ein Foto hat. Zählt zum Kontingent; nichts wird gespeichert.',
+            rhnEntry: 'Die Einfahrt des RPP konnte nicht übernommen werden: bitte von Hand setzen.',
             rhnDone: (n, q) => 'RPP Nr. ' + n + ' durch eine Nummer am Segment ersetzt — prüfen, dann in WME speichern. Verbleibendes Kontingent: ' + q + '.',
             rhnDoneDbl: (n, q) => 'Nr. ' + n + ' war schon an der Straße: der doppelte RPP wird entfernt — prüfen, dann in WME speichern. Verbleibendes Kontingent: ' + q + '.',
             rhnNotFound: 'RPP an dieser Stelle in WME nicht gefunden (seit der Analyse verschoben, geändert oder gelöscht?): Analyse neu starten.',
@@ -2000,7 +2003,7 @@
             rhnSegLock: n => (n ? 'El segmento está bloqueado en el nivel ' + n + ', por encima de su rango' : 'WME no le deja editar directamente los números de este segmento') + ': la conversión se convertirá en una sugerencia al guardar.',
             suggAttente: 'WME no ha guardado esta edición como sugerencia: guarde (o deshaga) primero sus ediciones directas pendientes — WME nunca guarda juntas sugerencias y ediciones directas.',
             suggMixte: 'No se convierte nada: uno de los dos objetos sería una sugerencia y el otro una edición directa, y WME no los guarda juntos. Pida ayuda a un editor de rango suficiente.',
-            rhnCritRpp: n => 'RPP ' + n + ' retirado sin número colocado: deshaga (Ctrl+Z) en WME',
+            rhnCritRecharge: n => 'N.º ' + n + ' retirado y WME no puede deshacerlo: no guarde, recargue la página',
             ajHnNonLu: 'Lugar residencial no creado: no se pudo leer la lista de antiguos municipios, así que la ciudad no es segura. Vuelva a intentarlo en un momento.',
             ajHnAncNonLu: 'Algunos segmentos de esta calle siguen aún la regla antigua: nombre principal sin ciudad. No se pudo leer la lista de antiguos municipios, así que no se sabe qué ciudad poner. Vuelva a intentarlo en un momento.',
             ajHnVilleNue: (v, w) => 'Lugar residencial no creado: la ciudad «' + v + '» no está aquí en WME, pero «' + w + '» sí. Si es el mismo sitio, se crearía una segunda ciudad: pida a un Country Manager que renombre «' + w + '». Si no, cree el lugar a mano.',
@@ -2011,6 +2014,7 @@
             rhnTip: 'Mostrar el RPP en el mapa. Al pasar el ratón, «⇄» lo sustituye por un número del segmento cuando el caso es claro.',
             rhnConv: 'Sustituir este RPP por un número',
             rhnConvTip: 'Sustituye este RPP por un número en el segmento más cercano de su propia calle (calle y ciudad del RPP = nombre BAN y municipio, segmento a 80 m como máximo); un duplicado de un número ya puesto en la calle simplemente se retira. Rechazado si el RPP tiene nombre o foto. Cuenta en la cuota; no se guarda nada.',
+            rhnEntry: 'El punto de entrada del RPP no se ha podido conservar: colóquelo a mano.',
             rhnDone: (n, q) => 'RPP n.º ' + n + ' sustituido por un número en el segmento — compruébelo y luego guarde en WME. Cuota restante: ' + q + '.',
             rhnDoneDbl: (n, q) => 'El n.º ' + n + ' ya estaba en la calle: se retira el RPP duplicado — compruebe y luego guarde en WME. Cuota restante: ' + q + '.',
             rhnNotFound: 'RPP no encontrado en WME en este lugar (¿movido, modificado o borrado desde el análisis?): vuelva a analizar.',
@@ -2524,7 +2528,7 @@
             rhnSegLock: n => (n ? 'Il segmento è bloccato al livello ' + n + ', sopra il tuo livello' : 'WME non ti lascia modificare direttamente i numeri di questo segmento') + ': la conversione diventerà un suggerimento al salvataggio.',
             suggAttente: 'WME non ha tenuto questa modifica come suggerimento: salva (o annulla) prima le modifiche dirette in sospeso — WME non salva mai insieme suggerimenti e modifiche dirette.',
             suggMixte: 'Non viene convertito nulla: uno dei due oggetti sarebbe un suggerimento e l’altro una modifica diretta, e WME non li salva insieme. Chiedi a un editor di livello sufficiente.',
-            rhnCritRpp: n => 'RPP ' + n + ' rimosso senza numero inserito: annulla (Ctrl+Z) in WME',
+            rhnCritRecharge: n => 'N. ' + n + ' rimosso e WME non può annullare: non salvare, ricarica la pagina',
             ajHnNonLu: 'Luogo residenziale non creato: non è stato possibile leggere l’elenco degli ex comuni, quindi la città non è certa. Riprova tra un momento.',
             ajHnAncNonLu: 'Alcuni segmenti di questa via seguono ancora la vecchia regola: nome principale senza città. Non è stato possibile leggere l’elenco degli ex comuni, quindi la città da mettere non è nota. Riprova tra un momento.',
             ajHnVilleNue: (v, w) => 'Luogo residenziale non creato: la città «' + v + '» qui non è in WME, ma «' + w + '» sì. Se è lo stesso posto, si creerebbe una seconda città: chiedi a un Country Manager di rinominare «' + w + '». Altrimenti crea il luogo a mano.',
@@ -2535,6 +2539,7 @@
             rhnTip: 'Mostra l’RPP sulla mappa. Al passaggio del mouse, «⇄» lo sostituisce con un numero del segmento quando il caso è netto.',
             rhnConv: 'Sostituisci questo RPP con un numero',
             rhnConvTip: 'Sostituisce questo RPP con un numero sul segmento più vicino della sua via (via e città dell’RPP = nome BAN e comune, segmento entro 80 m); un doppione di un numero già sulla via viene semplicemente rimosso. Rifiutato se l’RPP ha un nome o una foto. Conta nella quota; niente viene salvato.',
+            rhnEntry: 'Il punto di ingresso dell’RPP non è stato ripreso: posizionalo a mano.',
             rhnDone: (n, q) => 'RPP n. ' + n + ' sostituito con un numero sul segmento — controllalo, poi salva in WME. Quota residua: ' + q + '.',
             rhnDoneDbl: (n, q) => 'Il n. ' + n + ' era già sulla via: l’RPP doppio viene rimosso — controlla, poi salva in WME. Quota residua: ' + q + '.',
             rhnNotFound: 'RPP non trovato in WME in questo punto (spostato, modificato o cancellato dopo l’analisi?): rilancia l’analisi.',
@@ -3048,7 +3053,7 @@
             rhnSegLock: n => (n ? 'O segmento está bloqueado no nível ' + n + ', acima do seu nível' : 'O WME não deixa você editar diretamente os números deste segmento') + ': a conversão virará uma sugestão ao salvar.',
             suggAttente: 'O WME não manteve esta edição como sugestão: salve (ou desfaça) antes as edições diretas pendentes — o WME nunca salva sugestões e edições diretas juntas.',
             suggMixte: 'Nada é convertido: um dos dois objetos viraria sugestão e o outro edição direta, e o WME não os salva juntos. Peça a um editor de nível suficiente.',
-            rhnCritRpp: n => 'RPP ' + n + ' removido sem número colocado: desfaça (Ctrl+Z) no WME',
+            rhnCritRecharge: n => 'Nº ' + n + ' removido e o WME não consegue desfazer: não salve, recarregue a página',
             ajHnNonLu: 'Local residencial não criado: não foi possível ler a lista de antigos municípios, então a cidade não é segura. Tente de novo em instantes.',
             ajHnAncNonLu: 'Alguns segmentos desta rua ainda seguem a regra antiga: nome principal sem cidade. Não foi possível ler a lista de antigos municípios, então a cidade certa não é conhecida. Tente de novo em instantes.',
             ajHnVilleNue: (v, w) => 'Local residencial não criado: a cidade “' + v + '” não está no WME aqui, mas “' + w + '” está. Se for o mesmo lugar, isso criaria uma segunda cidade: peça a um Country Manager para renomear “' + w + '”. Se não, crie o local à mão.',
@@ -3059,6 +3064,7 @@
             rhnTip: 'Mostrar o RPP no mapa. Ao passar o mouse, “⇄” o substitui por um número do segmento quando o caso é claro.',
             rhnConv: 'Substituir este RPP por um número',
             rhnConvTip: 'Substitui este RPP por um número no segmento mais próximo da sua própria rua (rua e cidade do RPP = nome BAN e município, segmento a no máximo 80 m); uma duplicata de um número já na rua é simplesmente removida. Recusado se o RPP tiver nome ou foto. Conta na cota; nada é salvo.',
+            rhnEntry: 'O ponto de entrada do RPP não pôde ser mantido: posicione-o manualmente.',
             rhnDone: (n, q) => 'RPP nº ' + n + ' substituído por um número no segmento — confira e depois salve no WME. Cota restante: ' + q + '.',
             rhnDoneDbl: (n, q) => 'O nº ' + n + ' já estava na rua: o RPP duplicado é removido — confira e depois salve no WME. Cota restante: ' + q + '.',
             rhnNotFound: 'RPP não encontrado no WME neste local (movido, alterado ou excluído desde a análise?): rode a análise de novo.',
@@ -3572,7 +3578,7 @@
             rhnSegLock: n => (n ? 'O segmento está bloqueado no nível ' + n + ', acima do seu nível' : 'O WME não o deixa editar diretamente os números deste segmento') + ': a conversão passará a sugestão ao guardar.',
             suggAttente: 'O WME não manteve esta edição como sugestão: guarde (ou anule) primeiro as edições diretas pendentes — o WME nunca guarda sugestões e edições diretas juntas.',
             suggMixte: 'Nada é convertido: um dos dois objetos passaria a sugestão e o outro a edição direta, e o WME não os guarda juntos. Peça a um editor de nível suficiente.',
-            rhnCritRpp: n => 'RPP ' + n + ' retirado sem número colocado: anule (Ctrl+Z) no WME',
+            rhnCritRecharge: n => 'N.º ' + n + ' retirado e o WME não consegue anular: não guarde, recarregue a página',
             ajHnNonLu: 'Local residencial não criado: não foi possível ler a lista de antigos municípios, por isso a localidade não é certa. Volte a tentar dentro de momentos.',
             ajHnAncNonLu: 'Alguns segmentos desta rua ainda seguem a regra antiga: nome principal sem localidade. Não foi possível ler a lista de antigos municípios, por isso a localidade certa não é conhecida. Volte a tentar dentro de momentos.',
             ajHnVilleNue: (v, w) => 'Local residencial não criado: a localidade «' + v + '» não está no WME aqui, mas «' + w + '» está. Se for o mesmo sítio, isso criaria uma segunda localidade: peça a um Country Manager que renomeie «' + w + '». Se não, crie o local à mão.',
@@ -3583,6 +3589,7 @@
             rhnTip: 'Mostrar o RPP no mapa. Ao passar o rato, «⇄» substitui-o por um número do segmento quando o caso é claro.',
             rhnConv: 'Substituir este RPP por um número',
             rhnConvTip: 'Substitui este RPP por um número no segmento mais próximo da sua própria rua (rua e localidade do RPP = nome BAN e município, segmento a 80 m no máximo); um duplicado de um número já na rua é simplesmente removido. Recusado se o RPP tiver nome ou fotografia. Conta na quota; nada é guardado.',
+            rhnEntry: 'O ponto de destino do RPP não pôde ser mantido: coloque-o à mão.',
             rhnDone: (n, q) => 'RPP n.º ' + n + ' substituído por um número no segmento — verifique e depois guarde no WME. Quota restante: ' + q + '.',
             rhnDoneDbl: (n, q) => 'O n.º ' + n + ' já estava na rua: o RPP duplicado é retirado — verifique e depois guarde no WME. Quota restante: ' + q + '.',
             rhnNotFound: 'RPP não encontrado no WME neste local (movido, alterado ou apagado desde a análise?): volte a analisar.',
@@ -4096,7 +4103,7 @@
             rhnSegLock: n => (n ? 'המקטע נעול ברמה ' + n + ', מעל הדרגה שלך' : 'WME לא מאפשר לך לערוך ישירות את מספרי הבתים של מקטע זה') + ': ההמרה תהפוך להצעה בשמירה.',
             suggAttente: 'WME לא שמר את העריכה הזו כהצעה: שמור (או בטל) קודם את העריכות הישירות הממתינות — WME לעולם לא שומר הצעות ועריכות ישירות יחד.',
             suggMixte: 'לא הומר דבר: אחד משני האובייקטים היה הופך להצעה והשני לעריכה ישירה, ו־WME לא שומר אותם יחד. בקש מעורך בדרגה מספקת.',
-            rhnCritRpp: n => 'RPP ' + n + ' הוסר בלי שהוצב מספר: יש לבטל (Ctrl+Z) ב-WME',
+            rhnCritRecharge: n => 'מספר ' + n + ' הוסר ו-WME לא יכול לבטל: אין לשמור, יש לטעון מחדש את הדף',
             ajHnNonLu: 'המקום לא נוצר: לא ניתן היה לקרוא את רשימת הרשויות לשעבר, ולכן העיר אינה ודאית. נסו שוב בעוד רגע.',
             ajHnAncNonLu: 'חלק ממקטעי הרחוב עדיין לפי הכלל הישן: שם ראשי ללא עיר. לא ניתן היה לקרוא את רשימת הרשויות לשעבר, ולכן העיר הנכונה אינה ידועה. נסו שוב בעוד רגע.',
             ajHnVilleNue: (v, w) => 'המקום לא נוצר: העיר „' + v + '” אינה קיימת כאן ב-WME, אך „' + w + '” קיימת. אם זה אותו מקום, הייתה נוצרת עיר שנייה: בקשו מ-Country Manager לשנות את השם „' + w + '”. אם לא, צרו את המקום ידנית.',
@@ -4107,6 +4114,7 @@
             rhnTip: 'הצגת ה־RPP במפה. במעבר העכבר, „⇄” מחליף אותו במספר על המקטע כשהמקרה חד־משמעי.',
             rhnConv: 'החלפת ה־RPP הזה במספר',
             rhnConvTip: 'מחליף את ה־RPP הזה במספר על המקטע הקרוב ביותר של הרחוב שלו (הרחוב והעיר של ה־RPP = שם ה־BAN והרשות, מקטע במרחק 80 מ׳ לכל היותר); כפילות של מספר שכבר ברחוב פשוט מוסרת. נדחה אם ל־RPP יש שם או תמונה. נספר במכסה; דבר אינו נשמר.',
+            rhnEntry: 'לא ניתן היה להעביר את נקודת הכניסה של ה-RPP: יש למקם אותה ידנית.',
             rhnDone: (n, q) => 'RPP מס׳ ' + n + ' הוחלף במספר על המקטע — יש לבדוק ואז לשמור ב-WME. יתרת המכסה: ' + q + '.',
             rhnDoneDbl: (n, q) => 'מס׳ ' + n + ' כבר היה ברחוב: ה־RPP הכפול הוסר — יש לבדוק ואז לשמור ב-WME. יתרת המכסה: ' + q + '.',
             rhnNotFound: 'ה־RPP לא נמצא ב־WME במקום הזה (הוזז, שונה או נמחק מאז הניתוח?): יש להריץ שוב את הניתוח.',
@@ -4358,7 +4366,15 @@
         // Avant le retrait des diacritiques, qui effacerait « ᵉ » et « ʳ ». Partagé par motsNom (analyse) et nomGraphie (pose).
         const ORDINAL_RE = /(\d)(?:\s*[°º]|\s*ʳ?ᵉ|(?:\s*i?[eè]mes?|[eè]res?|ers?|res?|nde?s?)(?![a-zà-ÿ0-9]))/g;
         const sansOrdinal = s => String(s).toLowerCase().replace(ORDINAL_RE, '$1e ');
-        const motsNom = nom => !nom ? [] : sansOrdinal(nom).normalize('NFD').replace(/\p{Diacritic}/gu, '')
+        // 0.34.00 — « Lieu Dit les Breux » (BAN de Montel-de-Gelat) et « Les Breux » (Villossanges) sont le même nom (kpouer, 01/01) : Waze
+        // ne porte pas ce préfixe, WBC ne le propose plus et ne le compte plus comme un écart. Seulement en tête, et jamais devant
+        // « de », « du », « des », « d' » : sans lui, le reste ne serait pas un nom.
+        const LIEU_DIT_RE = /^\s*lieux?[\s\-\u2010-\u2014]*dits?(?:\s*[:,\-\u2010-\u2014]\s*|\s+)(?!(?:de|du|des|d)[\s\-\u2010-\u2014]|d['\u2018\u2019\u02bc\u2032`\u00b4])(?=[\p{L}\p{N}])/iu;
+        function sansLieuDit(nom) {
+            const brut = String(nom == null ? '' : nom), net = brut.replace(LIEU_DIT_RE, '');
+            return net === brut ? brut : net.charAt(0).toUpperCase() + net.slice(1);
+        }
+        const motsNom = nom => !nom ? [] : sansOrdinal(sansLieuDit(nom)).normalize('NFD').replace(/\p{Diacritic}/gu, '')
             .replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae')
             .replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
         // 0.31.13 — nombres en lettres = nombres en chiffres (décision de l'auteur, 16/12, Rosières-en-Santerre : BAN « Rue des 4 Épines »,
@@ -4522,7 +4538,7 @@
                 const deja = parId.get(id);
                 if (deja && deja.rg <= rg) continue;
                 const a = {
-                    voie: (r[c.voie] || '').trim(),
+                    voie: sansLieuDit((r[c.voie] || '').trim()),
                     deleguee: c.del >= 0 ? (r[c.del] || '').trim() : '',
                     // 0.30.42 — suffixe CHIFFRÉ (Châteaubourg, rue Louis Pasteur : numéro 9, suffixes 1, 2, 3) : affiché « 9-1 ».
                     // « 9 1 » se lisait 91 (milkyway35, 30/11) et la BAN l'affiche même « 91 ». Affichage seul : num (« 9/1 »),
@@ -5290,7 +5306,7 @@
             // 0.28.08 \u2014 signal\u00e9 par milkyway35 (Foug\u00e8res, all\u00e9e des \u0152illets) : la BAN \u00e9crit \u00ab Oeillets \u00bb, WME \u00ab \u0152illets \u00bb.
             // normNom (analyse) pliait d\u00e9j\u00e0 \u0153/\u00e6 ; nomGraphie (pose, villes) non \u21d2 la rue n'\u00e9tait pas admise et la pose partait en RPP.
             // 0.30.48 — ordinal ramené à « e » (sansOrdinal) : c'est nomSouple, donc nomGraphie, qui admet les segments pour l'ajout des numéros (planHn).
-            return sansOrdinal(s || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[\u2018\u2019`\u00b4]/g, "'")
+            return sansOrdinal(sansLieuDit(s)).normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[\u2018\u2019`\u00b4]/g, "'")
                 .replace(/\s+/g, ' ').trim().toLowerCase().replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae');
         }
         function nomSouple(s) {
@@ -5894,6 +5910,19 @@
             }
             return d;
         }
+        // Le point du tracé le plus proche de (lon, lat), ou null.
+        function pointSurTrace(lon, lat, coords) {
+            const m = versMetres(lat), [px, py] = m(lon, lat);
+            let d = Infinity, p = null;
+            for (let k = 1; k < (coords || []).length; k++) {
+                const a = coords[k - 1], b = coords[k], [ax, ay] = m(a[0], a[1]), [bx, by] = m(b[0], b[1]);
+                const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+                const u = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2));
+                const q = Math.hypot(px - (ax + u * dx), py - (ay + u * dy));
+                if (q < d) { d = q; p = [a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1])]; }
+            }
+            return p;
+        }
         // Noms SANS NOM compris : une allée anonyme explique qu'un RPP soit loin de sa rue.
         function voieLaPlusProche(lon, lat, segs) {
             const cand = [];
@@ -6116,7 +6145,7 @@
             if (rpp.length >= (quoi === 'rpp' ? 1 : 2) && !rpp.some(x => x.residential === true) && !v.some(x => x && 'residential' in x)) return 'residential';
             return '';
         }
-        return { versMetres, fixerAnciennes, villeIci, entreeReculee, SUPERPOSE_M, NON_ROULABLES, formeWme, ordreNum, rppEnAttente, numAdresse, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, morceauxDiff, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, memeNomVoie, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, cloreReservations, rendreAnnulees, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
+        return { sansLieuDit, pointSurTrace, versMetres, fixerAnciennes, villeIci, entreeReculee, SUPERPOSE_M, NON_ROULABLES, formeWme, ordreNum, rppEnAttente, numAdresse, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, morceauxDiff, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, memeNomVoie, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, cloreReservations, rendreAnnulees, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
     })();
     // ==/WBC-CORE==
 
@@ -7317,7 +7346,7 @@
                 // 0.30.42 — suffixe CHIFFRÉ (Châteaubourg, 9 + « 1 ») écrit « 9-1 » comme dans l'analyse : « 9 1 » se lisait 91
                 // (milkyway35, 30/11). Seul l'affichage change : l'appariement passe par n et rep (normNum ⇒ « 9/1 »).
                 // 0.32.02 — Corse : identifiants du WFS en minuscules (« 2b353 », relecture du 31/12), codes INSEE en majuscules partout ailleurs.
-                parId.set(p.id, { insee: String(p.id || '').slice(0, 5).toUpperCase(), lon: c[0], lat: c[1], num: String(p.numero || '') + (p.rep ? (/^\d/.test(String(p.rep)) ? '-' : ' ') + p.rep : ''), n: String(p.numero || ''), rep: String(p.rep || ''), voie: String(p.nom_voie || ''),
+                parId.set(p.id, { insee: String(p.id || '').slice(0, 5).toUpperCase(), lon: c[0], lat: c[1], num: String(p.numero || '') + (p.rep ? (/^\d/.test(String(p.rep)) ? '-' : ' ') + p.rep : ''), n: String(p.numero || ''), rep: String(p.rep || ''), voie: Core.sansLieuDit(p.nom_voie),
                     commune: String(p.nom_commune || ''), ancienne: String(p.nom_ancienne_commune || ''), cert: String(p.certification_commune) === '1' });
             }
             if (!j.numberReturned || vus >= total) break;
@@ -7893,7 +7922,8 @@
     // bilan n'allait qu'à la fenêtre). Échec : avis d'alerte, comme avant ; réussite : avis neutre, seulement fenêtre fermée.
     function avisGeste(m, i, ou) {
         if (!m || m.i !== i || m.enCours) return;
-        if (m.err) montrerAvis(m.txt, ou);
+        // Point d'entrée à placer à la main : dit sur la carte aussi fenêtre ouverte, où la ligne d'état coupe la phrase.
+        if (m.err || m.aFaire) montrerAvis(m.txt, ou);
         else if (!ovEl || !ovEl.classList.contains('open')) montrerAvis(m.txt, ou, true);
     }
     function placerBulle(x, y) {
@@ -10312,7 +10342,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
     const cleMemo = (code, cert) => code + '|' + (cert ? 'c' : 't');
     // FORMAT du résultat gardé : à relever à chaque changement du CALCUL (un format antérieur n'est pas rouvert tel quel).
     // 3 (0.30.21) : position BAN retenue, candidats « ↻ », règle 3 ; un balayage gardé en 2 est relancé, pas rouvert à l'écriture.
-    const MEMO_FMT = 4; // 0.30.48 : ordinal ramené à « e » dans les noms (regroupement et statuts changent) ⇒ analyses gardées recalculées
+    const MEMO_FMT = 5; // 0.34.00 : « Lieu-dit » retiré des noms (regroupement et écarts changent) ; 4 = 0.30.48 : ordinal ramené à « e » dans les noms (regroupement et statuts changent) ⇒ analyses gardées recalculées
     const memoAJour = o => !!o && o.fmt === MEMO_FMT;
     const dateHeure = ms => new Intl.DateTimeFormat(LOCALES[_lang] || 'en', Object.assign(FORMAT_DATE(), { hour: '2-digit', minute: '2-digit' })).format(ms);
 
@@ -11997,11 +12027,31 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             return (await sdk.Editing.getUnsavedChangesCount()) === n0;
         } catch (e) { log('annulation : ' + e.message); return false; }
     }
+    // 0.34.00 — essai du 01/01 : après une annulation, WME peut échouer en retirant un objet (« Couldn't find segment… », segment de
+    // l'action annulée) tout en gardant le retrait en attente : enregistré ensuite, l'adresse serait perdue. Il est défait, ou dit.
+    // Tant que la page n'est pas rechargée, WBC n'écrit plus (ecrituresCoupees) et n'invite plus à enregistrer (txtAttente).
+    let retraitBloque = null;
+    const txtAttente = () => (retraitBloque == null ? t('rhnUnsaved') : t('rhnCritRecharge', retraitBloque));
+    // Compte illisible : tenu pour un retrait encore en attente.
+    const encoreEnAttente = async av => { const ap = await enAttente(); return ap == null || ap > av; };
+    async function retirerOuRemettre(retrait, n0, number) {
+        const av = n0 == null ? await enAttente() : n0;
+        try { await retrait(); }
+        catch (e) {
+            log('retrait : ' + (e && e.message));
+            if (!(await defaireJusqua(av)) && av != null && await encoreEnAttente(av)) { retraitBloque = number; throw new Error(txtAttente()); }
+            throw new Error(e && e.message);
+        }
+    }
     const enAttente = async () => { try { return await sdk.Editing.getUnsavedChangesCount(); } catch (e) { return null; } };
 
     // 0.30.26 — audit du 26/11 (rang 33) : levier « ecriture » de version-min.json. Coupées, les écritures sont refusées avant le
     // rappel, chaque geste s'arrête comme sur un refus, et un avis dit pourquoi ; l'analyse et la lecture restent.
     function ecrituresCoupees() {
+        if (retraitBloque != null) {
+            montrerAvis(txtAttente(), { x: Math.round(window.innerWidth / 2) - 160, y: 72 });
+            return true;
+        }
         if (!ecrituresCoupeesVm()) return false;
         montrerAvis(t('ecrCoupee'), { x: Math.round(window.innerWidth / 2) - 160, y: 72 });
         return true;
@@ -12291,6 +12341,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
     }
     async function corrigerHnVoie(i, k) {
         if (hnEnCours || !resultat) return;
+        if (retraitBloque != null) { ecrituresCoupees(); return; }
         const res = resultat, v = res.voies[i], seule = k != null;
         const liste = (seule ? [v.adresses[k]] : v.adresses).filter(a => a && (seule ? aCorriger(a) : corrDuLot(a)));
         if (!liste.length) return;
@@ -12593,6 +12644,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
 
     async function ajouterHnVoie(i, k) {
         if (hnEnCours) return;
+        if (retraitBloque != null) { ecrituresCoupees(); return; }
         // La commune du geste, lue une fois : l'éditeur peut en ouvrir une autre pendant un lot (quota, journal, bilan).
         const res = resultat, v = res.voies[i], commune = res.commune.nom, code = res.commune.code;
         const seule = k != null ? v.adresses[k] : null;
@@ -12863,7 +12915,8 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             let ad = null;
             try { ad = await sdk.DataModel.Venues.getAddress({ venueId: String(p.id) }); } catch (e) { continue; }
             if (!ad || Core.normNum(ad.houseNumber) !== m) continue;
-            const nav = (p.navigationPoints || []).find(x => x && x.isEntry !== false && x.point) || (p.navigationPoints || [])[0];
+            // L'entrée PRINCIPALE, sinon la première ; jamais une sortie seule : ce point est écrit sur le numéro (audit du 01/01/2027).
+            const entrees = (p.navigationPoints || []).filter(x => x && x.isEntry !== false && x.point), nav = entrees.find(x => x.isPrimary) || entrees[0];
             return { id: String(p.id), nom: (p.name || '').trim(), photos: (p.images || []).length, num: ad.houseNumber,
                 verrou: typeof p.lockRank === 'number' ? p.lockRank : null,
                 rue: (ad.street && ad.street.name) || '', ville: (ad.city && ad.city.name) || '', pos,
@@ -12872,12 +12925,13 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         return null;
     }
     async function segmentsAutour(lon, lat) {
-        const dLat = 400 / 110540, dLon = 400 / (111320 * Math.cos(lat * Math.PI / 180)), out = [];
+        const out = [];
         let liste = [];
         try { liste = (await sdk.DataModel.Segments.getAll()) || []; } catch (e) { return out; }
         for (const sg of liste) {
             const c = sg && sg.geometry && sg.geometry.coordinates;
-            if (!c || c.length < 2 || !c.some(([x, y]) => Math.abs(x - lon) <= dLon && Math.abs(y - lat) <= dLat)) continue;
+            // Distance au TRACÉ : une longue route droite, dont les sommets sont loin, n'était pas vue (relecture du 01/01/2027).
+            if (!c || c.length < 2 || !(Core.distTrace(lon, lat, c) <= 400)) continue;
             let noms = [];
             try {
                 const ad = (await sdk.DataModel.Segments.getAddress({ segmentId: sg.id })) || {};
@@ -12887,10 +12941,59 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         }
         return out;
     }
+    // Où va l'entrée d'un RPP sur sa rue : { p } = point sur `cible`, { ailleurs: true } = à placer à la main. À la main si elle est à plus
+    // de 80 m de la rue, si une AUTRE voie roulable en est plus proche (la rue à plus de 10 m), si elle est posée SUR une autre voie nommée
+    // (`voisine`, contre-allée par exemple), ou si un autre segment de la même rue en est plus proche. `bout` : elle tombe au bout du
+    // segment, et un point posé sur un nœud pourrait passer à la voie qui croise (audit du 01/01/2027).
+    function entreeSurRue(acces, cible, lat, admis, autour) {
+        const p = Core.pointSurTrace(acces[0], acces[1], cible.coords);
+        if (!p) return { ailleurs: true };
+        const k = Math.cos(lat * Math.PI / 180) * 111320, ecart = (a, b) => Math.hypot((a[0] - b[0]) * k, (a[1] - b[1]) * 110540);
+        const d = ecart(p, acces), ids = new Set((admis || []).map(sg => String(sg.id)).concat(String(cible.id)));
+        const plusProche = (liste, marge) => (liste || []).some(sg => String(sg.id) !== String(cible.id) && Core.distTrace(acces[0], acces[1], sg.coords) < d - marge);
+        const autres = (autour || []).filter(sg => !ids.has(String(sg.id)) && !Core.NON_ROULABLES.has(Number(sg.rt)));
+        const bout = [cible.coords[0], cible.coords[cible.coords.length - 1]].some(c => ecart(c, p) < 1);
+        // 4 m : WBC pose lui-même ses entrées de RPP à 2 m de l'axe (ENTREE_RECUL_M), et une main un peu plus loin.
+        const voisine = autres.some(sg => { const x = Core.distTrace(acces[0], acces[1], sg.coords); return (sg.noms || []).length > 0 && x <= 4 && d - x > 3; });
+        return voisine || d > 80 || plusProche(admis, 1) || (d > 10 && plusProche(autres, 0)) ? { ailleurs: true, voisine } : { p, bout };
+    }
+    // Pose le point d'entrée d'un RPP sur le numéro qui le remplace. Rend true s'il reste à placer à la main : entrée ailleurs (ci-dessus),
+    // numéro non identifié, suggestion, ou refus de WME. Moins de 3 m d'écart avec le point posé par défaut : rien à faire.
+    // Le numéro est déjà posé quand on arrive ici : rien ne doit lever, sinon la conversion ne serait ni comptée ni dite.
+    async function reprendreEntree(acces, cible, lon, lat, idHn, admis, autour) {
+        if (!acces) return false;
+        try {
+            const defaut = Core.pointSurTrace(lon, lat, cible.coords), { p, ailleurs, voisine, bout } = entreeSurRue(acces, cible, lat, admis, autour);
+            const k = Math.cos(lat * Math.PI / 180) * 111320, ecart = (a, b) => Math.hypot((a[0] - b[0]) * k, (a[1] - b[1]) * 110540);
+            // Une entrée au droit de la maison est déjà bien posée par WME, même près d'un autre segment de la rue…
+            if (!voisine && defaut && ecart(Core.pointSurTrace(acces[0], acces[1], cible.coords), defaut) < 3 && ecart(defaut, acces) <= 10) return false;
+            if (ailleurs) return true;
+            // … ou au bout d'une impasse : WME a mis le point au même endroit.
+            if (defaut && ecart(p, defaut) < 3) return false;
+            if (bout || idHn == null) return true;
+            await sdk.DataModel.HouseNumbers.moveHouseNumberFractionPoint({ houseNumberId: String(idHn), fractionPoint: { type: 'Point', coordinates: p } });
+            return false;
+        } catch (e) { log('point d\'entrée non repris : ' + (e && e.message)); return true; }
+    }
+    // Le numéro existe déjà et garde SON entrée : celle du RPP est-elle perdue ? Oui si elle donnait ailleurs, ou à plus de 10 m le long
+    // de la rue. Numéro sans point d'entrée : WME se sert du point au droit du numéro.
+    function entreePerdueDoublon(acces, doublon, lat, admis, autour) {
+        if (!acces) return false;
+        try {
+            const seg = (admis || []).find(sg => String(sg.id) === String(doublon.seg));
+            if (!seg) return true;
+            const { p, ailleurs, voisine } = entreeSurRue(acces, seg, lat, admis, autour);
+            const k = Math.cos(lat * Math.PI / 180) * 111320, ecart = (a, b) => Math.hypot((a[0] - b[0]) * k, (a[1] - b[1]) * 110540);
+            const ref = doublon.entree || Core.pointSurTrace(doublon.pos[0], doublon.pos[1], seg.coords);
+            if (!voisine && ecart(acces, ref) <= 10) return false;
+            return !!ailleurs || ecart(p, ref) > 10;
+        } catch (e) { log('entrée du doublon non comparée : ' + (e && e.message)); return true; }
+    }
     // RPP → numéro, sur le segment de sa propre rue (0.30.14 : l'adresse du RPP tranche) : refusé tant qu'une modification attend (le SDK cache numéros et suppressions en attente) ;
     // un remplacement compte 2 au quota, un doublon retiré 1 ; une étape qui échoue défait tout le geste.
     async function convertirRppVoie(i, k) {
         if (hnEnCours) return;
+        if (retraitBloque != null) { ecrituresCoupees(); return; }
         const res = resultat, v = res.voies[i], a = v && v.adresses[k], commune = res.commune.nom, code = res.commune.code;
         if (!a || a.trouve !== 'RPP' || a.rppHn || a.wlon == null) return;
         if (!(await lireDroitGeste('conv'))) { rendre(); statut(t('ajHnRights'), true); return; }
@@ -12899,11 +13002,11 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         const n0 = await enAttente();
         // Rien en attente, ou seulement ce que le ⇄ précédent de WBC vient de poser (auteur, 19/11 : « il me faut enregistrer, puis faire le
         // suivant »). Une autre modification, ou une annulation depuis, change le compte : refus comme avant. Le refus se voit dans la bulle.
-        if (n0 !== 0 && (n0 == null || n0 !== attenteWbc)) { vue.hnMsg = { i, txt: t('rhnUnsaved'), err: true }; statut(t('rhnUnsaved'), true); return; }
+        if (n0 !== 0 && (n0 == null || n0 !== attenteWbc)) { vue.hnMsg = { i, txt: txtAttente(), err: true }; statut(txtAttente(), true); return; }
         hnEnCours = true;
         majArrierePlan(true);
         statut(t('rhnRunning'));
-        let msg = null;
+        let msg = null, aFaire = false;
         try {
             const av = await assurerVue(a.wlon, a.wlat);
             if (av === 'zoom') { msg = [t('ajZoom17'), true]; return; }
@@ -12928,13 +13031,13 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             if (!cible) { msg = [t('rhnNoSeg'), true]; return; }
             let doublon = null;
             const kx = Math.cos(lat * Math.PI / 180) * 111320, dist = c => Math.hypot((c[0] - lon) * kx, (c[1] - lat) * 110540);
-            const noter = (seg, c) => { const d = dist(c); if (d <= Core.RPP_DOUBLON_M && (!doublon || d < doublon.dist)) doublon = { dist: d, seg }; };
+            const noter = (seg, c, entree) => { const d = dist(c); if (d <= Core.RPP_DOUBLON_M && (!doublon || d < doublon.dist)) doublon = { dist: d, seg, entree, pos: c }; };
             const ids = admis.map(sg => sg.id);
             // Ce que WBC a posé sans enregistrer n'est pas relu par fetchHouseNumbers : le même numéro en attente sur ces segments = refus.
             if (n0 && lireHorodatages().some(x => x && typeof x === 'object' && x.e !== 1 && x.p === SESSION_HN && ids.includes(x.s) && x.n != null && Core.normNum(String(x.n)) === Core.normNum(number))) { msg = [t('rhnUnsaved'), true]; return; }
             for (let n = 0; n < ids.length; n += 250) {
                 const lot = await sdk.DataModel.HouseNumbers.fetchHouseNumbers({ segmentIds: ids.slice(n, n + 250) });
-                for (const h of lot || []) if (Core.normNum(h.number) === Core.normNum(number) && h.geometry) noter(h.segmentId, h.geometry.coordinates);
+                for (const h of lot || []) if (Core.normNum(h.number) === Core.normNum(number) && h.geometry) noter(h.segmentId, h.geometry.coordinates, h.fractionPoint && h.fractionPoint.coordinates);
             }
             const autour = await segmentsAutour(lon, lat);
             const acces = rpp.acces ? Core.voieLaPlusProche(rpp.acces[0], rpp.acces[1], autour) : null;
@@ -12953,13 +13056,14 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             if (!doublon && qf.reste < 2) { msg = [t('ajHnQuota', heureCourte(Core.quotaHn(qf.garder.concat([Date.now()]), Date.now()).libre)), true]; return; }
             if (!await rappelAccepte()) { statut(''); return; }
             const DM = sdk.DataModel;
-            let seg = cible.id, idHn = null;
+            let seg = cible.id, idHn = null, entreePerdue = false, rangHn = null;
             if (doublon) {
                 seg = doublon.seg;
-                await DM.Venues.deleteVenue({ venueId: rpp.id });
+                await retirerOuRemettre(() => DM.Venues.deleteVenue({ venueId: rpp.id }), n0, number);
+                entreePerdue = entreePerdueDoublon(rpp.acces, doublon, lat, admis, autour);
             } else {
                 // Le RPP d'abord : c'est l'étape que WME refuse le plus souvent (verrou, droits).
-                await DM.Venues.deleteVenue({ venueId: rpp.id });
+                await retirerOuRemettre(() => DM.Venues.deleteVenue({ venueId: rpp.id }), n0, number);
                 const avant = suggSeg ? await enAttente() : null;
                 try {
                     const nA = hnAjout.n;
@@ -12976,8 +13080,14 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
                 catch (e) {
                     const defait = await defaireJusqua(n0);
                     if (!defait) { const hz = Core.quotaHn(lireHorodatages(), Date.now()).garder.slice(); hz.push({ t: Date.now(), s: cible.id, n: number, e: 0, c: code, p: SESSION_HN }); ecrireHorodatages(hz); }
-                    throw new Error('numéro non posé (' + e.message + ')' + (defait ? ', RPP remis' : ' — ' + t('rhnCritRpp', number)));
+                    if (!defait && await encoreEnAttente(n0)) { log('numéro non posé : ' + e.message); retraitBloque = number; throw new Error(txtAttente()); }
+                    throw new Error('numéro non posé (' + e.message + ')' + (defait ? ', RPP remis' : ''));
                 }
+                // 0.34.00 — le point d'entrée du RPP passe au numéro (BrunoMtpNinja, 01/01) : WME le pose sinon au droit de la maison.
+                // Hors du try : un point refusé ne défait pas la conversion, il est dit dans le message.
+                // Rang relevé AVANT : un Ctrl+Z qui n'annule que le point d'entrée laisse le numéro posé.
+                rangHn = await rangPile();
+                entreePerdue = await reprendreEntree(rpp.acces, cible, lon, lat, suggSeg ? null : idHn, admis, autour);
             }
             rppRetires.add(rpp.id);
             // Quota relu au moment d'inscrire (rang 35) : un autre onglet a pu y écrire depuis le début du geste.
@@ -12985,15 +13095,16 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             horo.push({ t: Date.now(), s: seg, n: number, e: 0, c: code, p: SESSION_HN });
             if (!doublon) horo.push(Object.assign({ t: Date.now() + 1, s: seg, n: number, e: 0, c: code, p: SESSION_HN }, idHn != null ? { h: String(idHn) } : {}));
             ecrireHorodatages(horo);
-            Object.assign(a, { rppHn: true, hnPose: true, hnSeg: seg, hnNum: number, hnRang: await rangPile() });
+            Object.assign(a, { rppHn: true, hnPose: true, hnSeg: seg, hnNum: number, hnRang: rangHn != null ? rangHn : await rangPile() });
             attenteWbc = (await enAttente()) || 0;
             const reste = nb(Core.quotaHn(horo, Date.now()).reste);
-            msg = [(doublon ? t('rhnDoneDbl', number, reste) : t('rhnDone', number, reste)) + (suggRpp ? ' ' + t('rhnLock', suggRpp) : rpp.verrou ? ' ' + t('rhnLockInfo', rpp.verrou + 1) : '') + (suggSeg ? ' ' + t('rhnSegLock', suggSeg.n) : '') + ' ' + t('ajHnSee', 1), false];
-        } catch (e) { log('RPP → numéro : ' + e.message); msg = [t('rhnErr', e.message), true]; }
+            aFaire = entreePerdue;
+            msg = [(doublon ? t('rhnDoneDbl', number, reste) : t('rhnDone', number, reste)) + (suggRpp ? ' ' + t('rhnLock', suggRpp) : rpp.verrou ? ' ' + t('rhnLockInfo', rpp.verrou + 1) : '') + (suggSeg ? ' ' + t('rhnSegLock', suggSeg.n) : '') + (entreePerdue ? ' ' + t('rhnEntry') : '') + ' ' + t('ajHnSee', 1), false];
+        } catch (e) { const m = e && e.message; log('RPP → numéro : ' + m); msg = [t('rhnErr', m), true]; }
         finally {
             hnEnCours = false;
             majArrierePlan();
-            if (msg && resultat === res) vue.hnMsg = { i, txt: msg[0], err: msg[1] };
+            if (msg && resultat === res) vue.hnMsg = { i, txt: msg[0], err: msg[1], aFaire };
             rendre();
             appliquerVisibilite();
             if (msg) statut(msg[0], msg[1]);
@@ -13008,6 +13119,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
     // au-dessus du rang : laissé, sans suggestion. Rien n'est enregistré ; Ctrl+Z défait chaque point.
     async function rendrePrincipaux(ks) {
         if (hnEnCours) return;
+        if (retraitBloque != null) { ecrituresCoupees(); return; }
         const res = resultat, liste = (res && res.rppNonPrincipaux) || [], code = res && res.commune && res.commune.code;
         const un = Array.isArray(ks) && ks.length === 1;
         const cibles = (un ? ks : liste.map((_, k) => k)).filter(k => liste[k] && !liste[k].corrige && !liste[k].pose);
@@ -13015,7 +13127,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         if (!(await lireDroitGeste(un ? 'hn1' : 'hn'))) { rendre(); statut(t('ajHnRights'), true); return; }
         const n0 = await enAttente();
         // Comme « ⇄ » : rien en attente, ou seulement ce que le geste précédent de WBC vient de poser.
-        if (n0 !== 0 && (n0 == null || n0 !== attenteWbc)) { vue.nppMsg = { res, txt: t('rhnUnsaved'), err: true }; statut(t('rhnUnsaved'), true); rendre(); return; }
+        if (n0 !== 0 && (n0 == null || n0 !== attenteWbc)) { vue.nppMsg = { res, txt: txtAttente(), err: true }; statut(txtAttente(), true); rendre(); return; }
         hnEnCours = true;
         majArrierePlan(true);
         let faits = 0, nonCharges = 0, verrous = 0, deja = 0, msg = null;
@@ -13154,6 +13266,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
     }
     async function convertirHnRpp(i, k) {
         if (hnEnCours) return;
+        if (retraitBloque != null) { ecrituresCoupees(); return; }
         const res = resultat, v = res.voies[i], a = v && v.adresses[k], commune = res.commune.nom, code = res.commune.code;
         if (!hnConvertible(a)) return;
         if (!(await lireDroitGeste('conv'))) { rendre(); statut(t('ajHnRights'), true); return; }
@@ -13164,7 +13277,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         // Rang 17 : même garde que le sens inverse. Un numéro enregistré est relu sur le serveur, qui ignore ce qui attend : une
         // retouche en attente sur lui serait perdue. Rien en attente, ou seulement ce que le « ⇄ » précédent de WBC a laissé.
         // Un numéro posé par WBC et pas encore enregistré est lui-même une modification en attente : il passe.
-        if (!enAtt && n0 !== 0 && (n0 == null || n0 !== attenteWbc)) { vue.hnMsg = { i, txt: t('rhnUnsaved'), err: true }; statut(t('rhnUnsaved'), true); return; }
+        if (!enAtt && n0 !== 0 && (n0 == null || n0 !== attenteWbc)) { vue.hnMsg = { i, txt: txtAttente(), err: true }; statut(txtAttente(), true); return; }
         hnEnCours = true;
         majArrierePlan(true);
         statut(t('rhnToRppRunning'));
@@ -13221,11 +13334,12 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             if (nue) { msg = [t('ajHnVilleNue', ville, nue), true]; return; }
             if (!await rappelAccepte()) { statut(''); return; }
             const DM = sdk.DataModel;
-            await DM.HouseNumbers.deleteHouseNumber({ houseNumberId: hn.id });
+            await retirerOuRemettre(() => DM.HouseNumbers.deleteHouseNumber({ houseNumberId: hn.id }), n0, hn.number);
             const r = await creerRppDirect({ number: hn.number, lon: hn.pos[0], lat: hn.pos[1], entree, rpp: { rue: rue.st.name, ville } },
                 { stateId: sad && sad.state ? sad.state.id : null, countryId: sad && sad.country ? sad.country.id : null, coords: segNum ? segNum.coords : null });
             if (!r.ok) {
                 const defait = await defaireJusqua(n0);
+                if (!defait && (n0 == null || await encoreEnAttente(n0))) { log('RPP non posé : ' + r.erreur); retraitBloque = hn.number; throw new Error(txtAttente()); }
                 throw new Error(r.erreur + (defait ? ', numéro remis' : ''));
             }
             // Quota relu au moment d'inscrire (rang 35).
@@ -13632,7 +13746,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             const seg = a.trouve ? a.wseg : a.hnSeg;
             if (seg != null && !(await hnPermis(seg))) return { motif: t('suggMixte') };
             // Rang 17 : les deux refus de la conversion, dits d'avance (modification en attente, RPP du même numéro tout près).
-            if (a.trouve) { const n0 = await enAttente(); if (n0 !== 0 && (n0 == null || n0 !== attenteWbc)) return { motif: t('rhnUnsaved') }; }
+            if (a.trouve) { const n0 = await enAttente(); if (n0 !== 0 && (n0 == null || n0 !== attenteWbc)) return { motif: txtAttente() }; }
             // 0.31.10 (relecture) : modèle seul — pas de requête au serveur à chaque sélection ; le clic relit les RPP publiés.
             const dbl = await rppMemeNumero(a.brut, c.voie.nom, a.trouve ? a.wlon : a.lon, a.trouve ? a.wlat : a.lat, true);
             // 0.30.30 : aucun lieu chargé n'est pas un refus d'avance — l'éditeur a peut-être sélectionné le numéro pour le
@@ -13643,7 +13757,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         }
         if (!q.reste) return { motif: t('ajHnQuota', heureCourte(q.libre)) };
         const n0 = await enAttente();
-        if (n0 !== 0 && (n0 == null || n0 !== attenteWbc)) return { motif: t('rhnUnsaved') };
+        if (n0 !== 0 && (n0 == null || n0 !== attenteWbc)) return { motif: txtAttente() };
         return (await motifRpp(a, c.voie)) || {};
     }
     // Pixel de l'objet si le bouton a pu être placé à côté de lui, sinon null. Cadre : celui de la fenêtre WBC (carte moins ses
@@ -13671,7 +13785,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         // sélection suivante affichait le bouton grisé et le long avis « Enregistrez (ou annulez) d'abord… » à côté du RPP, comme s'il
         // fallait enregistrer après chaque point. Une modification en attente faite à la main n'est pas une erreur : WBC se tait
         // (pas de bouton du tout) ; la conversion reste refusée, avec ce motif, si on la lance depuis la voie dépliée.
-        if (r.motif === t('rhnUnsaved')) { log('bouton ⇄ non montré : modification en attente'); return; }
+        if (r.motif === txtAttente()) { log('bouton ⇄ non montré : modification en attente'); return; }
         // 0.30.46 — sylvain19300 (L2, Discord, 02/12) : chaque clic sur un numéro, pour déplacer son point d'entrée, affichait le
         // bouton grisé et l'avis « Rien n'est converti… Demandez à un éditeur de rang suffisant » à côté du numéro. Ce refus tient au
         // rang, l'éditeur n'y peut rien : WBC se tait ici aussi ; le motif reste dit si la conversion est lancée depuis la voie.
