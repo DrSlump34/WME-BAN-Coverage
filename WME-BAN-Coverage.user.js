@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.35.00
+// @version      0.36.00
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -14298,6 +14298,19 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         finally { pipEnCours = false; }
         // Fermée pendant l'attente, ou panneau fermé entre-temps : rien à y déplacer.
         if (w.closed || !ovEl.classList.contains('open')) { try { w.close(); } catch (e) { } return; }
+        installerDans(w);
+    }
+    // 0.36.00 — sylvain19300 (01/01/2027) : WNA passe la main depuis la fenêtre détachée. WBC reprend LA MÊME fenêtre, restée sur
+    // le second écran, au lieu de s'ouvrir dans WME ; la marque sur son <html> dit à WNA de ne pas la fermer.
+    function adopterFenetre() {
+        const w = pipDispo() ? pw.documentPictureInPicture.window : null;
+        if (!w || w.closed || fenPip || pipEnCours) return false;
+        w.document.head.querySelectorAll('style, link[rel="stylesheet"]').forEach(x => x.remove());      // recopiés juste après
+        installerDans(w);
+        w.document.documentElement.setAttribute('data-dsl-adopte', 'numeros');
+        return true;
+    }
+    function installerDans(w) {
         // Replié, le panneau laisserait la fenêtre détachée blanche, sans bouton pour le déplier (« − » y est masqué) : déplié avant.
         basculerRepli(false);
         const d = w.document;
@@ -14320,7 +14333,8 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         try { w.focus(); } catch (e) { }
         rendreFocusDetacher();
     }
-    function rattacher() {
+    // `garder` : WNA vient de reprendre la fenêtre, on la quitte sans la fermer.
+    function rattacher(garder) {
         if (!fenPip) return;
         const w = fenPip;
         fenPip = null;
@@ -14338,6 +14352,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         poserFenetre();
         if (ovEl.classList.contains('open')) placerFenetre(lireGeom());
         majVarsCouleurs();
+        if (garder === true) { majBoutonDetacher(); return; }
         majBoutonDetacher();
         try { if (!w.closed) w.close(); } catch (e) { }
         rendreFocusDetacher();
@@ -14353,10 +14368,12 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         ovEl.querySelector('#wbc-hdr').classList.toggle('avec-sw', avec);
     }
     function passerAuxNoms() {
-        const g = Object.assign({}, fenPip ? null : geomCourante());
+        const g = Object.assign({}, fenPip ? { detachee: true } : geomCourante());
+        if (fenPip) fenPip.document.documentElement.removeAttribute('data-dsl-adopte');
         const c = resultat ? resultat.commune : opts.mode === 'commune' ? choixCommune : null;
         if (c) g.commune = { code: String(c.code), nom: c.nom };
         const pris = !document.dispatchEvent(new CustomEvent('dsl-fenetre', { cancelable: true, detail: JSON.stringify(Object.assign({ ouvrir: 'noms' }, g)) }));
+        if (pris && fenPip && fenPip.document.documentElement.getAttribute('data-dsl-adopte') === 'noms') rattacher(true);
         if (pris) fermerFenetre(); else log('WNA ne répond pas : la fenêtre reste ouverte');
     }
     // La commune de WNA, préparée sans lancer l'analyse. Rien si un balayage est affiché, en cours ou en attente de réponse.
@@ -14378,6 +14395,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         basculerRepli(false);                 // APRÈS l'ouverture : masquée, elle se mesurerait à 0 × 0 et perdrait sa taille
         majSelecteur();
         suivreCommune(d.commune);
+        if (d.detachee) adopterFenetre();
         if (fenPip || ![d.x, d.y, d.w, d.h].every(Number.isFinite)) return;
         placerFenetre({ x: d.x, y: d.y, w: d.w, h: d.h, ancre: modeApresGlisser({ right: d.x + d.w }, bornesCarte()) });
         memoriserGeometrie();
