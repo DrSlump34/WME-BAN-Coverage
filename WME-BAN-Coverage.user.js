@@ -9,7 +9,7 @@
 // @name:he      WME BAN Coverage
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cGF0aCBkPSdNMTIgMi41IEwyIDExIEg1IFYyMSBIMTkgVjExIEgyMiBaJyBmaWxsPScjZWY2YzAwJyBzdHJva2U9JyNlZjZjMDAnIHN0cm9rZS13aWR0aD0nMS4yJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nNi41JyB5PScxMy41JyB3aWR0aD0nNCcgaGVpZ2h0PSc3LjUnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PScxNy41JyBjeT0nMTcuNScgcj0nNicgZmlsbD0nIzJlN2QzMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEuNicvPjxwYXRoIGQ9J00xNC42IDE3LjYgTDE2LjggMTkuOCBMMjAuNCAxNS42JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.34.00
+// @version      0.35.00
 // @description  Compare the French national address base (BAN) with the house numbers and residential places of WME, for a commune or a whole département: figures, statistics, and a street-by-street inventory. Computed live; scans are kept in your browser only, and flagged when the BAN or WME changed since.
 // @description:fr Compare la Base Adresse Nationale (BAN) aux numéros et aux points résidentiels de WME, pour une commune ou un département entier : chiffres, statistiques et état des lieux voie par voie. Calculé en direct ; les balayages restent dans votre navigateur, signalés quand la BAN ou WME a changé depuis.
 // @description:de Vergleicht die französische Adressdatenbank (BAN) mit den Hausnummern und Wohnorten im WME, für eine Gemeinde oder ein ganzes Département: Zahlen, Statistiken und Bestandsaufnahme Straße für Straße. Live berechnet; die Scans bleiben nur in Ihrem Browser und werden markiert, wenn sich BAN oder WME seitdem geändert haben.
@@ -431,6 +431,7 @@
             rhnCritRecharge: n => 'Number ' + n + ' is removed and WME cannot undo it: do not save, reload the page',
             ajHnNonLu: 'Residential place not created: the list of former communes could not be read, so the city is uncertain. Try again in a moment.',
             ajHnAncNonLu: 'Some segments of this street still follow the old rule: primary name without a city. The list of former communes could not be read, so the right city is unknown. Try again in a moment.',
+            ajHnVilleAbs: v => 'The municipality changed its name on 1 January 2027, and the city “' + v + '” is not in WME here. Do not create it: report it to a Country Manager.',
             ajHnVilleNue: (v, w) => 'Residential place not created: the city “' + v + '” is not in WME here, but “' + w + '” is. If they are the same place, creating it would make a second city: ask a Country Manager to rename “' + w + '”. If not, create the place by hand.',
             ajHnVilles: l => 'This street crosses several cities: ' + l + '. Give each segment its own.',
             ajHnAncienne: (r, c) => 'Some segments of this street still follow the old rule: primary name without a city. Give them the primary name “' + r + ' / ' + c + '” (road number as an alternate), save, then try again.',
@@ -956,6 +957,7 @@
             rhnCritRecharge: n => 'N° ' + n + ' retiré, et WME ne peut pas l’annuler\u00a0: n’enregistrez pas, rechargez la page',
             ajHnNonLu: 'Lieu résidentiel non créé\u00a0: la liste des communes déléguées et associées n’a pas pu être lue, la ville n’est donc pas sûre. Réessayez dans un instant.',
             ajHnAncNonLu: 'Des segments de cette voie suivent encore l’ancienne règle\u00a0: nom principal sans commune. La liste des communes déléguées et associées n’a pas pu être lue, la ville à mettre n’est donc pas connue. Réessayez dans un instant.',
+            ajHnVilleAbs: v => 'La commune a changé de nom le 1er janvier 2027, et la ville «\u00a0' + v + '\u00a0» n’est pas dans WME ici. Ne la créez pas\u00a0: signalez-la à un Country Manager.',
             ajHnVilleNue: (v, w) => 'Lieu résidentiel non créé\u00a0: la ville «\u00a0' + v + '\u00a0» n’est pas dans WME ici, mais «\u00a0' + w + '\u00a0» y est. Si c’est le même endroit, l’écrire créerait une seconde ville\u00a0: demandez à un Country Manager de renommer «\u00a0' + w + '\u00a0». Sinon, créez le lieu à la main.',
             ajHnVilles: l => 'Cette voie traverse plusieurs villes\u00a0: ' + l + '. Mettez à chaque segment la sienne.',
             ajHnAncienne: (r, c) => 'Des segments de cette voie suivent encore l’ancienne règle\u00a0: nom principal sans commune. Mettez «\u00a0' + r + ' / ' + c + '\u00a0» en principal (le numéro de route en alternatif), enregistrez, puis relancez.',
@@ -1481,6 +1483,7 @@
             rhnCritRecharge: n => 'Nr. ' + n + ' ist entfernt und WME kann es nicht rückgängig machen: nicht speichern, Seite neu laden',
             ajHnNonLu: 'Wohnort nicht angelegt: Die Liste der ehemaligen Gemeinden konnte nicht gelesen werden, die Stadt ist daher unsicher. Versuchen Sie es gleich noch einmal.',
             ajHnAncNonLu: 'Einige Segmente dieser Straße folgen noch der alten Regel: Hauptname ohne Stadt. Die Liste der ehemaligen Gemeinden konnte nicht gelesen werden, die richtige Stadt ist daher unbekannt. Versuchen Sie es gleich noch einmal.',
+            ajHnVilleAbs: v => 'Die Gemeinde heißt seit dem 1. Januar 2027 anders, und die Stadt „' + v + '“ gibt es hier im WME nicht. Legen Sie sie nicht an: melden Sie sie einem Country Manager.',
             ajHnVilleNue: (v, w) => 'Wohnort nicht angelegt: Die Stadt „' + v + '“ gibt es hier im WME nicht, wohl aber „' + w + '“. Ist es derselbe Ort, entstünde eine zweite Stadt: bitten Sie einen Country Manager, „' + w + '“ umzubenennen. Andernfalls legen Sie den Ort von Hand an.',
             ajHnVilles: l => 'Diese Straße führt durch mehrere Städte: ' + l + '. Geben Sie jedem Segment die seine.',
             ajHnAncienne: (r, c) => 'Einige Segmente dieser Straße folgen noch der alten Regel: Hauptname ohne Stadt. Setzen Sie „' + r + ' / ' + c + '“ als Hauptnamen (Straßennummer als Alternativname), speichern Sie, dann erneut versuchen.',
@@ -2006,6 +2009,7 @@
             rhnCritRecharge: n => 'N.º ' + n + ' retirado y WME no puede deshacerlo: no guarde, recargue la página',
             ajHnNonLu: 'Lugar residencial no creado: no se pudo leer la lista de antiguos municipios, así que la ciudad no es segura. Vuelva a intentarlo en un momento.',
             ajHnAncNonLu: 'Algunos segmentos de esta calle siguen aún la regla antigua: nombre principal sin ciudad. No se pudo leer la lista de antiguos municipios, así que no se sabe qué ciudad poner. Vuelva a intentarlo en un momento.',
+            ajHnVilleAbs: v => 'El municipio cambió de nombre el 1 de enero de 2027, y la ciudad «' + v + '» no está aquí en WME. No la cree: avise a un Country Manager.',
             ajHnVilleNue: (v, w) => 'Lugar residencial no creado: la ciudad «' + v + '» no está aquí en WME, pero «' + w + '» sí. Si es el mismo sitio, se crearía una segunda ciudad: pida a un Country Manager que renombre «' + w + '». Si no, cree el lugar a mano.',
             ajHnVilles: l => 'Esta calle cruza varias ciudades: ' + l + '. Ponga a cada segmento la suya.',
             ajHnAncienne: (r, c) => 'Algunos segmentos de esta calle siguen aún la regla antigua: nombre principal sin ciudad. Ponga «' + r + ' / ' + c + '» como nombre principal (el número de carretera como alternativo), guarde y vuelva a intentarlo.',
@@ -2531,6 +2535,7 @@
             rhnCritRecharge: n => 'N. ' + n + ' rimosso e WME non può annullare: non salvare, ricarica la pagina',
             ajHnNonLu: 'Luogo residenziale non creato: non è stato possibile leggere l’elenco degli ex comuni, quindi la città non è certa. Riprova tra un momento.',
             ajHnAncNonLu: 'Alcuni segmenti di questa via seguono ancora la vecchia regola: nome principale senza città. Non è stato possibile leggere l’elenco degli ex comuni, quindi la città da mettere non è nota. Riprova tra un momento.',
+            ajHnVilleAbs: v => 'Il comune ha cambiato nome il 1º gennaio 2027, e la città «' + v + '» qui non è in WME. Non crearla: segnalala a un Country Manager.',
             ajHnVilleNue: (v, w) => 'Luogo residenziale non creato: la città «' + v + '» qui non è in WME, ma «' + w + '» sì. Se è lo stesso posto, si creerebbe una seconda città: chiedi a un Country Manager di rinominare «' + w + '». Altrimenti crea il luogo a mano.',
             ajHnVilles: l => 'Questa via attraversa più città: ' + l + '. Metti a ogni segmento la sua.',
             ajHnAncienne: (r, c) => 'Alcuni segmenti di questa via seguono ancora la vecchia regola: nome principale senza città. Metti «' + r + ' / ' + c + '» come principale (il numero di strada come alternativo), salva, poi riprova.',
@@ -3056,6 +3061,7 @@
             rhnCritRecharge: n => 'Nº ' + n + ' removido e o WME não consegue desfazer: não salve, recarregue a página',
             ajHnNonLu: 'Local residencial não criado: não foi possível ler a lista de antigos municípios, então a cidade não é segura. Tente de novo em instantes.',
             ajHnAncNonLu: 'Alguns segmentos desta rua ainda seguem a regra antiga: nome principal sem cidade. Não foi possível ler a lista de antigos municípios, então a cidade certa não é conhecida. Tente de novo em instantes.',
+            ajHnVilleAbs: v => 'O município mudou de nome em 1º de janeiro de 2027, e a cidade “' + v + '” não está no WME aqui. Não a crie: avise um Country Manager.',
             ajHnVilleNue: (v, w) => 'Local residencial não criado: a cidade “' + v + '” não está no WME aqui, mas “' + w + '” está. Se for o mesmo lugar, isso criaria uma segunda cidade: peça a um Country Manager para renomear “' + w + '”. Se não, crie o local à mão.',
             ajHnVilles: l => 'Esta rua passa por várias cidades: ' + l + '. Coloque em cada segmento a sua.',
             ajHnAncienne: (r, c) => 'Alguns segmentos desta rua ainda seguem a regra antiga: nome principal sem cidade. Coloque “' + r + ' / ' + c + '” como principal (o número da rodovia como alternativo), salve e tente de novo.',
@@ -3581,6 +3587,7 @@
             rhnCritRecharge: n => 'N.º ' + n + ' retirado e o WME não consegue anular: não guarde, recarregue a página',
             ajHnNonLu: 'Local residencial não criado: não foi possível ler a lista de antigos municípios, por isso a localidade não é certa. Volte a tentar dentro de momentos.',
             ajHnAncNonLu: 'Alguns segmentos desta rua ainda seguem a regra antiga: nome principal sem localidade. Não foi possível ler a lista de antigos municípios, por isso a localidade certa não é conhecida. Volte a tentar dentro de momentos.',
+            ajHnVilleAbs: v => 'O município mudou de nome em 1 de janeiro de 2027, e a localidade «' + v + '» não está no WME aqui. Não a crie: avise um Country Manager.',
             ajHnVilleNue: (v, w) => 'Local residencial não criado: a localidade «' + v + '» não está no WME aqui, mas «' + w + '» está. Se for o mesmo sítio, isso criaria uma segunda localidade: peça a um Country Manager que renomeie «' + w + '». Se não, crie o local à mão.',
             ajHnVilles: l => 'Esta rua atravessa várias localidades: ' + l + '. Coloque em cada segmento a sua.',
             ajHnAncienne: (r, c) => 'Alguns segmentos desta rua ainda seguem a regra antiga: nome principal sem localidade. Coloque «' + r + ' / ' + c + '» como principal (o número da estrada como alternativo), guarde e volte a tentar.',
@@ -4106,6 +4113,7 @@
             rhnCritRecharge: n => 'מספר ' + n + ' הוסר ו-WME לא יכול לבטל: אין לשמור, יש לטעון מחדש את הדף',
             ajHnNonLu: 'המקום לא נוצר: לא ניתן היה לקרוא את רשימת הרשויות לשעבר, ולכן העיר אינה ודאית. נסו שוב בעוד רגע.',
             ajHnAncNonLu: 'חלק ממקטעי הרחוב עדיין לפי הכלל הישן: שם ראשי ללא עיר. לא ניתן היה לקרוא את רשימת הרשויות לשעבר, ולכן העיר הנכונה אינה ידועה. נסו שוב בעוד רגע.',
+            ajHnVilleAbs: v => 'היישוב שינה את שמו ב-1 בינואר 2027, והעיר „' + v + '” אינה קיימת כאן ב-WME. אל תיצרו אותה: דווחו ל-Country Manager.',
             ajHnVilleNue: (v, w) => 'המקום לא נוצר: העיר „' + v + '” אינה קיימת כאן ב-WME, אך „' + w + '” קיימת. אם זה אותו מקום, הייתה נוצרת עיר שנייה: בקשו מ-Country Manager לשנות את השם „' + w + '”. אם לא, צרו את המקום ידנית.',
             ajHnVilles: l => 'הרחוב עובר בכמה ערים: ' + l + '. קבעו לכל מקטע את העיר שלו.',
             ajHnAncienne: (r, c) => 'חלק ממקטעי הרחוב עדיין לפי הכלל הישן: שם ראשי ללא עיר. קבעו „' + r + ' / ' + c + '” כשם ראשי (מספר הכביש כשם חלופי), שמרו ונסו שוב.',
@@ -5349,8 +5357,36 @@
             const amb = ambigusAbrev(voies);
             return !!amb && !amb.has(n);
         }
+        // 0.35.00 — communes renommées (décret 2026-1147 du 08/12/2026, en vigueur le 01/01/2027) : geo.api.gouv.fr et la BAN servent
+        // encore l'ancien nom. Par code INSEE : il y a un autre Cerdon (01068). Sans effet dès que l'API est à jour.
+        const RENOMMEES = [
+            { code: '29003', de: 'Audierne', en: 'Audierne-Esquibien' },
+            { code: '45063', de: 'Cerdon', en: 'Cerdon-du-Loiret' },
+            { code: '72133', de: 'Fillé', en: 'Fillé-sur-Sarthe' },
+            { code: '82089', de: 'Lamagistère', en: 'La Magistère' },
+            { code: '14488', de: 'Ouistreham', en: 'Ouistreham-Riva-Bella' },
+            { code: '10305', de: 'Prémierfait', en: 'Premierfait' },
+        ];
+        const nomOfficiel = (code, nom) => { const r = RENOMMEES.find(x => x.code === String(code)); return r && nom === r.de ? r.en : nom; };
+        // « Ouistreham » et « X (Ouistreham) » au nouveau nom, pour cette commune seulement (celle qui porte déjà le nouveau nom).
+        function villeAJour(ville, commune) {
+            const v = String(ville || '').trim(), r = RENOMMEES.find(x => x.en === commune);
+            if (!r) return v;
+            if (nomSouple(v) === nomSouple(r.de)) return r.en;
+            return v.replace(/\(([^()]+)\)$/, (tout, c) => nomSouple(c) === nomSouple(r.de) ? '(' + r.en + ')' : tout);
+        }
+        // La même ville telle que WME la connaît ici (`noms`) : nouveau nom, autre écriture, ou ancien nom pas encore repris. Écrire un
+        // nom absent de Waze créerait une seconde ville : aucune forme connue ⇒ '', l'appelant refuse. Commune non renommée : telle quelle.
+        function villeDansWme(ville, noms) {
+            const v = String(ville || '').trim();
+            if (noms.includes(v)) return v;
+            const r = RENOMMEES.find(x => [v, (/\(([^()]+)\)$/.exec(v) || [])[1]].some(y => y && nomSouple(y) === nomSouple(x.en)));
+            if (!r) return v;
+            const cible = nomSouple(villeAJour(v, r.en));
+            return noms.find(n => nomSouple(n) === cible) || noms.find(n => n && nomSouple(villeAJour(n, r.en)) === cible) || '';
+        }
         function villeHnOk(ville, commune) {
-            const v = nomSouple(ville), c = nomSouple(commune);
+            const v = nomSouple(villeAJour(ville, commune)), c = nomSouple(commune);
             if (!v || !c) return false;
             if (v === c) return true;
             const m = /^(.+?)\s*\(([^()]+)\)$/.exec(v);
@@ -5362,14 +5398,16 @@
         const anciennes = new Map();
         function fixerAnciennes(commune, liste) {
             anciennes.set(nomSouple(commune), liste && liste.map(x => ({ contour: x.contour,
-                ville: nomSouple(x.nom) === nomSouple(commune) ? commune : x.nom + ' (' + commune + ')' })));
+                ville: nomSouple(villeAJour(x.nom, commune)) === nomSouple(commune) ? commune : x.nom + ' (' + commune + ')' })));
         }
         function villeRpp(ville) {
             const m = /^.*?\(\s*([^()]+?)\s*\)\s*$/.exec(String(ville || ''));
             if (!m) return String(ville || '');
-            const l = anciennes.get(nomSouple(m[1]));
+            // Commune renommée : « Esquibien (Audierne) » se lit dans la liste d'Audierne-Esquibien.
+            const ren = anciennes.has(nomSouple(m[1])) ? null : RENOMMEES.find(x => nomSouple(x.de) === nomSouple(m[1]) && anciennes.has(nomSouple(x.en)));
+            const l = anciennes.get(nomSouple(ren ? ren.en : m[1]));
             if (l === null) return null;          // 0.32.01 : « X (Commune) » est-elle une ancienne commune ou un village ? Inconnu ⇒ pas de RPP
-            return l && l.some(x => nomSouple(x.ville) === nomSouple(ville)) ? String(ville) : m[1];
+            return l && l.some(x => nomSouple(x.ville) === nomSouple(ren ? villeAJour(ville, ren.en) : ville)) ? String(ville) : ren ? ren.en : m[1];
         }
         // Ville attendue à une adresse : celle de l'ancienne commune qui la contient, sinon la commune.
         function villeIci(a, commune) {
@@ -6145,7 +6183,7 @@
             if (rpp.length >= (quoi === 'rpp' ? 1 : 2) && !rpp.some(x => x.residential === true) && !v.some(x => x && 'residential' in x)) return 'residential';
             return '';
         }
-        return { sansLieuDit, pointSurTrace, versMetres, fixerAnciennes, villeIci, entreeReculee, SUPERPOSE_M, NON_ROULABLES, formeWme, ordreNum, rppEnAttente, numAdresse, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, morceauxDiff, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, memeNomVoie, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, cloreReservations, rendreAnnulees, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
+        return { RENOMMEES, nomOfficiel, villeDansWme, sansLieuDit, pointSurTrace, versMetres, fixerAnciennes, villeIci, entreeReculee, SUPERPOSE_M, NON_ROULABLES, formeWme, ordreNum, rppEnAttente, numAdresse, revisionBal, nomRemplacement, lienCarteBan, lienAlerte, resumeSignalement, signalementsVoie, morceauxDiff, dernierSignalement, alerteProche, lienSignalement, voieDeCles, inseeCle, normNum, normNom, coeurNom, ecartNoms, lireCsv, lireBan, lireExport, dansContour, distContour, formeAttendueHn, HORS_COM_M, analyser, PALIERS_ARRET, PALIERS_DECALE, DECALE_DEF, decale, sommeHisto, arretsAuDela, nomSouple, memeNomVoie, villeHnOk, villeRpp, numeroHn, distTrace, voieLaPlusProche, verdictRppHn, RPP_DOUBLON_M, quotaHn, niveauQuota, rapprocherHn, cloreReservations, rendreAnnulees, planHn, segmentProbableHn, segsDesExistants, posesJournalPresentes, suppressionRetenue, zonesHn, pointLePlusProche, entreeRpp, suffixeBloque, suffixeChiffre, segsPresDesOrphelines, segsAuxNomsBan, placementBulle, placementBoutonSel, voieSousAutreNom };
     })();
     // ==/WBC-CORE==
 
@@ -6335,7 +6373,7 @@
             '13055': Array.from({ length: 16 }, (_, i) => String(13201 + i)),
             '69123': Array.from({ length: 9 }, (_, i) => String(69381 + i)),
         };
-        const versCommune = c => ({ code: c.code, nom: c.nom, dep: c.codeDepartement || (c.departement && c.departement.code) || '', bbox: c.bbox ? bboxDe(c.bbox) : null, contour: c.contour || null });
+        const versCommune = c => ({ code: c.code, nom: Core.nomOfficiel(c.code, c.nom), dep: c.codeDepartement || (c.departement && c.departement.code) || '', bbox: c.bbox ? bboxDe(c.bbox) : null, contour: c.contour || null });
         // Collectivités d'outre-mer que la BAN couvre au moins en partie (mesuré le 21/11/2026) : geo.api.gouv.fr
         // ne les liste pas dans /departements, mais rend leurs communes (/departements/<code>/communes).
         // Wallis-et-Futuna (986) et les TAAF (984) n'ont aucune adresse dans la BAN : non proposés.
@@ -6390,6 +6428,21 @@
             return adresses;
         }
 
+        async function chercherGeo(q) {
+            const F = '&fields=nom,code,codeDepartement,codesPostaux&limit=10';
+            if (/^\d{5}$/.test(q)) {
+                // Code postal et INSEE lus tous deux (une panne ne masque pas l'autre) ; communes d'un code postal toutes, les plus peuplées d'abord.
+                const parPopulation = l => l.sort((x, y) => (y.population || 0) - (x.population || 0));
+                const [ra, rb] = await Promise.allSettled([gmJson(GEO_URL + '/communes?codePostal=' + q + '&fields=nom,code,codeDepartement,codesPostaux,population').then(parPopulation), gmJson(GEO_URL + '/communes?code=' + q + F)]);
+                if (ra.status === 'rejected' && rb.status === 'rejected') throw ra.reason;
+                const a = ra.status === 'fulfilled' ? ra.value : [], b = rb.status === 'fulfilled' ? rb.value : [];
+                const vus = new Set();
+                return b.concat(a).filter(c => !vus.has(c.code) && vus.add(c.code));
+            }
+            if (/^(2[ab]|\d{2})\d{3}$/i.test(q)) return gmJson(GEO_URL + '/communes?code=' + q.toUpperCase() + F);
+            return gmJson(GEO_URL + '/communes?nom=' + encodeURIComponent(q) + '&boost=population' + F);
+        }
+
         return {
             code: 'FR',
             source: 'BAN',
@@ -6405,19 +6458,15 @@
                 return l;
             },
             parCode: async code => versCommune(await gmJson(GEO_URL + '/communes/' + encodeURIComponent(code) + '?fields=nom,code,codeDepartement,bbox,contour')),
-            chercher: async q => {
-                const F = '&fields=nom,code,codeDepartement,codesPostaux&limit=10';
-                if (/^\d{5}$/.test(q)) {
-                    // Code postal et INSEE lus tous deux (une panne ne masque pas l'autre) ; communes d'un code postal toutes, les plus peuplées d'abord.
-                    const parPopulation = l => l.sort((x, y) => (y.population || 0) - (x.population || 0));
-                    const [ra, rb] = await Promise.allSettled([gmJson(GEO_URL + '/communes?codePostal=' + q + '&fields=nom,code,codeDepartement,codesPostaux,population').then(parPopulation), gmJson(GEO_URL + '/communes?code=' + q + F)]);
-                    if (ra.status === 'rejected' && rb.status === 'rejected') throw ra.reason;
-                    const a = ra.status === 'fulfilled' ? ra.value : [], b = rb.status === 'fulfilled' ? rb.value : [];
-                    const vus = new Set();
-                    return b.concat(a).filter(c => !vus.has(c.code) && vus.add(c.code));
+            chercher: async q0 => {
+                // Commune renommée : geo.api.gouv.fr ne connaît que l'ancien nom, et la liste montre le nouveau.
+                const s = Core.nomSouple(q0), ren = s.length > 3 && Core.RENOMMEES.find(x => Core.nomSouple(x.en).startsWith(s) && !Core.nomSouple(x.de).startsWith(s));
+                let l = await chercherGeo(q0);
+                // Ajoutée en tête, sans remplacer la recherche : « La Mag » trouve aussi La Magdeleine.
+                if (ren && !l.some(c => c.code === ren.code)) {
+                    try { l = (await chercherGeo(ren.de)).filter(c => c.code === ren.code).concat(l); } catch (e) { if (!l.length) throw e; }
                 }
-                if (/^(2[ab]|\d{2})\d{3}$/i.test(q)) return gmJson(GEO_URL + '/communes?code=' + q.toUpperCase() + F);
-                return gmJson(GEO_URL + '/communes?nom=' + encodeURIComponent(q) + '&boost=population' + F);
+                return l.map(c => Object.assign({}, c, { nom: Core.nomOfficiel(c.code, c.nom) }));
             },
             groupes: async () => {
                 if (!departements) {
@@ -7347,7 +7396,7 @@
                 // (milkyway35, 30/11). Seul l'affichage change : l'appariement passe par n et rep (normNum ⇒ « 9/1 »).
                 // 0.32.02 — Corse : identifiants du WFS en minuscules (« 2b353 », relecture du 31/12), codes INSEE en majuscules partout ailleurs.
                 parId.set(p.id, { insee: String(p.id || '').slice(0, 5).toUpperCase(), lon: c[0], lat: c[1], num: String(p.numero || '') + (p.rep ? (/^\d/.test(String(p.rep)) ? '-' : ' ') + p.rep : ''), n: String(p.numero || ''), rep: String(p.rep || ''), voie: Core.sansLieuDit(p.nom_voie),
-                    commune: String(p.nom_commune || ''), ancienne: String(p.nom_ancienne_commune || ''), cert: String(p.certification_commune) === '1' });
+                    commune: Core.nomOfficiel(String(p.id || '').slice(0, 5).toUpperCase(), String(p.nom_commune || '')), ancienne: String(p.nom_ancienne_commune || ''), cert: String(p.certification_commune) === '1' });
             }
             if (!j.numberReturned || vus >= total) break;
         }
@@ -10331,11 +10380,16 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
                 tx.onabort = () => ko(tx.error || new Error('IndexedDB'));
             });
         };
+        // 0.35.00 — analyse gardée sous l'ancien nom d'une commune renommée : remise au nouveau à la lecture (sinon la ville serait refusée).
+        const aJour = v => {
+            for (const c of !v ? [] : [v, v.commune, ...(Array.isArray(v.communes) ? v.communes.map(l => l && l.commune) : [])]) if (c && c.code && c.nom && c.type !== 'dep') c.nom = Core.nomOfficiel(c.code, c.nom);
+            return v;
+        };
         return {
-            lire: (table, cle) => op(table, 'readonly', x => x.get(cle)),
+            lire: async (table, cle) => aJour(await op(table, 'readonly', x => x.get(cle))),
             ecrire: (table, cle, v) => op(table, 'readwrite', x => x.put(v, cle)),
             effacer: (table, cle) => op(table, 'readwrite', x => x.delete(cle)),
-            tout: table => op(table, 'readonly', x => x.getAll()),
+            tout: async table => (await op(table, 'readonly', x => x.getAll())).map(aJour),
             vider: async () => { for (const x of TABLES) await op(x, 'readwrite', o => o.clear()); },
         };
     })();
@@ -11967,6 +12021,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             }
         }
         const segs = await decrireSegsHn(l);
+        try { villesWme = ((await sdk.DataModel.Cities.getAll()) || []).map(c => (c && c.name) || '').filter(Boolean); } catch (e) { log('villes de WME non lues : ' + e.message); }
         // fetchHouseNumbers ne rend que les ENREGISTRÉS : on y ajoute les poses de WBC en attente (un numéro tapé à la main en attente n'est pas vu).
         // Par lots de 250 : au-delà de ~500 segments, l'appel est rejeté (limite non documentée).
         const existants = [];
@@ -12155,17 +12210,25 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
         return noms.some(n => Core.nomSouple(n) === Core.nomSouple(ville)) ? '' : noms.find(n => n && Core.nomSouple(n) === Core.nomSouple(m[1])) || '';
     }
 
+    // 0.35.00 — commune renommée : la ville telle que WME la connaît ici (voir Core.villeDansWme).
+    async function villeConnue(ville) {
+        try { return Core.villeDansWme(ville, ((await sdk.DataModel.Cities.getAll()) || []).map(c => (c && c.name) || '').filter(Boolean)); }
+        catch (e) { log('villes de WME non lues : ' + e.message); return Core.villeDansWme(ville, []); }
+    }
+
     // RPP créé d'emblée (POI résidentiel à la position BAN, entrée sur le segment ou l'allée) ; verrou laissé à WME (aucun lockRank).
     async function creerRppDirect(p, seg) {
         const DM = sdk.DataModel;
-        const nue = await villeNue(p.rpp.ville);
-        if (nue) return { ok: false, erreur: t('ajHnVilleNue', p.rpp.ville, nue) };
+        const ville = await villeConnue(p.rpp.ville);
+        if (!ville && p.rpp.ville) return { ok: false, erreur: t('ajHnVilleAbs', p.rpp.ville) };
+        const nue = await villeNue(ville);
+        if (nue) return { ok: false, erreur: t('ajHnVilleNue', ville, nue) };
         const n0 = await enAttente();
         let vid;
         try { vid = String(await DM.Venues.addVenue({ category: 'RESIDENTIAL', geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })); }
         catch (e) { return { ok: false, erreur: 'POI non créé (' + e.message + ')' }; }
         try {
-            await DM.Venues.updateAddress({ venueId: vid, addressData: { houseNumber: String(p.number), streetName: p.rpp.rue, cityName: p.rpp.ville,
+            await DM.Venues.updateAddress({ venueId: vid, addressData: { houseNumber: String(p.number), streetName: p.rpp.rue, cityName: ville,
                 stateId: seg && seg.stateId, countryId: seg && seg.countryId } });
         } catch (e) {
             // Jamais de POI sans adresse : retiré, ou à défaut le geste est défait dans la pile d'annulation.
@@ -12681,7 +12744,7 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             const villesVues = new Set(), villesTxt = () => [...villesVues].join(', ') || '—';
             // Rappel de responsabilité fermé sans l'accepter, à la première écriture : rien n'a été écrit, le geste s'arrête sans bilan.
             let refusRappel = false;
-            const msgAlt = () => (nAncienne ? ' ' + nommer('ajHnAncienne') : '') + (sansAltR && !(nAncienne && nommer('ajHnAncienne') === t('ajHnAncNonLu')) ? ' ' + nommer('ajHnSansAltRoute') : '');
+            const msgAlt = () => (nAncienne ? ' ' + nommer('ajHnAncienne') : '') + (sansAltR && !(nAncienne && (nommer('ajHnAncienne') === t('ajHnAncNonLu') || nommer('ajHnAncienne') === nommer('ajHnSansAltRoute'))) ? ' ' + nommer('ajHnSansAltRoute') : '');
             const passe = async (cadrerSiBesoin, zone) => {
                 const { segs, existants } = await lireVoieHn(v, cadrerSiBesoin, zone);
                 const plan = Core.planHn(vPlan, commune, segs, existants, quotaFrais().reste, { lot: !seule, rppLot: opts.rppLot !== false, voies: resultat && resultat.voies, contour: res.commune.contour });
@@ -12799,7 +12862,8 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
                 plan.ecartes.existe = 0; plan.ecartes.quota = 0;
             }
             // Sans segment admis, une pose a pu partir en RPP « nom BAN / commune » : le bilan de la pose l'emporte alors.
-            if (!admisTotal && !(n + nRpp)) { msg = [plan.ecartes.renommer ? t('ajHnRenommer', nomARenommer(v, plan), v.nom) : nNonLu ? t('ajHnNonLu') : nVille ? t('ajHnVille', villesTxt(), v.nom, commune) : t('ajHnNoSeg') + msgAlt(), true]; return; }
+            // Une pose refusée a sa propre raison (ville absente de WME) : le bilan la dit.
+            if (!admisTotal && !(n + nRpp) && !err) { msg = [plan.ecartes.renommer ? t('ajHnRenommer', nomARenommer(v, plan), v.nom) : nNonLu ? t('ajHnNonLu') : nVille ? t('ajHnVille', villesTxt(), v.nom, commune) : t('ajHnNoSeg') + msgAlt(), true]; return; }
             const e = plan.ecartes, ecartes = seule ? 0 : e.existe + e.suffixe + e.format + e.loin;
             const coupe = !seule && e.quota ? ' ' + t('ajHnCut', nb(e.quota), heureCourte(quotaFrais().libre)) : '';
             msg = [(critiques.length ? t('ajRppCrit', critiques.join(' · ')) + ' ' : '') +
@@ -13330,7 +13394,9 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
             const kxe = Math.cos(hn.pos[1] * Math.PI / 180) * 111320;
             const dEntree = entree ? Math.round(choix ? choix.d : Math.hypot((entree[0] - hn.pos[0]) * kxe, (entree[1] - hn.pos[1]) * 110540)) : null;
             const voieEntree = choix ? choix.seg.noms.join(' / ') : segNum ? (segNum.noms || []).join(' / ') : '';
-            const nue = await villeNue(ville);          // vérifié AVANT de retirer le numéro
+            const connue = await villeConnue(ville);                       // vérifié AVANT de retirer le numéro
+            if (!connue) { msg = [t('ajHnVilleAbs', ville), true]; return; }
+            const nue = await villeNue(connue);
             if (nue) { msg = [t('ajHnVilleNue', ville, nue), true]; return; }
             if (!await rappelAccepte()) { statut(''); return; }
             const DM = sdk.DataModel;
@@ -13377,10 +13443,18 @@ html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-conta
     // chaque geste : deux communes du même nom ne se mélangent pas. Une panne est retentée au geste suivant.
     const ancLues = new Map();
     // Ville à mettre sur une voie sans commune : celle de chaque adresse (une voie peut traverser Lille et Lomme) ; liste illisible ⇒ aucune.
+    let villesWme = [];                     // villes de WME ici, relues avec chaque voie (lireVoieHn)
     function conseilNommer(cle, nom, adresses, commune) {
         const l = [...new Set(adresses.filter(a => a.horsCom == null).map(a => Core.villeIci(a, commune)))];
         if (l.includes(null)) return t('ajHnAncNonLu');
-        return l.length > 1 ? t(cle, nom, '…') + ' ' + t('ajHnVilles', l.join(', ')) : t(cle, nom, l[0] || commune);
+        if (!l.length) l.push(commune);
+        // 0.35.00 — commune renommée : la ville que WME connaît, jamais une ville à créer à la main.
+        for (let i = 0; i < l.length; i++) {
+            const w = Core.villeDansWme(l[i], villesWme);
+            if (!w) return t('ajHnVilleAbs', l[i]);
+            l[i] = w;
+        }
+        return l.length > 1 ? t(cle, nom, '…') + ' ' + t('ajHnVilles', l.join(', ')) : t(cle, nom, l[0]);
     }
     async function assurerAnciennes(com) {
         let l = null;
