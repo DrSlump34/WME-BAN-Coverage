@@ -9908,6 +9908,13 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
 
     // Une analyse lancée avant une écriture et finie pendant celle-ci est montrée à la fin du geste, pas sous lui (rang 18).
     let communeDifferee = null, finGesteMinuteur = null;
+    // Rang, dans un nouveau résultat, de la voie qui était ouverte : même nom et même commune déléguée ; entre homonymes,
+    // celle qui partage un segment.
+    function memeVoie(voies, v) {
+        const ok = x => x.nom === v.nom && x.deleguee === v.deleguee;
+        const i = voies.findIndex(x => ok(x) && (x.segs || []).some(s => (v.segs || []).includes(s)));
+        return i >= 0 ? i : voies.findIndex(ok);
+    }
     function montrerCommune(r) {
         if (gesteEnCours()) {
             communeDifferee = r;
@@ -9924,22 +9931,32 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
         communeDifferee = null;
         if (r && r.voies) for (const v of r.voies) if (v.adresses) v.adresses.sort(Core.ordreNum);
         const autre = !resultat || !r || resultat.commune.code !== r.commune.code;
+        // Même commune réanalysée (après enregistrement, « Mettre à jour ») : voie ouverte, recherche, commune déléguée et
+        // défilement gardés.
+        const iAvant = autre ? null : vue.ouverte, avant = iAvant != null ? resultat.voies[iAvant] : null;
         resultat = r;
         cacherBoutonSel();
         cacherRepere();
         rppVus = new Map();
         majRppVus();
         vue.ouverte = null;
-        vue.texte = '';
-        vue.deleguee = '';
+        if (autre) { vue.texte = ''; vue.deleguee = ''; }
+        else if (vue.deleguee && !r.voies.some(v => v.deleguee === vue.deleguee)) vue.deleguee = '';
         vue.curseur = -1;
+        const i = avant ? memeVoie(r.voies, avant) : -1;
+        // Voie que le filtre ne montre plus (terminée, sous « à traiter ») : elle reste fermée, le filtre n'est pas changé.
+        if (i >= 0 && voiesFiltrees(r).includes(r.voies[i])) vue.ouverte = i;
+        // Le message de la voie suit son nouveau rang ; celui d'une autre voie est retiré (rang périmé).
+        if (vue.hnMsg) vue.hnMsg = vue.ouverte != null && vue.hnMsg.i === iAvant ? Object.assign(vue.hnMsg, { i: vue.ouverte }) : null;
         tropMontre = null;
         rendre();
         majCalque();
         // cocherCalque() ne fait rien si la case est déjà cochée : la BAN de la vue est alors relue ici (sinon son bandeau,
         // « zoomez au niveau 18 » posé pendant l'analyse, restait jusqu'au prochain mouvement de la carte).
         if (autre && r && !calqueVisible) cocherCalque(); else demanderDirect(true);
-        $('#wbc-corps').scrollTop = 0;
+        if (autre) $('#wbc-corps').scrollTop = 0;
+        // Boutons de la voie restée ouverte (comptes « Ajouter les numéros ») : recalculés sur le nouveau résultat.
+        if (vue.ouverte != null) apercuHn(vue.ouverte);
         if (calculGarde && calculGarde.res !== r) calculGarde = null;
         releverSignatures(false).catch(e => log('renommage : ' + e.message));
     }
