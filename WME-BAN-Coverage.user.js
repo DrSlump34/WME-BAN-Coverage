@@ -4343,7 +4343,7 @@
         const COLL_NUM = new Intl.Collator('fr', { numeric: true });
         const ordreNum = (x, y) => COLL_NUM.compare(String(x.brut), String(y.brut));
         // Globales des boucles chaudes liées une fois (lentes à travers le bac à sable du gestionnaire de scripts).
-        const { Math, Map, Set, Number, String, Date, parseFloat, Infinity, Object, Error, isFinite } = globalThis;
+        const { Math, Map, Set, Number, String, Date, parseFloat, Infinity, Object, Error, isFinite, WeakMap } = globalThis;
 
         // La BAN sépare numéro et suffixe (quater/quinquies abrégés qua/qui), WME a un texte libre : les deux ramenés à « 12bis ».
         // Une lettre (« 12b ») reste distincte de « bis ».
@@ -4612,10 +4612,36 @@
             return dedans;
         }
         // Polygon ou MultiPolygon GeoJSON, trous compris. Sans contour : tout est dedans.
+        // Côtés rangés une fois par contour en NB bandes de latitude : un point ne teste que ceux de sa bande (parcourir tout le
+        // contour à chaque adresse et à chaque numéro WME prenait plus de la moitié du calcul d'une grande ville).
+        const idxContour = new WeakMap();
+        const NB = 256;
+        function indexerContour(geo) {
+            const polys = geo.type === 'MultiPolygon' ? geo.coordinates : [geo.coordinates];
+            return polys.map(p => p.map(r => {
+                let lo = Infinity, hi = -Infinity;
+                for (const [, y] of r) { if (y < lo) lo = y; if (y > hi) hi = y; }
+                const h = (hi - lo) / NB || 1, b = Array.from({ length: NB }, () => []);
+                for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+                    const [xi, yi] = r[i], [xj, yj] = r[j];
+                    const a = Math.min(NB - 1, Math.floor((Math.min(yi, yj) - lo) / h)), z = Math.min(NB - 1, Math.floor((Math.max(yi, yj) - lo) / h));
+                    for (let k = a; k <= z; k++) b[k].push(xi, yi, xj, yj);
+                }
+                return { lo, hi, h, b };
+            }));
+        }
+        function dansBandes(x, y, o) {
+            if (y < o.lo || y > o.hi) return false;
+            const e = o.b[Math.min(NB - 1, Math.floor((y - o.lo) / o.h))];
+            let dedans = false;
+            for (let k = 0; k < e.length; k += 4) if ((e[k + 1] > y) !== (e[k + 3] > y) && x < (e[k + 2] - e[k]) * (y - e[k + 1]) / (e[k + 3] - e[k + 1]) + e[k]) dedans = !dedans;
+            return dedans;
+        }
         function dansContour(lon, lat, geo) {
             if (!geo) return true;
-            const polys = geo.type === 'MultiPolygon' ? geo.coordinates : [geo.coordinates];
-            return polys.some(p => dansAnneau(lon, lat, p[0]) && !p.slice(1).some(tr => dansAnneau(lon, lat, tr)));
+            let ix = idxContour.get(geo);
+            if (!ix) idxContour.set(geo, ix = indexerContour(geo));
+            return ix.some(p => dansBandes(lon, lat, p[0]) && !p.slice(1).some(tr => dansBandes(lon, lat, tr)));
         }
         // Distance en mètres du point au bord le plus proche du contour (anneaux extérieurs et trous).
         function distContour(lon, lat, geo, m) {
