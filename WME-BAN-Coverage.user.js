@@ -6685,35 +6685,65 @@
         };
     }
 
-    async function analyserCommune(com, cache, jeton, prog, banPret, sortie) {
-        const t0 = Date.now();
-        prog(t('stBan'), 0, true);
-        const toutes = await (banPret || pays.adresses(com.code, (f, o) => prog(t('stBanMo', mo(o)), f == null ? 0 : 0.3 * f, f == null), jeton));
-        if (sortie) sortie.adresses = toutes;
-        if (jeton.stop) throw Arret();
-        const adresses = toutes;
-        if (!adresses.length) return { commune: com, vide: true, totaux: null };
-        // Zone WME = emprise des adresses ET de la commune : sinon un numéro sans adresse BAN voisine ne serait jamais compté « en trop ».
-        let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
-        for (const a of adresses) { w = Math.min(w, a.lon); e = Math.max(e, a.lon); s = Math.min(s, a.lat); n = Math.max(n, a.lat); }
-        if (com.bbox) { w = Math.min(w, com.bbox[0]); s = Math.min(s, com.bbox[1]); e = Math.max(e, com.bbox[2]); n = Math.max(n, com.bbox[3]); }
-        const M = 0.003;
-        const bbox = [w - M, s - M, e + M, n + M];
-        const tBan = Date.now() - t0;
-        const wme = await lireWme(bbox, cache, jeton, (txt, f) => prog(txt, 0.3 + 0.65 * f), false, carreauxUtiles(com.contour, M));
-        const empreinte = empreinteWme(wme, bbox);
-        prog(t('stCalc'), 0.97);
-        await ceder();
-        const tWme = Date.now() - t0 - tBan;
-        // Filtre des certifiées figé au LANCEMENT : le changer pendant un département ne mêle pas deux règles.
-        const r = Core.analyser({ adresses, contour: com.contour, emprise: com.bbox, certSeules: !!jeton.certSeules, commune: com.nom, ...wme });
-        if (!jeton.departement || r.chrono.total > 300)
-            log(com.nom + ' — ' + adresses.length + ' adresses' + (adresses.reserve ? ' (+ ' + adresses.reserve + ' numéros de réserve écartés)' : '') + ', ' + wme.segments.length + ' segments, ' + wme.hns.length + ' HN, ' + wme.rpps.length + ' RPP — BAN ' + tBan + ' ms, WME ' + tWme + ' ms, calcul ' + JSON.stringify(r.chrono));
-        r.commune = com;
-        r.memo = { date: Date.now(), cert: !!jeton.certSeules, etag: adresses.etag || '', wme: empreinte, bbox, carreaux: com.contour ? 'contour' : 'rect' };
-        return r;
+    function jetonLie(jeton) {
+        const coupe = new AbortController(), sig = jeton.coupe && jeton.coupe.signal;
+        const couper = () => coupe.abort();
+        let abandon = false;
+        if (sig) sig.addEventListener('abort', couper);
+        return {
+            coupe,
+            get stop() { return abandon || jeton.stop; },
+            abandonner() { abandon = true; couper(); },
+            delier() { if (sig) sig.removeEventListener('abort', couper); },
+        };
     }
 
+    async function analyserCommune(com, cache, jeton, prog, banPret, sortie) {
+        const t0 = Date.now(), M = 0.003;
+        let fBan = 0, fWme = 0, banLue = false, tBan = 0, tWme = 0, txtBan = t('stBan'), txtWme = '', indefini = true;
+        const avancer = () => prog(banLue && txtWme ? txtWme : txtBan, 0.3 * fBan + 0.65 * fWme, !banLue && indefini && !fWme);
+        const garder = carreauxUtiles(com.contour, M);
+        const jw = jetonLie(jeton);
+        const lire = bbox => {
+            const debut = Date.now();
+            const p = lireWme(bbox, cache, jw, (txt, f) => { txtWme = txt; fWme = f; avancer(); }, false, garder)
+                .then(x => { tWme = Date.now() - debut; return x; });
+            p.catch(() => { });
+            return p;
+        };
+        try {
+            avancer();
+            const tot = garder && com.bbox ? lire([com.bbox[0] - M, com.bbox[1] - M, com.bbox[2] + M, com.bbox[3] + M]) : null;
+            const toutes = await (banPret || pays.adresses(com.code, (f, o) => { txtBan = t('stBanMo', mo(o)); indefini = f == null; fBan = f || 0; avancer(); }, jeton));
+            tBan = Date.now() - t0;
+            if (sortie) sortie.adresses = toutes;
+            if (jeton.stop) throw Arret();
+            const adresses = toutes;
+            if (!adresses.length) return { commune: com, vide: true, totaux: null };
+            banLue = true;
+            fBan = 1;
+            avancer();
+            // Zone WME = emprise des adresses ET de la commune : sinon un numéro sans adresse BAN voisine ne serait jamais compté « en trop ».
+            let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+            for (const a of adresses) { w = Math.min(w, a.lon); e = Math.max(e, a.lon); s = Math.min(s, a.lat); n = Math.max(n, a.lat); }
+            if (com.bbox) { w = Math.min(w, com.bbox[0]); s = Math.min(s, com.bbox[1]); e = Math.max(e, com.bbox[2]); n = Math.max(n, com.bbox[3]); }
+            const bbox = [w - M, s - M, e + M, n + M];
+            const wme = await (tot || lire(bbox));
+            const empreinte = empreinteWme(wme, bbox);
+            prog(t('stCalc'), 0.97);
+            await ceder();
+            // Filtre des certifiées figé au LANCEMENT : le changer pendant un département ne mêle pas deux règles.
+            const r = Core.analyser({ adresses, contour: com.contour, emprise: com.bbox, certSeules: !!jeton.certSeules, commune: com.nom, ...wme });
+            if (!jeton.departement || r.chrono.total > 300)
+                log(com.nom + ' — ' + adresses.length + ' adresses' + (adresses.reserve ? ' (+ ' + adresses.reserve + ' numéros de réserve écartés)' : '') + ', ' + wme.segments.length + ' segments, ' + wme.hns.length + ' HN, ' + wme.rpps.length + ' RPP — BAN ' + tBan + ' ms, WME ' + tWme + ' ms, calcul ' + JSON.stringify(r.chrono));
+            r.commune = com;
+            r.memo = { date: Date.now(), cert: !!jeton.certSeules, etag: adresses.etag || '', wme: empreinte, bbox, carreaux: com.contour ? 'contour' : 'rect' };
+            return r;
+        } finally {
+            jw.abandonner();
+            jw.delier();
+        }
+    }
 
     let calqueOk = false;
 
@@ -8965,6 +8995,7 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wbc-sid
             else { log(e.stack || e.message); fin = messageErreur(e); }
             statut(fin, !e.arret);
         } finally {
+            log('scan ' + (j.departement ? 'département' : 'commune') + (ok ? ' terminé' : ' interrompu') + ' en ' + (Date.now() - t0) + ' ms');
             try { j.coupe.abort(); } catch (e) { }
             jeton = null;
             barre(null);
